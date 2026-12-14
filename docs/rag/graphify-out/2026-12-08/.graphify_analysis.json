@@ -1,0 +1,285 @@
+{
+  "communities": {
+    "0": [
+      "postgresql_localhost_sadganerp_ai",
+      "postgresql_localhost_sadganerp_ai_abp_abpsettingdefinitions",
+      "postgresql_localhost_sadganerp_ai_abp_abpsettings",
+      "postgresql_localhost_sadganerp_ai_ai_syncoutbox",
+      "postgresql_localhost_sadganerp_ai_metadata_businessrules",
+      "postgresql_localhost_sadganerp_ai_metadata_columndescriptions",
+      "postgresql_localhost_sadganerp_ai_metadata_tabledescriptions",
+      "postgresql_localhost_sadganerp_ai_public_concat_array_uuid_with_separator",
+      "postgresql_localhost_sadganerp_ai_public_concat_array_with_separator",
+      "postgresql_localhost_sadganerp_ai_public_concat_two_arrays_with_separator",
+      "postgresql_localhost_sadganerp_ai_public_datamigrations",
+      "postgresql_localhost_sadganerp_ai_public_date_gregorian_to_jalali",
+      "postgresql_localhost_sadganerp_ai_public_date_gregorian_to_jalali_with_timezone",
+      "postgresql_localhost_sadganerp_ai_public_efmigrationshistory",
+      "postgresql_localhost_sadganerp_ai_public_gin_extract_query_trgm",
+      "postgresql_localhost_sadganerp_ai_public_gin_extract_value_trgm",
+      "postgresql_localhost_sadganerp_ai_public_gin_trgm_consistent",
+      "postgresql_localhost_sadganerp_ai_public_gin_trgm_triconsistent",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_compress",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_consistent",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_decompress",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_distance",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_in",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_options",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_out",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_penalty",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_picksplit",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_same",
+      "postgresql_localhost_sadganerp_ai_public_gtrgm_union",
+      "postgresql_localhost_sadganerp_ai_public_set_limit",
+      "postgresql_localhost_sadganerp_ai_public_show_limit",
+      "postgresql_localhost_sadganerp_ai_public_show_trgm",
+      "postgresql_localhost_sadganerp_ai_public_similarity",
+      "postgresql_localhost_sadganerp_ai_public_similarity_dist",
+      "postgresql_localhost_sadganerp_ai_public_similarity_op",
+      "postgresql_localhost_sadganerp_ai_public_strict_word_similarity",
+      "postgresql_localhost_sadganerp_ai_public_strict_word_similarity_commutator_op",
+      "postgresql_localhost_sadganerp_ai_public_strict_word_similarity_dist_commutator_op",
+      "postgresql_localhost_sadganerp_ai_public_strict_word_similarity_dist_op",
+      "postgresql_localhost_sadganerp_ai_public_strict_word_similarity_op",
+      "postgresql_localhost_sadganerp_ai_public_word_similarity",
+      "postgresql_localhost_sadganerp_ai_public_word_similarity_commutator_op",
+      "postgresql_localhost_sadganerp_ai_public_word_similarity_dist_commutator_op",
+      "postgresql_localhost_sadganerp_ai_public_word_similarity_dist_op",
+      "postgresql_localhost_sadganerp_ai_public_word_similarity_op"
+    ],
+    "1": [
+      "basehandler",
+      "bulkcreatehandler",
+      "bulkdeletehandler",
+      "bulkrecreatehandler",
+      "bulkupserthandler",
+      "createhandler",
+      "deleteallhandler",
+      "deletehandler",
+      "exportexcelforreporthandlerbase",
+      "getbyidhandler",
+      "getbypredicatehandler",
+      "handlerconcurrencylimiter",
+      "handlerpattern",
+      "listhandler",
+      "lookuplookuphandler",
+      "lookuptreehandler",
+      "paginatedhandler",
+      "paginatedspecifiedpropertieshandler",
+      "updatespecifiedpropertieshandler",
+      "upserthandler"
+    ],
+    "2": [
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptaccesses",
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptknowledgebindings",
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptknowledgedocuments",
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptknowledgekeywords",
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptlocations",
+      "postgresql_localhost_sadganerp_ai_ai_aicustomprompts",
+      "postgresql_localhost_sadganerp_ai_ai_aicustomprompttools",
+      "postgresql_localhost_sadganerp_ai_ai_aicustomprompttranslations",
+      "postgresql_localhost_sadganerp_ai_ai_aiknowledgechunks",
+      "postgresql_localhost_sadganerp_ai_ai_aiknowledgedocuments",
+      "postgresql_localhost_sadganerp_ai_ai_aiknowledgegroups",
+      "postgresql_localhost_sadganerp_ai_ai_defaultaisettings",
+      "postgresql_localhost_sadganerp_ai_ai_modelprovidermodels",
+      "postgresql_localhost_sadganerp_ai_ai_modelproviders"
+    ],
+    "3": [
+      "gen_demo_path",
+      "gen_demo_path_e",
+      "gen_demo_path_kt",
+      "gen_demo_path_line_len",
+      "gen_demo_path_op0",
+      "gen_demo_path_rationale_2",
+      "gen_demo_path_rationale_50",
+      "gen_demo_path_rationale_56",
+      "gen_demo_path_rationale_60",
+      "gen_demo_path_reveal",
+      "math",
+      "os",
+      "random"
+    ],
+    "4": [
+      "financial_financialdimensions",
+      "financial_journalentryitems",
+      "financial_people",
+      "financial_personrolerelations",
+      "postgresql_localhost_sadganerp_ai_public_get_person_roleids_by_journalentryitemid"
+    ],
+    "5": [
+      "postgresql_localhost_sadganerp_ai_ai_aichatevents",
+      "postgresql_localhost_sadganerp_ai_ai_aichatrunfiles",
+      "postgresql_localhost_sadganerp_ai_ai_aichatruns",
+      "postgresql_localhost_sadganerp_ai_ai_aichatthreads",
+      "postgresql_localhost_sadganerp_ai_authentication_users"
+    ],
+    "6": [
+      "pg_foreign_server",
+      "pg_user_mappings",
+      "postgresql_localhost_sadganerp_ai_public_fdw_auto_import"
+    ],
+    "7": [
+      "postgresql_localhost_sadganerp_ai_ai_mcpserverdefinitions",
+      "postgresql_localhost_sadganerp_ai_ai_mcpservertools",
+      "postgresql_localhost_sadganerp_ai_ai_mcptoolexecutions"
+    ],
+    "8": [
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptsnapshotinfos",
+      "postgresql_localhost_sadganerp_ai_ai_aicustompromptsnapshots"
+    ],
+    "9": [
+      "postgresql_localhost_sadganerp_ai_ai_aiknowledgesearchlogs",
+      "postgresql_localhost_sadganerp_ai_ai_aiknowledgesearchresults"
+    ],
+    "10": [
+      "financialsample"
+    ],
+    "11": [
+      "getspecifiedpropertieshandler"
+    ],
+    "12": [
+      "graphifyout_converted_financialsamplea1d1596d"
+    ],
+    "13": [
+      "graphifyout_converted_updatehandlerae25877f"
+    ],
+    "14": [
+      "image_screenshot20261208153457"
+    ],
+    "15": [
+      "importhandler"
+    ]
+  },
+  "cohesion": {
+    "0": 0.044444444444444446,
+    "1": 0.1736842105263158,
+    "2": 0.15384615384615385,
+    "3": 0.1794871794871795,
+    "4": 0.4,
+    "5": 0.5,
+    "6": 0.6666666666666666,
+    "7": 0.6666666666666666,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0
+  },
+  "gods": [
+    {
+      "id": "handlerpattern",
+      "label": "Handler Pattern",
+      "degree": 13
+    },
+    {
+      "id": "basehandler",
+      "label": "BaseHandler",
+      "degree": 7
+    },
+    {
+      "id": "bulkupserthandler",
+      "label": "BulkUpsertHandler",
+      "degree": 5
+    },
+    {
+      "id": "bulkcreatehandler",
+      "label": "BulkCreateHandler",
+      "degree": 4
+    },
+    {
+      "id": "bulkdeletehandler",
+      "label": "BulkDeleteHandler",
+      "degree": 4
+    },
+    {
+      "id": "listhandler",
+      "label": "ListHandler",
+      "degree": 4
+    },
+    {
+      "id": "gen_demo_path_kt",
+      "label": "kt()",
+      "degree": 3
+    },
+    {
+      "id": "gen_demo_path_reveal",
+      "label": "reveal()",
+      "degree": 3
+    },
+    {
+      "id": "bulkrecreatehandler",
+      "label": "BulkRecreateHandler",
+      "degree": 3
+    },
+    {
+      "id": "createhandler",
+      "label": "CreateHandler",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Handler Pattern",
+      "target": "LookupHandler",
+      "source_files": [
+        "handler.txt",
+        "LookUpHandler.pdf"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "conceptually_related_to",
+      "why": "crosses file types (doc \u2194 paper)"
+    },
+    {
+      "source": "LookupHandler",
+      "target": "ListHandler",
+      "source_files": [
+        "LookUpHandler.pdf",
+        "ListHandler.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "crosses file types (doc \u2194 paper)"
+    },
+    {
+      "source": "LookupTreeHandler",
+      "target": "LookupHandler",
+      "source_files": [
+        "LookupTreeHandler.md",
+        "LookUpHandler.pdf"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "crosses file types (paper \u2194 doc)"
+    },
+    {
+      "source": "Handler Pattern",
+      "target": "GetByIdHandler",
+      "source_files": [
+        "handler.txt",
+        "GetByIdHandler.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "conceptually_related_to",
+      "why": "peripheral node `GetByIdHandler` unexpectedly reaches hub `Handler Pattern`"
+    },
+    {
+      "source": "Handler Pattern",
+      "target": "PaginatedHandler",
+      "source_files": [
+        "handler.txt",
+        "PaginatedHandler.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "conceptually_related_to",
+      "why": "peripheral node `PaginatedHandler` unexpectedly reaches hub `Handler Pattern`"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

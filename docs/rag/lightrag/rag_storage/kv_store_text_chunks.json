@@ -1,0 +1,170 @@
+{
+  "doc-6382fc55f85133be396b50ab8c4c2978-chunk-000": {
+    "tokens": 1726,
+    "content": "# BaseHandler\n**Location:** `Sadgan.Shared.Server.Application.Handlers.BaseHandler<TRequest, TResponse>`\nRoot class for all handlers. Implements MassTransit `IConsumer<TRequest>` and orchestrates the request pipeline.\n\n## When to use\nUse `BaseHandler` directly when **none of the CRUD base handlers** fit — custom workflows, integrations, health checks, multi-step orchestration, or read queries with special logic.\nFor standard create/update/delete/list, prefer the specialized handlers in this folder.\n\n## Dependency injection\nPass **only** `IServiceProvider` to the constructor. All other services are resolved at runtime via `GetService<T>()` or `GetRepository<TEntity>()` — never via constructor injection.\n\n## Direct usage\n```csharp\nusing MassTransit;\nusing Sadgan.Shared.Server.Application.Handlers;\nusing Sadgan.Shared.Server.Application.ResponseModels;\npublic class ApplicationLiveSettingHandler(IServiceProvider serviceProvider)\n    : BaseHandler<ApplicationLiveSettingRequest, EmptyResponseBase>(serviceProvider)\n{\n    protected override Task<EmptyResponseBase> ProcessAsync(ConsumeContext<ApplicationLiveSettingRequest> context)\n    {\n        var setting = GetService<ApplicationLiveSetting>();\n        // custom logic ...\n        return EmptyResponseBase.EmptyTask;\n    }\n}\n```\nWritable handler example:\n```csharp\npublic class MyCustomWriteHandler(IServiceProvider serviceProvider)\n    : BaseHandler<MyRequest, MyResponse>(serviceProvider)\n{\n    protected override bool IsWritableHandler => true;\n    protected override async Task<MyResponse> ProcessAsync(ConsumeContext<MyRequest> context)\n    {\n        var repo = GetRepository<MyEntity>();\n        // ...\n        return new MyResponse();\n    }\n}\n```\n\n## Request pipeline\nEvery handler runs through this flow (in `OnConsumeBase`):\n1. `OnCheckLicenseAsync` — license validation\n2. `OnRequest` — early request hook\n3. `PreProcessAsync` — normalize Persian strings, convert dates to UTC\n4. `CheckPermissionsAsync` — policy checks from `RequestBase`\n5. `ProcessAsync` — **your main logic** (abstract — must implement)\n6. `PostProcessAsync` — response post-processing\n7. Unit of work save (writable handlers)\n8. `OnUnitOfWorkCompleted` — cache/search side effects\n\n## Unit of work ownership\n- **Read-only root handlers must not create a UoW at all** (`IsWritableHandler == false` and\n  `ShouldDisableUseReadOnly == false`). They use the request DI scope so DbContexts are not\n  disposed mid-request. Creating a UoW here previously caused disposed-context 500s (e.g.\n  `ScriptDbContext` on `forms/get-by-key/...`).\n- Only a **root writable** handler (or one with `ShouldDisableUseReadOnly`) creates, completes,\n  and disposes its own transactional UoW.\n- Nested handlers and explicit worker UoWs reuse the ambient UoW and never complete/dispose it.\n- The gateway skips `AbpUnitOfWorkMiddleware` **only for writable handler routes** (matched by HTTP\n  verb + route). Read routes and ABP framework endpoints keep the middleware UoW, because ABP throws\n  `A DbContext can only be created inside a unit of work!` when no UoW is ambient.\n- Concurrency leases acquired inside an ambient UoW are released only after its completion or\n  disposal; see [handler-concurrency-limiter.md](handler-concurrency-limiter.md).\n\n### Writable operation progress (SignalR)\nFor **root** writable handlers (`IsSupportForOperationProgress`, default = `IsWritableHandler`), `IHandlerOperationProgress` reports live progress to the current user via `NotificationHub` method `ReceiveHandlerOperationProgress`.\nPayload includes `GroupKey` / `GroupTitle` (e.g. scripts under group `Scripts`) and `StepKey` / `StepTitle`. Titles come from `Localizer.Global.HandlerOperationProgress`. On failure, the client receives the current step/group and error message.\n\n## Built-in helpers (instance)\n<table id=\"tb-6382fc55f85133be396b50ab8c4c2978-0001\" format=\"json\">[[\"Method\", \"Purpose\"], [\"`GetRepository<TEntity>()`\", \"`ISadganRepository` for current module\"], [\"`GetService<T>()`\", \"DI resolve\"], [\"`GetScriptExecutor()`\", \"run validation scripts\"], [\"`ExecuteScriptBeforeSaveAsync` / `AfterSaveAsync`\", \"script hooks\"], [\"`ThrowsBusinessException(...)`\", \"throw localized business error\"], [\"`AddOrUpdateIds` / `DeletedIds`\", \"track changes for cache sync\"], [\"`UpdateSearchValue`\", \"refresh `SadganSearch` index\"]]</table>\n\n## Static helpers (`BaseHandler` class)\nCall from any handler without inheritance:\n<table id=\"tb-6382fc55f85133be396b50ab8c4c2978-0002\" format=\"json\">[[\"Method\", \"Purpose\"], [\"`GetServiceResponse<TReq, TRes>(...)`\", \"invoke another handler via mediator\"], [\"`GetRepository<TEntity>(serviceProvider, isWritable)`\", \"repository outside handler instance\"], [\"`UpdateProperties(entity, request, ...)`\", \"map request onto tracked entity\"], [\"`PaginatedServiceResponseByHandlerType(...)`\", \"call a paginated handler\"], [\"`FetchById<TReq, TRes>(...)`\", \"fetch single item via handler\"], [\"`GetServiceResponseOfSpecifiedValues(...)`\", \"read selected properties\"]]</table>\n\n## Override points\n<table id=\"tb-6382fc55f85133be396b50ab8c4c2978-0003\" format=\"json\">[[\"Member\", \"Default\", \"Purpose\"], [\"`ProcessAsync`\", \"abstract\", \"**Required** — main business logic\"], [\"`IsWritableHandler`\", \"`false`\", \"set `true` for DB writes (enables UoW, license check)\"], [\"`ConnectionResolverType`\", \"Main / ReadOnlyUser\", \"which DB connection\"], [\"`ShouldDisableUseReadOnly`\", \"`false`\", \"force main connection on read handler\"], [\"`ShouldNormalizePersianString`\", \"`true`\", \"normalize Persian text in request\"], [\"`IsEnableAuditLogging`\", \"`IsWritableHandler`\", \"audit trail (off for read-only handlers)\"], [\"`ShouldLimitConcurrentRequest`\", \"`false`\", \"in-process semaphore via `HandlerConcurrencyLimiter`\"], [\"`GetConcurrentLockKey`\", \"`GetType()`\", \"lock key; for nested operational creates use `typeof(TargetEntity).Name`; for request-dependent keys (Import Excel) override `GetConcurrentLockKey(TRequest)` — see [handler-concurrency-limiter.md](handler-concurrency-limiter.md)\"], [\"`ShouldUnitOfWorkCompleteAndSave`\", \"`true`\", \"auto-save UoW\"], [\"`OnRequest`\", \"empty\", \"inspect/mutate request early\"], [\"`PreProcessAsync`\", \"normalize + dates\", \"pre-validation\"], [\"`PostProcessAsync`\", \"empty\", \"post-map response\"], [\"`CheckPermissionsAsync`\", \"policy check\", \"override for custom auth\"], [\"`OnCheckLicenseAsync`\", \"license check\", \"override to skip/customize\"], [\"`OnUnitOfWorkCompleted`\", \"cache/search\", \"after save\"], [\"`OnAfterSaveUnitOfWork`\", \"empty\", \"after UoW complete\"], [\"`GetRepository<TEntity>()`\", \"default repo\", \"custom repository selection\"], [\"`ExecuteScriptBeforeSaveAsync` / `AfterSaveAsync`\", \"script runner\", \"customize script behavior\"], [\"`RespondAsync`\", \"send response\", \"customize MassTransit respond\"], [\"`SaveChangesAsync`\", \"UoW save\", \"custom save timing\"], [\"`LocalizedMessage`\", \"null\", \"custom user-facing message\"]]</table>\n\n## Related\n- [handler-concurrency-limiter.md](handler-concurrency-limiter.md) — shared lock keys + reentrancy for nested creates\n- [CreateHandler.md](CreateHandler.md) — standard create\n- [handler.md](../handler.md) — index and naming conventions",
+    "chunk_order_index": 0,
+    "heading": {
+      "level": 1,
+      "heading": "BaseHandler",
+      "parent_headings": []
+    },
+    "sidecar": {
+      "type": "block",
+      "id": "a7502634e333c2922dd237af823237e2",
+      "refs": [
+        {
+          "type": "block",
+          "id": "a7502634e333c2922dd237af823237e2"
+        },
+        {
+          "type": "block",
+          "id": "16518a3ee7a1f365d86e14c9d5909978"
+        },
+        {
+          "type": "block",
+          "id": "7bba285ffcbf9f84682393163c67b86b"
+        },
+        {
+          "type": "block",
+          "id": "4598286a21870f77573767d04d0debcb"
+        },
+        {
+          "type": "block",
+          "id": "91139beeb965418bebbe27947e826365"
+        },
+        {
+          "type": "block",
+          "id": "362b4f95f02405eda410276fe17e3666"
+        },
+        {
+          "type": "block",
+          "id": "f0a8b16da2981a82a286a252bf37fbb1"
+        },
+        {
+          "type": "block",
+          "id": "cece0a6536997529cae58724b9317769"
+        },
+        {
+          "type": "block",
+          "id": "feefac5baa53f9f07b4a71d541d75247"
+        },
+        {
+          "type": "block",
+          "id": "97e8b12c660096ddb8ebaa2fbf29c53b"
+        },
+        {
+          "type": "block",
+          "id": "76e1139d36f917844e21b8ef2872abb4"
+        }
+      ]
+    },
+    "full_doc_id": "doc-6382fc55f85133be396b50ab8c4c2978",
+    "file_path": "basehandler.md",
+    "llm_cache_list": [
+      "default:extract:4a567d9d645a8c60208bfbd42e9c94c9",
+      "default:extract:d6d1922187fd3e9ab9d6af1a267a2786"
+    ],
+    "create_time": 1797168738,
+    "update_time": 1797168768,
+    "_id": "doc-6382fc55f85133be396b50ab8c4c2978-chunk-000"
+  },
+  "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000": {
+    "chunk_id": "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000",
+    "chunk_order_index": 1,
+    "content": "[Table Name]built_in_instance_helpers\n\nThe table lists seven built-in instance helpers and their purposes, with one column for the helper name and one for its function. The helpers support repository and dependency-injection access, validation-script execution and save hooks, localized business exceptions, cache-synchronization change tracking, and refreshing the SadganSearch index. No units, totals, or additional grouping are shown.",
+    "tokens": 81,
+    "sidecar": {
+      "type": "table",
+      "id": "tb-6382fc55f85133be396b50ab8c4c2978-0001",
+      "refs": [
+        {
+          "type": "table",
+          "id": "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+        }
+      ]
+    },
+    "llm_cache_list": [
+      "default:analysis:a13ce1669ea691111ce74275f16bab79",
+      "default:extract:7a44577c0575148516407a3a629b208f",
+      "default:extract:c1e390fb840c6f4addfb15819f4be3c4"
+    ],
+    "heading": {
+      "level": 0,
+      "heading": "Built-in helpers (instance)",
+      "parent_headings": [
+        "BaseHandler"
+      ]
+    },
+    "full_doc_id": "doc-6382fc55f85133be396b50ab8c4c2978",
+    "file_path": "basehandler.md",
+    "create_time": 1797168738,
+    "update_time": 1797168751,
+    "_id": "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000"
+  },
+  "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001": {
+    "chunk_id": "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001",
+    "chunk_order_index": 2,
+    "content": "[Table Name]basehandler_static_helpers\n\nThis two-column table lists six static helper methods associated with the BaseHandler class and explains each method’s purpose. The rows represent methods; “Method” gives the helper signature and “Purpose” describes its use. The helpers cover invoking handlers through a mediator, accessing a repository outside a handler instance, mapping request values onto a tracked entity, calling a paginated handler, fetching a single item through a handler, and reading selected properties. The surrounding text says these helpers can be called from any handler without inheritance. The table contains no units, totals, or footnotes.",
+    "tokens": 122,
+    "sidecar": {
+      "type": "table",
+      "id": "tb-6382fc55f85133be396b50ab8c4c2978-0002",
+      "refs": [
+        {
+          "type": "table",
+          "id": "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+        }
+      ]
+    },
+    "llm_cache_list": [
+      "default:analysis:433267a7f6eb373a9e77a9de2c232fbe",
+      "default:extract:15576af05159de44a03668e1df81b0e4",
+      "default:extract:9186db6c5d65784d0c57fb53f29f954d"
+    ],
+    "heading": {
+      "level": 0,
+      "heading": "Static helpers (`BaseHandler` class)",
+      "parent_headings": [
+        "BaseHandler"
+      ]
+    },
+    "full_doc_id": "doc-6382fc55f85133be396b50ab8c4c2978",
+    "file_path": "basehandler.md",
+    "create_time": 1797168738,
+    "update_time": 1797168759,
+    "_id": "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001"
+  },
+  "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002": {
+    "chunk_id": "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002",
+    "chunk_order_index": 3,
+    "content": "[Table Name]handler_override_points\n\nThis three-column reference table lists handler members, their defaults, and their purposes. It has a header row and 21 entries, with no visible merged cells, grouped sections, totals, or units. The entries describe required business logic, request and response processing, database connection selection, authorization, auditing, concurrency, unit-of-work behavior, and customization hooks. `ProcessAsync` is marked **Required** for the main business logic. `IsWritableHandler` defaults to `false`; setting it to `true` enables database writes, unit-of-work handling, and a license check. `ConnectionResolverType` lists `Main / ReadOnlyUser` as the default connection choice. Concurrency limiting is off by default, while `GetConcurrentLockKey` defaults to `GetType()` and documents alternatives for nested operational creates and request-dependent keys. Unit-of-work completion and saving defaults to `true`. Several hooks, including `OnRequest`, `PostProcessAsync`, `OnAfterSaveUnitOfWork`, and `LocalizedMessage`, default to `empty` or `null`; other entries identify defaults such as `normalize + dates`, `policy check`, and `script runner`. The table serves as a concise guide to which handler members can be overridden and what behavior each controls.",
+    "tokens": 262,
+    "sidecar": {
+      "type": "table",
+      "id": "tb-6382fc55f85133be396b50ab8c4c2978-0003",
+      "refs": [
+        {
+          "type": "table",
+          "id": "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+        }
+      ]
+    },
+    "llm_cache_list": [
+      "default:analysis:3f5cf3a254f3d75a8650809f406be077",
+      "default:extract:e34700ceb70510b3982f722b5b0714b8",
+      "default:extract:3710faeee7ebbe6f6f5c458eacb829a3"
+    ],
+    "heading": {
+      "level": 0,
+      "heading": "Override points",
+      "parent_headings": [
+        "BaseHandler"
+      ]
+    },
+    "full_doc_id": "doc-6382fc55f85133be396b50ab8c4c2978",
+    "file_path": "basehandler.md",
+    "create_time": 1797168738,
+    "update_time": 1797168759,
+    "_id": "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002"
+  }
+}

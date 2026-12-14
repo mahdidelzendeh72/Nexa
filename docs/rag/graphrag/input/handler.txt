@@ -1,0 +1,134 @@
+# Handler Pattern
+
+Business logic lives in **Handlers** (`Sadgan.Shared.Server.Application.Handlers`), not classic ABP `I*AppService`.
+
+Handlers are invoked via **MassTransit** from FastEndpoints (`EndpointBase` → mediator → handler). See [fastendpoint.md](fastendpoint.md) for endpoint and request base details.
+
+## Dependency injection
+
+The **only** allowed constructor injection is `IServiceProvider serviceProvider`. Do not inject repositories, handlers, or other services directly.
+
+```csharp
+// Correct
+public class CreateItemHandler(IServiceProvider serviceProvider)
+    : CreateHandler<ItemEntity, CreateItemRequest>(serviceProvider)
+{
+    protected override async Task<ItemEntity> OnMapAsync(CreateItemRequest request)
+    {
+        var otherService = GetService<IMyService>();
+        var repo = GetRepository<RelatedEntity>();
+        // ...
+    }
+}
+
+// Wrong — do not inject other dependencies
+public class CreateItemHandler(
+    ISadganRepository<ItemEntity, Guid> repository,  // ❌
+    IMyService myService)                            // ❌
+    : CreateHandler<ItemEntity, CreateItemRequest>(serviceProvider)
+```
+
+Resolve dependencies inside the handler via `GetService<T>()`, `GetRepository<TEntity>()`, or static helpers on `BaseHandler`. This applies to all handler and endpoint classes (`EndpointBase` also takes only `IServiceProvider`).
+
+## Naming
+
+```
+{Action}{Entity}Handler
+```
+
+Examples: `CreateSalesInvoiceHandler`, `PaginatedCustomersHandler`, `DeleteWarehouseHandler`
+
+## Choose a base handler
+
+| Need | Base handler | Doc |
+|------|--------------|-----|
+| Custom logic (no CRUD template) | `BaseHandler<TRequest, TResponse>` | [basehandler.md](handlers/basehandler.md) |
+| Nested operational create / shared numbering lock | `ShouldLimitConcurrentRequest` + matching `GetConcurrentLockKey` | [handler-concurrency-limiter.md](handlers/handler-concurrency-limiter.md), [ADR-0008](../decisions/0008-reentrant-handler-concurrency-lock-keys.md) |
+| Create one record | `CreateHandler<TEntity, TRequest>` | [CreateHandler.md](handlers/CreateHandler.md) |
+| Update one record | `UpdateHandler<TEntity, TRequest>` | [UpdateHandler.md](handlers/UpdateHandler.md) |
+| Enable / disable (`IsEnabled`) | `UpdateHandler` + `ActivationRequestBase` | [UpdateHandler.md](handlers/UpdateHandler.md) |
+| Delete one record | `DeleteHandler<TEntity, TRequest>` | [DeleteHandler.md](handlers/DeleteHandler.md) |
+| Delete all records | `DeleteAllHandler<TEntity, TRequest>` | [DeleteAllHandler.md](handlers/DeleteAllHandler.md) |
+| Insert or update by Id | `UpsertHandler<TEntity, TRequest>` | [UpsertHandler.md](handlers/UpsertHandler.md) |
+| Batch create | `BulkCreateHandler<...>` | [BulkCreateHandler.md](handlers/BulkCreateHandler.md) |
+| Batch delete | `BulkDeleteHandler<...>` | [BulkDeleteHandler.md](handlers/BulkDeleteHandler.md) |
+| Replace collection (delete + create) | `BulkRecreateHandler<...>` | [BulkRecreateHandler.md](handlers/BulkRecreateHandler.md) |
+| Batch insert/update/delete lines | `BulkUpsertHandler<...>` | [BulkUpsertHandler.md](handlers/BulkUpsertHandler.md) |
+| Get by Id | `GetByIdHandler<...>` | [GetByIdHandler.md](handlers/GetByIdHandler.md) |
+| Get by custom predicate | `GetByPredicateHandler<...>` | [GetByPredicateHandler.md](handlers/GetByPredicateHandler.md) |
+| Filtered list (no branch filter) | `ListHandler<...>` | [ListHandler.md](handlers/ListHandler.md) |
+| Paginated grid | `PaginatedHandler<...>` | [PaginatedHandler.md](handlers/PaginatedHandler.md) |
+| Dropdown / lookup | `LookupHandler<...>` | [LookupHandler.md](handlers/LookupHandler.md) |
+| Tree lookup / hierarchical picker | `LookupTreeHandler<...>` | [LookupTreeHandler.md](handlers/LookupTreeHandler.md) |
+| Read specific properties only | `GetSpecifiedPropertiesHandler` | [GetSpecifiedPropertiesHandler.md](handlers/GetSpecifiedPropertiesHandler.md) |
+| Paginated + specific properties | `PaginatedSpecifiedPropertiesHandler` | [PaginatedSpecifiedPropertiesHandler.md](handlers/PaginatedSpecifiedPropertiesHandler.md) |
+| Partial field update | `UpdateSpecifiedPropertiesHandler` | [UpdateSpecifiedPropertiesHandler.md](handlers/UpdateSpecifiedPropertiesHandler.md) |
+| Excel import | `ImportHandler<TEntity, TRequest>` | [ImportHandler.md](handlers/ImportHandler.md) |
+| Excel export for reports | `ExportExcelForReportHandlerBase<...>` | [ExportExcelForReportHandlerBase.md](handlers/ExportExcelForReportHandlerBase.md) |
+| Entity detail tab reports | `IDetailsReportBuilder` + Integration handlers | [details-report.md](details-report.md) |
+
+## Inheritance hierarchy (read handlers)
+
+```
+BaseHandler
+├── GetByPredicateHandler → GetByIdHandler → GetByIdTreeHandler
+├── ListHandler → PaginatedHandler → PaginatedTreeHandler
+│              └── LookupHandler → LookupTreeHandler
+├── CreateHandler → CreateTreeHandler (+ CreateOperationalHandler)
+├── UpdateHandler → UpdateTreeHandler (+ UpdateOperationalHandler)
+├── DeleteHandlerBase → DeleteHandler → DeleteTreeHandler / DeleteAllHandler
+├── BulkCreateHandler → BulkCreateTreeHandler → BulkRecreateHandler
+├── BulkDeleteHandler → BulkDeleteTreeHandler
+├── BulkUpsertHandler
+├── UpsertHandlerBase → UpsertHandler
+├── ImportHandlerBase → ImportHandler
+└── ExportExcelForReportHandlerBase
+```
+
+## Tree entities
+
+Self-referential entities (`ParentId` → same table) use tree interfaces (`IHasParentWithId`, `IHasOnlyParentChildren`, `IHasLeaf`, …) and `*TreeHandler` variants instead of flat handlers.
+
+See [tree-entity.md](tree-entity.md).
+
+## ERP-specific bases (1_Core)
+
+For operational documents, modules extend Shared handlers in `1_Core`:
+
+| Base | Purpose |
+|------|---------|
+| `CreateOperationalHandlerBase<TEntity, TRequest>` | Create with numbering/state |
+| `UpdateNumberingMethodHandlerBase<TEntity, TRequest>` | Update that blocks changes to the form-number key fields |
+| `UpdateOperationalHandlerBase<TEntity, TRequest>` | Update operational document |
+| `DeleteOperationalHandlerBase<TEntity, TRequest>` | Delete operational document |
+
+See [ADR-0002](../decisions/0002-handler-centric-application-layer.md).
+
+## Request/DTO layout
+
+```
+Application.Contracts/{Feature}/
+  Create/Create{Entity}Request.cs
+  Update/Update{Entity}Request.cs
+  List/Filter{Entity}Request.cs
+  Get/Get{Entity}Request.cs
+  {Entity}Dto.cs
+```
+
+## HttpApi
+
+Thin FastEndpoints delegate to handlers — see [fastendpoint.md](fastendpoint.md) for `EndpointBase`, request bases, routing, and policies.
+
+## Cross-module calls
+
+Use MassTransit mediator or `BaseHandler.GetServiceResponse` — do not inject handlers from other modules directly.
+
+## Get-by-id projection
+
+`GetByIdHandler` supports two mapping strategies (default load + `OnMap`, and **projection** — AutoMapper `ProjectTo` optionally merged with a sparse custom expression). Logic lives in `GetByPredicateHandler.ProcessAsync`.
+
+See [hybrid-projection.md](hybrid-projection.md) for `GetProjectionExpression`. Handler details: [GetByIdHandler.md](handlers/GetByIdHandler.md).
+
+## Scripts
+
+Business validation around handlers — see [script.md](script.md).

@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "tables": {
+    "tb-6382fc55f85133be396b50ab8c4c2978-0001": {
+      "id": "tb-6382fc55f85133be396b50ab8c4c2978-0001",
+      "blockid": "cece0a6536997529cae58724b9317769",
+      "heading": "Built-in helpers (instance)",
+      "parent_headings": [
+        "BaseHandler"
+      ],
+      "dimension": [
+        8,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Method\", \"Purpose\"], [\"`GetRepository<TEntity>()`\", \"`ISadganRepository` for current module\"], [\"`GetService<T>()`\", \"DI resolve\"], [\"`GetScriptExecutor()`\", \"run validation scripts\"], [\"`ExecuteScriptBeforeSaveAsync` / `AfterSaveAsync`\", \"script hooks\"], [\"`ThrowsBusinessException(...)`\", \"throw localized business error\"], [\"`AddOrUpdateIds` / `DeletedIds`\", \"track changes for cache sync\"], [\"`UpdateSearchValue`\", \"refresh `SadganSearch` index\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Method\", \"Purpose\"]]",
+      "surrounding": {
+        "leading": "## Built-in helpers (instance)\n\n",
+        "trailing": ""
+      },
+      "llm_analyze_result": {
+        "name": "built_in_instance_helpers",
+        "description": "The table lists seven built-in instance helpers and their purposes, with one column for the helper name and one for its function. The helpers support repository and dependency-injection access, validation-script execution and save hooks, localized business exceptions, cache-synchronization change tracking, and refreshing the SadganSearch index. No units, totals, or additional grouping are shown.",
+        "analyze_time": 1797168735,
+        "status": "success",
+        "message": ""
+      },
+      "llm_cache_list": [
+        "default:analysis:a13ce1669ea691111ce74275f16bab79"
+      ]
+    },
+    "tb-6382fc55f85133be396b50ab8c4c2978-0002": {
+      "id": "tb-6382fc55f85133be396b50ab8c4c2978-0002",
+      "blockid": "feefac5baa53f9f07b4a71d541d75247",
+      "heading": "Static helpers (`BaseHandler` class)",
+      "parent_headings": [
+        "BaseHandler"
+      ],
+      "dimension": [
+        7,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Method\", \"Purpose\"], [\"`GetServiceResponse<TReq, TRes>(...)`\", \"invoke another handler via mediator\"], [\"`GetRepository<TEntity>(serviceProvider, isWritable)`\", \"repository outside handler instance\"], [\"`UpdateProperties(entity, request, ...)`\", \"map request onto tracked entity\"], [\"`PaginatedServiceResponseByHandlerType(...)`\", \"call a paginated handler\"], [\"`FetchById<TReq, TRes>(...)`\", \"fetch single item via handler\"], [\"`GetServiceResponseOfSpecifiedValues(...)`\", \"read selected properties\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Method\", \"Purpose\"]]",
+      "surrounding": {
+        "leading": "## Static helpers (`BaseHandler` class)\n\nCall from any handler without inheritance:\n\n",
+        "trailing": ""
+      },
+      "llm_analyze_result": {
+        "name": "basehandler_static_helpers",
+        "description": "This two-column table lists six static helper methods associated with the BaseHandler class and explains each method’s purpose. The rows represent methods; “Method” gives the helper signature and “Purpose” describes its use. The helpers cover invoking handlers through a mediator, accessing a repository outside a handler instance, mapping request values onto a tracked entity, calling a paginated handler, fetching a single item through a handler, and reading selected properties. The surrounding text says these helpers can be called from any handler without inheritance. The table contains no units, totals, or footnotes.",
+        "analyze_time": 1797168737,
+        "status": "success",
+        "message": ""
+      },
+      "llm_cache_list": [
+        "default:analysis:433267a7f6eb373a9e77a9de2c232fbe"
+      ]
+    },
+    "tb-6382fc55f85133be396b50ab8c4c2978-0003": {
+      "id": "tb-6382fc55f85133be396b50ab8c4c2978-0003",
+      "blockid": "97e8b12c660096ddb8ebaa2fbf29c53b",
+      "heading": "Override points",
+      "parent_headings": [
+        "BaseHandler"
+      ],
+      "dimension": [
+        22,
+        3
+      ],
+      "format": "json",
+      "content": "[[\"Member\", \"Default\", \"Purpose\"], [\"`ProcessAsync`\", \"abstract\", \"**Required** — main business logic\"], [\"`IsWritableHandler`\", \"`false`\", \"set `true` for DB writes (enables UoW, license check)\"], [\"`ConnectionResolverType`\", \"Main / ReadOnlyUser\", \"which DB connection\"], [\"`ShouldDisableUseReadOnly`\", \"`false`\", \"force main connection on read handler\"], [\"`ShouldNormalizePersianString`\", \"`true`\", \"normalize Persian text in request\"], [\"`IsEnableAuditLogging`\", \"`IsWritableHandler`\", \"audit trail (off for read-only handlers)\"], [\"`ShouldLimitConcurrentRequest`\", \"`false`\", \"in-process semaphore via `HandlerConcurrencyLimiter`\"], [\"`GetConcurrentLockKey`\", \"`GetType()`\", \"lock key; for nested operational creates use `typeof(TargetEntity).Name`; for request-dependent keys (Import Excel) override `GetConcurrentLockKey(TRequest)` — see [handler-concurrency-limiter.md](handler-concurrency-limiter.md)\"], [\"`ShouldUnitOfWorkCompleteAndSave`\", \"`true`\", \"auto-save UoW\"], [\"`OnRequest`\", \"empty\", \"inspect/mutate request early\"], [\"`PreProcessAsync`\", \"normalize + dates\", \"pre-validation\"], [\"`PostProcessAsync`\", \"empty\", \"post-map response\"], [\"`CheckPermissionsAsync`\", \"policy check\", \"override for custom auth\"], [\"`OnCheckLicenseAsync`\", \"license check\", \"override to skip/customize\"], [\"`OnUnitOfWorkCompleted`\", \"cache/search\", \"after save\"], [\"`OnAfterSaveUnitOfWork`\", \"empty\", \"after UoW complete\"], [\"`GetRepository<TEntity>()`\", \"default repo\", \"custom repository selection\"], [\"`ExecuteScriptBeforeSaveAsync` / `AfterSaveAsync`\", \"script runner\", \"customize script behavior\"], [\"`RespondAsync`\", \"send response\", \"customize MassTransit respond\"], [\"`SaveChangesAsync`\", \"UoW save\", \"custom save timing\"], [\"`LocalizedMessage`\", \"null\", \"custom user-facing message\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Member\", \"Default\", \"Purpose\"]]",
+      "surrounding": {
+        "leading": "## Override points\n\n",
+        "trailing": ""
+      },
+      "llm_analyze_result": {
+        "name": "handler_override_points",
+        "description": "This three-column reference table lists handler members, their defaults, and their purposes. It has a header row and 21 entries, with no visible merged cells, grouped sections, totals, or units. The entries describe required business logic, request and response processing, database connection selection, authorization, auditing, concurrency, unit-of-work behavior, and customization hooks. `ProcessAsync` is marked **Required** for the main business logic. `IsWritableHandler` defaults to `false`; setting it to `true` enables database writes, unit-of-work handling, and a license check. `ConnectionResolverType` lists `Main / ReadOnlyUser` as the default connection choice. Concurrency limiting is off by default, while `GetConcurrentLockKey` defaults to `GetType()` and documents alternatives for nested operational creates and request-dependent keys. Unit-of-work completion and saving defaults to `true`. Several hooks, including `OnRequest`, `PostProcessAsync`, `OnAfterSaveUnitOfWork`, and `LocalizedMessage`, default to `empty` or `null`; other entries identify defaults such as `normalize + dates`, `policy check`, and `script runner`. The table serves as a concise guide to which handler members can be overridden and what behavior each controls.",
+        "analyze_time": 1797168738,
+        "status": "success",
+        "message": ""
+      },
+      "llm_cache_list": [
+        "default:analysis:3f5cf3a254f3d75a8650809f406be077"
+      ]
+    }
+  }
+}

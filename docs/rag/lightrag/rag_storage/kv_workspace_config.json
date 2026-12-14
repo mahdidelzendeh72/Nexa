@@ -1,0 +1,36 @@
+{
+  "$meta/storage_identity": {
+    "schema_version": 1,
+    "updated_at": "2026-12-13T12:41:05.458669+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "uuid": "360d2bbd-64a5-4524-8d9b-11996c93b1b0"
+    },
+    "create_time": 1797165665,
+    "update_time": 1797165665,
+    "_id": "$meta/storage_identity"
+  },
+  "$meta/json_shard": {
+    "schema_version": 1,
+    "updated_at": "2026-12-13T12:41:05.458669+00:00",
+    "updated_by": "lightrag.initialize_storages",
+    "value": {
+      "workspace": ""
+    },
+    "create_time": 1797165665,
+    "update_time": 1797165665,
+    "_id": "$meta/json_shard"
+  },
+  "$default/corpus_version": {
+    "schema_version": 1,
+    "workspace": "",
+    "updated_at": "2026-12-13T13:32:52.289742+00:00",
+    "updated_by": "lightrag.pipeline",
+    "value": {
+      "token": "50c5a7ac44144f3f921f3a1efc2987ab"
+    },
+    "update_time": 1797168772,
+    "create_time": 1797167071,
+    "_id": "$default/corpus_version"
+  }
+}

@@ -1,0 +1,2023 @@
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d0" for="edge" attr.name="weight" attr.type="double" />
+  <graph edgedefault="undirected">
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" />
+    <node id="MASSTRANSIT" />
+    <node id="ISERVICEPROVIDER" />
+    <node id="APPLICATIONLIVSETTINGHANDLER" />
+    <node id="MYCUSTOMWRITEHANDLER" />
+    <node id="NOTIFICATIONHUB" />
+    <node id="ABP" />
+    <node id="SADGANREPOSITORY" />
+    <node id="SCRIPTDBCONTEXT" />
+    <node id="HANDLER-CONCURRENCY-LIMITER.MD" />
+    <node id="SADGANSEARCH" />
+    <node id="BASEHANDLER" />
+    <node id="CONNECTIONRESOLVERTYPE" />
+    <node id="REQUESTBASE" />
+    <node id="IHANDLEROPERATIONPROGRESS" />
+    <node id="LOCALIZER.GLOBAL.HANDLEROPERATIONPROGRESS" />
+    <node id="APPLICATIONLIVESETTING" />
+    <node id="EMPTYRESPONSEBASE" />
+    <node id="MYREQUEST" />
+    <node id="MYRESPONSE" />
+    <node id="MYENTITY" />
+    <node id="LICENSE" />
+    <node id="CONSUMECONTEXT" />
+    <node id="HTTP" />
+    <node id="DBCONTEXT" />
+    <node id="ABPUNITOFWORKMIDDLEWARE" />
+    <node id="GROUPKEY" />
+    <node id="SCRIPTS" />
+    <node id="GROUPTITLE" />
+    <node id="STEPKEY" />
+    <node id="STEPTITLE" />
+    <node id="ISWRITABLEHANDLER" />
+    <node id="ISENABLEAUDITLOGGING" />
+    <node id="SHOULLIMITCONCURRENTREQUEST" />
+    <node id="RESPONDASYNC" />
+    <node id="SHOULDDISABLEUSEREADONLY" />
+    <node id="SHOULDUNITOFWORKCOMPLETEANDSAVE" />
+    <node id="UOW" />
+    <node id="ONUNITOFWORKCOMPLETED" />
+    <node id="ONAFTERSAVEUNITOFWORK" />
+    <node id="SAVECHANGESASYNC" />
+    <node id="EXECUTESCRIPTBEFORESAVEASYNC" />
+    <node id="AFTERSAVEASYNC" />
+    <node id="BULKCREATEHANDLER" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" />
+    <node id="SALE MODEL WAREHOUSE HANDLER" />
+    <node id="AUTOMAPPER" />
+    <node id="BULKRECREATEHANDLER" />
+    <node id="BULKUPSERTHANDLER" />
+    <node id="INSERTMANYASYNC" />
+    <node id="ONMAP" />
+    <node id="DELETQUERY" />
+    <node id="ONRELATEDENTITIESSEND" />
+    <node id="MAPTORESPONSE" />
+    <node id="ISAUTOSAVE" />
+    <node id="ENTITY" />
+    <node id="TITEM" />
+    <node id="TCREATEREQUEST" />
+    <node id="TCREATERESPONSE" />
+    <node id="BULKCREATEREQUESTBASE" />
+    <node id="IBULKCREATEITEM" />
+    <node id="BULKCREATERESPONSEBASE" />
+    <node id="REQUESTID" />
+    <node id="DB ID" />
+    <node id="SALEMODELWAREHOUSEENTITY" />
+    <node id="CREATESALEMODELWAREHOUSEITEM" />
+    <node id="BULKCREATESALEMODELWAREHOUSEREQUEST" />
+    <node id="BULKDELETEHANDLER" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BULKDELETEHANDLER" />
+    <node id="DELETEHANDLERBASE" />
+    <node id="GROUPPAYMENTJOURNALENTRYSETTINGHANDLER" />
+    <node id="GROUPPAYMENTJOURNALENTRYSETTINGENTITY" />
+    <node id="BULKDELETEREQUESTBASE" />
+    <node id="BULKDELETEGROUPPAYMENTJOURNALENTRYSETTINGREQUEST" />
+    <node id="SERVICEPROVIDER" />
+    <node id="REQUEST" />
+    <node id="SCRIPT" />
+    <node id="METHOD" />
+    <node id="GRID" />
+    <node id="LINE ITEM" />
+    <node id="CLEARQUERY" />
+    <node id="BULKRECREATEINVOICEITEMSHANDLER" />
+    <node id="INVOICEITEMENTITY" />
+    <node id="INVOICEITEMDTO" />
+    <node id="BULKRECREATEINVOICEITEMSREQUEST" />
+    <node id="EXPRESSION&lt;FUNC&lt;INVOICEITEMENTITY,BOOL&gt;&gt;" />
+    <node id="SALESINVOICEJOURNALENTRYSETTINGHANDLER" />
+    <node id="SALESINVOICEJOURNALENTRYSETTINGENTITY" />
+    <node id="SALESINVOICEJOURNALENTRYSETTINGDTO" />
+    <node id="BULKUPSERTSALESINVOICEJOURNALENTRYSETTINGREQUEST" />
+    <node id="EDITABLE GRID" />
+    <node id="MIXED BATCH" />
+    <node id="UPDATEHANDLER" />
+    <node id="CASHARP" />
+    <node id="GUID" />
+    <node id="BULKUPSERTREQUESTBASE" />
+    <node id="ONMAPASYNC" />
+    <node id="UPDATEASYNC" />
+    <node id="GETBYIDASYNC" />
+    <node id="ONFINISHEDASYNC" />
+    <node id="DELETEQUERY" />
+    <node id="IHASISSYSTEM" />
+    <node id="SADGAN" />
+    <node id="ISADGANREPOSITORY" />
+    <node id="IRELATEDENTITIESHANDLER" />
+    <node id="IMAGEFILLERHELPER" />
+    <node id="ERP" />
+    <node id="CREATEOPERATIONALHANDLER" />
+    <node id="CREATESALESRETURNHANDLER" />
+    <node id="CREATECONTROLSETTINGHANDLER" />
+    <node id="CREATEHANDLER" />
+    <node id="CONTROLSETTINGENTITY" />
+    <node id="CREATECONTROLSETTINGREQUEST" />
+    <node id="SALE SRETURNENTITY" />
+    <node id="CREATESALESRETURNREQUEST" />
+    <node id="UPDATEHANDLER.MD" />
+    <node id="BULKCREATEHANDLER.MD" />
+    <node id="IHASSADGANSEARCH" />
+    <node id="IHASSEARCH" />
+    <node id="TRACKINGPARAMETERUNIQUEHASH" />
+    <node id="STATEENUMERATIONID" />
+    <node id="DELETEALLHANDLER" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.DELETEALLHANDLER" />
+    <node id="DELETERELATE-CHECK" />
+    <node id="DELETERESET" />
+    <node id="DELETEREQUEST" />
+    <node id="DELETEREQUESTBASE" />
+    <node id="DELETEALLSETTINGSREQUEST" />
+    <node id="SETTINGENTITY" />
+    <node id="EXPRESSION&lt;FUNC&lt;SETTINGENTITY,BOOL&gt;&gt;" />
+    <node id="ONDELETE" />
+    <node id="BEFOREDELETEMANYASYNC" />
+    <node id="AFTERDELETEMANYASYNC" />
+    <node id="INITIALIZERELATEDENTITIES" />
+    <node id="DELETEHANDLER.MD" />
+    <node id="BULKDELETEHANDLER.MD" />
+    <node id="C#" />
+    <node id="DELETEHANDLER" />
+    <node id="DELETESALES PRICELIST HANDLER" />
+    <node id="SALES PRICELIST ENTITY" />
+    <node id="LOCALSERVICE.LOCALIZER" />
+    <node id="DELETESALES PRICELIST REQUEST" />
+    <node id="CACHE SYNC" />
+    <node id="DELETEALLHANDLER.MD" />
+    <node id="TDELETEREQUEST" />
+    <node id="IENTITYDTO" />
+    <node id="DELETERESPONSEBASE" />
+    <node id="SHOULDINCLUDEWITHDETAILS" />
+    <node id="GETENTITYNAME" />
+    <node id="SALES PRICE MAIN" />
+    <node id="SALES PRICE DEPENDENT" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" />
+    <node id="IEXPORTENGINEFACTORY" />
+    <node id="FILESURLRESPONSE" />
+    <node id="TABLERESPONSEDTO" />
+    <node id="EXPORTSALESINVOICEREPORTHANDLER" />
+    <node id="EXPORTSALESINVOICEREPORTREQUEST" />
+    <node id="SALESINVOICEREPORTROW" />
+    <node id="EXPORTEXCELCOLUMNDEFINITION&lt;TEXPORTITEM&gt;" />
+    <node id="IMPORTHANDLER.MD" />
+    <node id="PAGINATEDHANDLER.MD" />
+    <node id="GETBYIDHANDLER" />
+    <node id="GETBYPREDICATEHANDLER" />
+    <node id="CREATORUSER" />
+    <node id="MODIFIERUSER" />
+    <node id="MONGO CACHE" />
+    <node id="POSTGRESQL" />
+    <node id="GETBYIDTREEHANDLER" />
+    <node id="PROCESSASYNC" />
+    <node id="FINDITEM" />
+    <node id="ONINCLUDES" />
+    <node id="GETPROJECTIONEXPRESSION" />
+    <node id="ONPROJECTEDASYNC" />
+    <node id="FINDFROMDOCUMENT" />
+    <node id="INSERTORUPDATETODOCUMENT" />
+    <node id="POSTPROCESSASYNC" />
+    <node id="SHOULDFETCHFROMMAIN" />
+    <node id="CITIZENSHIPENTITY" />
+    <node id="GETBYIDCITIZENSHIPHANDLER" />
+    <node id="SALESINVOICEDTO" />
+    <node id="SERVER" />
+    <node id="PROJECTMODELDOCUMENTDTO" />
+    <node id="PROJECTMODELENTITY" />
+    <node id="FINANCIALFORMTYPE" />
+    <node id="FORM" />
+    <node id="TRANSLATIONS" />
+    <node id="PROJECTMODELDTO" />
+    <node id="GETBYIDPROJECTMODELREQUEST" />
+    <node id="DTO" />
+    <node id="GETBYIDMYENTITYREQUEST" />
+    <node id="BYIDREQUESTBASE" />
+    <node id="MYAPIROUTES" />
+    <node id="LANGUAGE" />
+    <node id="HYBRIDPROJECTIONCOMPOSER" />
+    <node id="GETBYIDOPERATIONALHANDLERBASE" />
+    <node id="SALESINVOICEENTITY" />
+    <node id="GETBYIDSALINVOICEHANDLER" />
+    <node id="GETSALESINVOICEREQUEST" />
+    <node id="QUERYABLEEXTENSIONS" />
+    <node id="MONGO" />
+    <node id="SQL" />
+    <node id="ITEMS" />
+    <node id="ITEM" />
+    <node id="QUERYABLE" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" />
+    <node id="GETBYCODEHANDLER" />
+    <node id="ISEVICEPROVIDER" />
+    <node id="TGETREQUEST" />
+    <node id="TGETRESPONSE" />
+    <node id="IGUIDDTOBASE" />
+    <node id="HYBRID-PROJECTION.MD" />
+    <node id="GETREPOSITORY" />
+    <node id="CREATORFULLNAME" />
+    <node id="LASTMODIFIERFULLNAME" />
+    <node id="DOCUMENT" />
+    <node id="COMPANYBRANCHNAME" />
+    <node id="FIRSTORDEFAULTASYNC" />
+    <node id="GETSPECIFIEDPROPERTIESHANDLER" />
+    <node id="GETSPECIFIEDPROPERTIESREQUEST" />
+    <node id="GETSPECIFIEDPROPERTIESRESPONSE" />
+    <node id="REPOSITORY.GETOBJECTSPECIFIEDPROPERTIESASYNC" />
+    <node id="PROPERTYDTO" />
+    <node id="APIROUTEADDRESS" />
+    <node id="PAGINATEDSPECIFIEDPROPERTIESHANDLER.MD" />
+    <node id="UPDATESPECIFIEDPROPERTIESHANDLER.MD" />
+    <node id="GETBYIDHANDLER.MD" />
+    <node id="PROPERTY2" />
+    <node id="NAME" />
+    <node id="CODE" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.HANDLERCONCURRENCYLIMITER" />
+    <node id="BASEHANDLER.ONCONSUME" />
+    <node id="CREATENUMBERINGMETHODHANDLERBASE" />
+    <node id="STOCKDOCUMENTENTITY" />
+    <node id="TOLL MANUFACTURING" />
+    <node id="CREATESTOCKENTRYREQUEST" />
+    <node id="CREATETOLLMANUFACTURINGSTOCKENTRYHANDLER" />
+    <node id="CREATETOLLMANUFACTURINGSTOCKISSUEHANDLER" />
+    <node id="CREATESTOCKISSUEREQUEST" />
+    <node id="POSTJOURNALENTRYHANDLERBASE" />
+    <node id="JOURNALENTRYENTITY" />
+    <node id="POSTFOREIGNEXCHANGEREVALUATIONHANDLER" />
+    <node id="CREATEJOURNALENTRYREQUEST" />
+    <node id="UPDATEDEBITANDCREDITDECLARATIONSTATUSHANDLER" />
+    <node id="CREATEDEBITANDCREDITDECLARATIONREQUEST" />
+    <node id="DEBITANDCREDITDECLARATIONENTITY" />
+    <node id="BULKUPSERTSALEOFFERGATEPASSHANDLER" />
+    <node id="CREATESALEOFFERGATEPASSREQUEST" />
+    <node id="SALEOFFERGATEPASSENTITY" />
+    <node id="CREATEINVENTORYRESERVATIONSALEHANDLER" />
+    <node id="CREATEINVENTORYRESERVATIONREQUEST" />
+    <node id="INVENTORYRESERVATIONENTITY" />
+    <node id="IMPORTEXCELHANDLERBASE" />
+    <node id="IUNITOFWORK" />
+    <node id="EXECUTEJOURNALENTRYCARTABLEHANDLER" />
+    <node id="IMPORTEXCELHANDLER" />
+    <node id="CREATEDEBITANDCREDITDECLARATIONHANDLER" />
+    <node id="CREATESTOCKISSUEHANDLER" />
+    <node id="CREATEJOURNALENTRYHANDLER" />
+    <node id="CREATEINVENTORYRESERVATIONHANDLER" />
+    <node id="CREATESTOCKSALEHANDLERBASE" />
+    <node id="POSTJOURNALENTRYHANDLER" />
+    <node id="CARTABLE" />
+    <node id="STOCKENTRY" />
+    <node id="CREATEHANDLER.MD" />
+    <node id="HANDLER.MD" />
+    <node id="BASEHANDLER.MD" />
+    <node id="ADR-0008" />
+    <node id="MICROSOFT" />
+    <node id="PARALLEL WORKERS" />
+    <node id="AMBIENT UOW" />
+    <node id="LEASE" />
+    <node id="FASTENDPOINTS" />
+    <node id="ENDPOINTBASE" />
+    <node id="UPSERTHANDLER" />
+    <node id="LISTHANDLER" />
+    <node id="PAGINATEDHANDLER" />
+    <node id="LOOKUPHANDLER" />
+    <node id="LOOKUPTREEHANDLER" />
+    <node id="PAGINATEDSPECIFIEDPROPERTIESHANDLER" />
+    <node id="UPDATESPECIFIEDPROPERTIESHANDLER" />
+    <node id="IMPORTHANDLER" />
+    <node id="EXPORTEXCELFORREPORTHANDLERBASE" />
+    <node id="IDETAILSREPORTBUILDER" />
+    <node id="SHOULDLIMITCONCURRENTREQUEST" />
+    <node id="DECISIONS/0008-REENTRANT-HANDLER-CONCURRENCY-LOCK-KEYS.MD" />
+    <node id="HANDLERS/BASEHANDLER.MD" />
+    <node id="HANDLERS/CREATEHANDLER.MD" />
+    <node id="HANDLERS/UPDATEHANDLER.MD" />
+    <node id="HANDLERS/DELETEHANDLER.MD" />
+    <node id="HANDLERS/UPSERTHANDLER.MD" />
+    <node id="HANDLERS/BULKCREATEHANDLER.MD" />
+    <node id="HANDLERS/BULKDELETEHANDLER.MD" />
+    <node id="HANDLERS/BULKRECREATEHANDLER.MD" />
+    <node id="HANDLERS/BULKUPSERTHANDLER.MD" />
+    <node id="HANDLERS/GETBYIDHANDLER.MD" />
+    <node id="HANDLERS/GETBYPREDICATEHANDLER.MD" />
+    <node id="HANDLERS/LISTHANDLER.MD" />
+    <node id="HANDLERS/PAGINATEDHANDLER.MD" />
+    <node id="HANDLERS/LOOKUPHANDLER.MD" />
+    <node id="HANDLERS/LOOKUPTREEHANDLER.MD" />
+    <node id="HANDLERS/GETSPECIFIEDPROPERTIESHANDLER.MD" />
+    <node id="HANDLERS/PAGINATEDSPECIFIEDPROPERTIESHANDLER.MD" />
+    <node id="HANDLERS/UPDATESPECIFIEDPROPERTIESHANDLER.MD" />
+    <node id="HANDLERS/IMPORTHANDLER.MD" />
+    <node id="HANDLERS/EXPORTEXCELFORREPORTHANDLERBASE.MD" />
+    <node id="DETAILS-REPORT.MD" />
+    <node id="CREATEITEMHANDLER" />
+    <node id="CREATEITEMREQUEST" />
+    <node id="IMYSERVICE" />
+    <node id="RELATEDENTITY" />
+    <node id="ACTIVATIONREQUESTBASE" />
+    <node id="UPDATETREEHANDLER" />
+    <node id="IMPORTHANDLER&lt;TENTITY,TREQUEST&gt;" />
+    <node id="FASTENDPOINT.MD" />
+    <node id="UPSERTHANDLER.MD" />
+    <node id="BULKRECREATEHANDLER.MD" />
+    <node id="BULKUPSERTHANDLER.MD" />
+    <node id="GETBYPREDICATEHANDLER.MD" />
+    <node id="LISTHANDLER.MD" />
+    <node id="LOOKUPHANDLER.MD" />
+    <node id="LOOKUPTREEHANDLER.MD" />
+    <node id="GETSPECIFIEDPROPERTIESHANDLER.MD" />
+    <node id="CREATETREEHANDLER" />
+    <node id="UPDATEOPERATIONALHANDLER" />
+    <node id="DELETETREEHANDLER" />
+    <node id="BULKCREATETREEHANDLER" />
+    <node id="BULKDELETETREEHANDLER" />
+    <node id="UPSERTHANDLERBASE" />
+    <node id="IMPORTHANDLERBASE" />
+    <node id="MASS TRANSIT" />
+    <node id="BASEHANDLER.GETSERVICERESPONSE" />
+    <node id="CREATEOPERATIONALHANDLERBASE" />
+    <node id="UPDATEOPERATIONALHANDLERBASE" />
+    <node id="DECISIONS/0002-HANDLER-CENTRIC-APPLICATION-LAYER.MD" />
+    <node id="ADR-0002" />
+    <node id="TREE-ENTITY.MD" />
+    <node id="I_HAS_PARENT_WITH_ID" />
+    <node id="I_HAS_ONLY_PARENT_CHILDREN" />
+    <node id="I_HAS_LEAF" />
+    <node id="SHARED HANDLERS" />
+    <node id="MODULES" />
+    <node id="OPERATIONAL DOCUMENT" />
+    <node id="APPLICATION" />
+    <node id="HTTPAPI" />
+    <node id="BUSINESS VALIDATION" />
+    <node id="SCRIPT.MD" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" />
+    <node id="IMPORTCHARTOFACCOUNTHANDLER" />
+    <node id="LEDGERACCOUNTENTITY" />
+    <node id="IMPORTCHARTOFACCOUNTREQUEST" />
+    <node id="IIMPORTENGINEFACTORY" />
+    <node id="EXPORTEXCELFORREPORTHANDLERBASE.MD" />
+    <node id="IMPORTREQUESTBASE" />
+    <node id="RESPONSEBASE" />
+    <node id="IMPORTLEDGERACCOUNTROW" />
+    <node id="ENGLISH_*" />
+    <node id="PERSIAN_*" />
+    <node id="PAGINATEDREASONSHANDLER" />
+    <node id="REASONENTITY" />
+    <node id="FILTERREASONSREQUEST" />
+    <node id="PAGEDRESULTDTO" />
+    <node id="FILTERREASONSRESPONSE" />
+    <node id="REPOSITORY" />
+    <node id="CREATIONTIME" />
+    <node id="ID" />
+    <node id="IMAGE URLS" />
+    <node id="FILTERREQUESTBASE" />
+    <node id="IPAGEDRESULTREQUEST" />
+    <node id="ILIMITEDRESULTREQUEST" />
+    <node id="PAGINATED*" />
+    <node id="COMPANY BRANCH" />
+    <node id="INTERNAL LISTS" />
+    <node id="REPORTS" />
+    <node id="MAIN UI GRIDS" />
+    <node id="EF" />
+    <node id="FILTER" />
+    <node id="ONQUERYABLE" />
+    <node id="ONSORTS" />
+    <node id="IDS" />
+    <node id="COMPANYBRANCHIDS" />
+    <node id="SHOULDRETURNONLYTOTALCOUNT" />
+    <node id="IGNORESOFTDELETE" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" />
+    <node id="TREEHELPER" />
+    <node id="LOOKUPFIXEDASSETCATEGORYHANDLER" />
+    <node id="LOOKUPFINANCIALSETTINGPURPOSETREEHANDLER" />
+    <node id="FIXEDASSETCATEGORYENTITY" />
+    <node id="PAGINATEDTREEHANDLER" />
+    <node id="LOOKUPFIXEDASSETCATEGORYREQUEST" />
+    <node id="LOOKUPFIXEDASSETCATEGORYRESPONSE" />
+    <node id="FINANCIALSETTINGPURPOSETREEENTITY" />
+    <node id="LOOKUPFINANCIALSETTINGPURPOSETREEREQUEST" />
+    <node id="LOOKUPFINANCIALSETTINGPURPOSETREERESPONSE" />
+    <node id="LOOKUPBALANCESHEETSETTINGSHANDLER" />
+    <node id="LOOKUPCASHFLOWITEMSHANDLER" />
+    <node id="LOOKUPREQUESTBASE" />
+    <node id="SADGANERP" />
+    <node id="WAREHOUSEENTITY" />
+    <node id="FILTERWAREHOUSESREQUEST" />
+    <node id="FILTERWAREHOUSESRESPONSE" />
+    <node id="USER" />
+    <node id="TREE" />
+    <node id="PAGINATED SPECIFIED PROPERTIES HANDLER" />
+    <node id="PAGINATED HANDLER" />
+    <node id="PAGINATED SERVICE RESPONSE BY HANDLER TYPE" />
+    <node id="BASE HANDLER" />
+    <node id="GET SPECIFIED PROPERTIES HANDLER" />
+    <node id="PAGINATED SPECIFIED PROPERTIES REQUEST" />
+    <node id="PAGED RESULT DTO" />
+    <node id="ISERVICE PROVIDER" />
+    <node id="DASHBOARDS" />
+    <node id="CROSS-MODULE GRIDS" />
+    <node id="REPORTING" />
+    <node id="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER" />
+    <node id="UPDATESPECIFIEDPROPERTIESREQUEST" />
+    <node id="UPDATESPECIFIEDPROPERTIESRESPONSE" />
+    <node id="ISENABLED" />
+    <node id="SERVICEDPROVIDER" />
+    <node id="UPSERTLEDGERACCOUNTREQUEST" />
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="MASSTRANSIT">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="ISERVICEPROVIDER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="APPLICATIONLIVSETTINGHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="MYCUSTOMWRITEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="NOTIFICATIONHUB">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="ABP">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="SADGANREPOSITORY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="SCRIPTDBCONTEXT">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="HANDLER-CONCURRENCY-LIMITER.MD">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BASEHANDLER" target="SADGANSEARCH">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="MASSTRANSIT" target="RESPONDASYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="MASSTRANSIT" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ISERVICEPROVIDER" target="BULKCREATEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="ISERVICEPROVIDER" target="BULKUPSERTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="ISERVICEPROVIDER" target="DELETEALLHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="ISERVICEPROVIDER" target="GETSPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ISERVICEPROVIDER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ISERVICEPROVIDER" target="PAGINATEDHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="APPLICATIONLIVSETTINGHANDLER" target="APPLICATIONLIVESETTING">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="APPLICATIONLIVSETTINGHANDLER" target="EMPTYRESPONSEBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="MYCUSTOMWRITEHANDLER" target="MYREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="MYCUSTOMWRITEHANDLER" target="MYRESPONSE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="MYCUSTOMWRITEHANDLER" target="MYENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="NOTIFICATIONHUB" target="IHANDLEROPERATIONPROGRESS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ABP" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="HANDLER-CONCURRENCY-LIMITER.MD" target="SHOULLIMITCONCURRENTREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="HANDLER-CONCURRENCY-LIMITER.MD" target="SHOULDLIMITCONCURRENTREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGANSEARCH" target="UPSERTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="CONNECTIONRESOLVERTYPE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="REQUESTBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="IHANDLEROPERATIONPROGRESS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="LICENSE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="CONSUMECONTEXT">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="HTTP">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="DBCONTEXT">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="ABPUNITOFWORKMIDDLEWARE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="GETSPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">12.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="PROPERTY2">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="CREATEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="UPDATEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="DELETEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="DELETEALLHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="UPSERTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="BULKCREATEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="BULKDELETEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="BULKUPSERTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="LISTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="IMPORTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="EXPORTEXCELFORREPORTHANDLERBASE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="HANDLERS/BASEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="BASEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="SERVICEPROVIDER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BASEHANDLER" target="MYENTITY">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="CONNECTIONRESOLVERTYPE" target="SHOULDDISABLEUSEREADONLY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="REQUESTBASE" target="TDELETEREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="IHANDLEROPERATIONPROGRESS" target="LOCALIZER.GLOBAL.HANDLEROPERATIONPROGRESS">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="APPLICATIONLIVESETTING" target="GETBYIDHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="EMPTYRESPONSEBASE" target="BULKDELETEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="MYENTITY" target="UPDATESPECIFIEDPROPERTIESREQUEST">
+      <data key="d0">2.0</data>
+    </edge>
+    <edge source="GROUPKEY" target="SCRIPTS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GROUPKEY" target="GROUPTITLE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="STEPKEY" target="STEPTITLE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="ISWRITABLEHANDLER" target="ISENABLEAUDITLOGGING">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SHOULDUNITOFWORKCOMPLETEANDSAVE" target="UOW">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="UOW" target="ONUNITOFWORKCOMPLETED">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="UOW" target="ONAFTERSAVEUNITOFWORK">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="UOW" target="SAVECHANGESASYNC">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="UOW" target="EXECUTESCRIPTBEFORESAVEASYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UOW" target="AFTERSAVEASYNC">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="UOW" target="JOURNALENTRYENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UOW" target="STOCKENTRY">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="UOW" target="ADR-0008">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UOW" target="ENTITY">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS">
+      <data key="d0">17.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="SALE MODEL WAREHOUSE HANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="AUTOMAPPER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="BULKRECREATEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="BULKUPSERTHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="INSERTMANYASYNC">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="ONMAP">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="DELETQUERY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="ONRELATEDENTITIESSEND">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="MAPTORESPONSE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="ISAUTOSAVE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="ENTITY">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="TITEM">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="TCREATEREQUEST">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="TCREATERESPONSE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="HANDLERS/BULKCREATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="HANDLERS/BULKRECREATEHANDLER.MD">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="BULKCREATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER" target="BULKCREATETREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="BULKRECREATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="BULKUPSERTHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="DELETEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="GETSPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="FASTENDPOINTS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="ENDPOINTBASE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="IDETAILSREPORTBUILDER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="SHOULDLIMITCONCURRENTREQUEST">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="LISTHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="PAGINATEDHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="LOOKUPHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS" target="UPSERTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SALE MODEL WAREHOUSE HANDLER" target="SALEMODELWAREHOUSEENTITY">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SALE MODEL WAREHOUSE HANDLER" target="CREATESALEMODELWAREHOUSEITEM">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SALE MODEL WAREHOUSE HANDLER" target="BULKCREATESALEMODELWAREHOUSEREQUEST">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="SADGAN">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="CREATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="GETBYIDHANDLER">
+      <data key="d0">17.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="GETPROJECTIONEXPRESSION">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="HYBRIDPROJECTIONCOMPOSER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="AUTOMAPPER" target="GETBYPREDICATEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="CLEARQUERY">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="ONMAP">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="INSERTMANYASYNC">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="BULKUPSERTHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="BULKRECREATEINVOICEITEMSHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="BULKRECREATEHANDLER.MD">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKRECREATEHANDLER" target="BULKCREATETREEHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="SALESINVOICEJOURNALENTRYSETTINGHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="EDITABLE GRID">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="MIXED BATCH">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="UPDATEHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="CASHARP">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="GUID">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="BULKUPSERTREQUESTBASE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="ONMAP">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="ONMAPASYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="UPDATEASYNC">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="GETBYIDASYNC">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="ONFINISHEDASYNC">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="DELETEQUERY">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="IHASISSYSTEM">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="HANDLERS/BULKUPSERTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKUPSERTHANDLER" target="BULKUPSERTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ONMAP" target="GETBYIDHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ONMAP" target="ONMAPASYNC">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ONMAP" target="LISTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="TITEM" target="IBULKCREATEITEM">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="TCREATEREQUEST" target="BULKCREATEREQUESTBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="TCREATERESPONSE" target="BULKCREATERESPONSEBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATERESPONSEBASE" target="REQUESTID">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATERESPONSEBASE" target="DB ID">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKCREATERESPONSEBASE" target="BULKRECREATEINVOICEITEMSHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.BULKDELETEHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="DELETEHANDLERBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="GROUPPAYMENTJOURNALENTRYSETTINGHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="BULKDELETEREQUESTBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="SERVICEPROVIDER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="REQUEST">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="SCRIPT">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="METHOD">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="GRID">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="LINE ITEM">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="DELETEALLHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="HANDLERS/BULKDELETEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="BULKDELETEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER" target="BULKDELETETREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEHANDLERBASE" target="DELETEALLHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEHANDLERBASE" target="DELETEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="GROUPPAYMENTJOURNALENTRYSETTINGHANDLER" target="GROUPPAYMENTJOURNALENTRYSETTINGENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GROUPPAYMENTJOURNALENTRYSETTINGHANDLER" target="BULKDELETEGROUPPAYMENTJOURNALENTRYSETTINGREQUEST">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="BULKRECREATEINVOICEITEMSHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="DELETEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="GETBYIDSALINVOICEHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="IMPORTCHARTOFACCOUNTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="LISTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="LOOKUPFIXEDASSETCATEGORYHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="LOOKUPFINANCIALSETTINGPURPOSETREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SERVICEPROVIDER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CLEARQUERY" target="EXPRESSION&lt;FUNC&lt;INVOICEITEMENTITY,BOOL&gt;&gt;">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="BULKRECREATEINVOICEITEMSHANDLER" target="INVOICEITEMENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKRECREATEINVOICEITEMSHANDLER" target="INVOICEITEMDTO">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="BULKRECREATEINVOICEITEMSHANDLER" target="BULKRECREATEINVOICEITEMSREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SALESINVOICEJOURNALENTRYSETTINGHANDLER" target="SALESINVOICEJOURNALENTRYSETTINGENTITY">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SALESINVOICEJOURNALENTRYSETTINGHANDLER" target="SALESINVOICEJOURNALENTRYSETTINGDTO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SALESINVOICEJOURNALENTRYSETTINGHANDLER" target="BULKUPSERTSALESINVOICEJOURNALENTRYSETTINGREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER" target="HANDLERS/UPDATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER" target="ACTIVATIONREQUESTBASE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER" target="UPDATETREEHANDLER">
+      <data key="d0">14.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER" target="UPDATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GUID" target="ISADGANREPOSITORY">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="ONMAPASYNC" target="GETBYIDHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ONMAPASYNC" target="GETBYIDOPERATIONALHANDLERBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ONMAPASYNC" target="LISTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEQUERY" target="DELETEALLHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELETEQUERY" target="DELETEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="IHASISSYSTEM" target="DELETEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN" target="ISADGANREPOSITORY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN" target="IRELATEDENTITIESHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN" target="IMAGEFILLERHELPER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN" target="ERP">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN" target="CREATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN" target="UPDATEHANDLER.MD">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN" target="BULKCREATEHANDLER.MD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SADGAN" target="IHASSADGANSEARCH">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN" target="IHASSEARCH">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN" target="SERVER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SADGAN" target="PAGINATED SPECIFIED PROPERTIES HANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="ISADGANREPOSITORY" target="CREATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="IRELATEDENTITIESHANDLER" target="CREATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="IRELATEDENTITIESHANDLER" target="DELETEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="IMAGEFILLERHELPER" target="CREATEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ERP" target="CREATEOPERATIONALHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATEOPERATIONALHANDLER" target="CREATESALESRETURNHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATEOPERATIONALHANDLER" target="CREATEHANDLER">
+      <data key="d0">13.0</data>
+    </edge>
+    <edge source="CREATEOPERATIONALHANDLER" target="CREATEOPERATIONALHANDLERBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="CREATESALESRETURNHANDLER" target="SALE SRETURNENTITY">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="CREATESALESRETURNHANDLER" target="CREATESALESRETURNREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATECONTROLSETTINGHANDLER" target="CREATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATECONTROLSETTINGHANDLER" target="CONTROLSETTINGENTITY">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="CREATECONTROLSETTINGHANDLER" target="CREATECONTROLSETTINGREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATEHANDLER" target="HANDLERS/CREATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEHANDLER" target="CREATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEHANDLER" target="CREATETREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CONTROLSETTINGENTITY" target="CREATECONTROLSETTINGREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SALE SRETURNENTITY" target="CREATESALESRETURNREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SALE SRETURNENTITY" target="STATEENUMERATIONID">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="CREATESALESRETURNREQUEST" target="TRACKINGPARAMETERUNIQUEHASH">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER.MD" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="UPDATEHANDLER.MD" target="UPSERTHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="BULKCREATEHANDLER.MD" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="IHASSADGANSEARCH" target="IHASSEARCH">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.DELETEALLHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="DELETERELATE-CHECK">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="DELETERESET">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="DELETEREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="EXPRESSION&lt;FUNC&lt;SETTINGENTITY,BOOL&gt;&gt;">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="ONDELETE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="BEFOREDELETEMANYASYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="AFTERDELETEMANYASYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="INITIALIZERELATEDENTITIES">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="DELETEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="BULKDELETEHANDLER.MD">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="C#">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="DELETEALLHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEALLHANDLER" target="DELETEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEREQUEST" target="DELETEREQUESTBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELETEALLSETTINGSREQUEST" target="SETTINGENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ONDELETE" target="DELETEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BEFOREDELETEMANYASYNC" target="DELETEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="AFTERDELETEMANYASYNC" target="DELETEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="INITIALIZERELATEDENTITIES" target="DELETEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEHANDLER.MD" target="DELETEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKDELETEHANDLER.MD" target="DELETEHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="C#" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="C#" target="MICROSOFT">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="C#" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="DELETESALES PRICELIST HANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="CACHE SYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="DELETEALLHANDLER.MD">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="TDELETEREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="DELETERESPONSEBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="SHOULDINCLUDEWITHDETAILS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="GETENTITYNAME">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="HANDLERS/DELETEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETEHANDLER" target="DELETETREEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="DELETESALES PRICELIST HANDLER" target="SALES PRICELIST ENTITY">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="DELETESALES PRICELIST HANDLER" target="LOCALSERVICE.LOCALIZER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DELETESALES PRICELIST HANDLER" target="DELETESALES PRICELIST REQUEST">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELETESALES PRICELIST HANDLER" target="SALES PRICE MAIN">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="DELETESALES PRICELIST HANDLER" target="SALES PRICE DEPENDENT">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="TDELETEREQUEST" target="IENTITYDTO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETENTITYNAME" target="GETBYPREDICATEHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="IEXPORTENGINEFACTORY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="FILESURLRESPONSE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="TABLERESPONSEDTO">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="EXPORTSALESINVOICEREPORTHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="EXPORTEXCELCOLUMNDEFINITION&lt;TEXPORTITEM&gt;">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="IMPORTHANDLER.MD">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.EXPORTEXCELFORREPORTHANDLERBASE&lt;TREQUEST, TEXPORTITEM&gt;" target="PAGINATEDHANDLER.MD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="TABLERESPONSEDTO" target="IMPORTCHARTOFACCOUNTHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="EXPORTSALESINVOICEREPORTHANDLER" target="EXPORTSALESINVOICEREPORTREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="EXPORTSALESINVOICEREPORTHANDLER" target="SALESINVOICEREPORTROW">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER.MD" target="PAGINATEDHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETBYPREDICATEHANDLER">
+      <data key="d0">23.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="CREATORUSER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="MODIFIERUSER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="MONGO CACHE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="POSTGRESQL">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETBYIDTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="PROCESSASYNC">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="FINDITEM">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="ONINCLUDES">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETPROJECTIONEXPRESSION">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="ONPROJECTEDASYNC">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="FINDFROMDOCUMENT">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="INSERTORUPDATETODOCUMENT">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="POSTPROCESSASYNC">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="SHOULDFETCHFROMMAIN">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="CITIZENSHIPENTITY">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETBYIDCITIZENSHIPHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="SALESINVOICEDTO">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="PROJECTMODELENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="PROJECTMODELDTO">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETBYIDPROJECTMODELREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="DTO">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETBYIDMYENTITYREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="HANDLERS/GETBYIDHANDLER.MD">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="GETBYIDHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDHANDLER" target="HYBRID-PROJECTION.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYPREDICATEHANDLER" target="HANDLERS/GETBYPREDICATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYPREDICATEHANDLER" target="GETBYPREDICATEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATORUSER" target="USER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATORUSER" target="PAGINATEDHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="MODIFIERUSER" target="USER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="MODIFIERUSER" target="PAGINATEDHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="GETBYIDTREEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PROCESSASYNC" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="ONINCLUDES" target="EF">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ONINCLUDES" target="LISTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETPROJECTIONEXPRESSION" target="SQL">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="GETPROJECTIONEXPRESSION" target="SALESINVOICEENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETPROJECTIONEXPRESSION" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETPROJECTIONEXPRESSION" target="HYBRID-PROJECTION.MD">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="ONPROJECTEDASYNC" target="GETBYIDOPERATIONALHANDLERBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="FINDFROMDOCUMENT" target="MONGO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="INSERTORUPDATETODOCUMENT" target="MONGO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SALESINVOICEDTO" target="SALESINVOICEENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PROJECTMODELDOCUMENTDTO" target="PROJECTMODELENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PROJECTMODELDOCUMENTDTO" target="FINANCIALFORMTYPE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="FINANCIALFORMTYPE" target="FORM">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="FORM" target="TRANSLATIONS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="TRANSLATIONS" target="LANGUAGE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="TRANSLATIONS" target="LISTHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDMYENTITYREQUEST" target="BYIDREQUESTBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDMYENTITYREQUEST" target="MYAPIROUTES">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDOPERATIONALHANDLERBASE" target="SALESINVOICEENTITY">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SALESINVOICEENTITY" target="ITEMS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYIDSALINVOICEHANDLER" target="GETSALESINVOICEREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETBYIDSALINVOICEHANDLER" target="QUERYABLEEXTENSIONS">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="QUERYABLEEXTENSIONS" target="QUERYABLE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="MONGO" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="MONGO" target="DOCUMENT">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SQL" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="ITEMS" target="ITEM">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="GETBYCODEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="ISEVICEPROVIDER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="TGETREQUEST">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="TGETRESPONSE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="IGUIDDTOBASE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="CREATORFULLNAME">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="LASTMODIFIERFULLNAME">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.GETBYPREDICATEHANDLER" target="COMPANYBRANCHNAME">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="GETBYCODEHANDLER" target="GETREPOSITORY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETBYCODEHANDLER" target="FIRSTORDEFAULTASYNC">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="GETREPOSITORY" target="LISTHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="GETSPECIFIEDPROPERTIESREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="GETSPECIFIEDPROPERTIESRESPONSE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="REPOSITORY.GETOBJECTSPECIFIEDPROPERTIESASYNC">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="APIROUTEADDRESS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="PAGINATEDSPECIFIEDPROPERTIESHANDLER.MD">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="UPDATESPECIFIEDPROPERTIESHANDLER.MD">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="GETBYIDHANDLER.MD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="PAGINATEDSPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="HANDLERS/GETSPECIFIEDPROPERTIESHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER" target="GETSPECIFIEDPROPERTIESHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESREQUEST" target="PROPERTY2">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESREQUEST" target="NAME">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESREQUEST" target="CODE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESRESPONSE" target="PROPERTYDTO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESRESPONSE" target="PAGED RESULT DTO">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="PAGINATEDSPECIFIEDPROPERTIESHANDLER.MD" target="PAGINATEDSPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.HANDLERCONCURRENCYLIMITER" target="BASEHANDLER.ONCONSUME">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.HANDLERCONCURRENCYLIMITER" target="IUNITOFWORK">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATENUMBERINGMETHODHANDLERBASE" target="STOCKDOCUMENTENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATENUMBERINGMETHODHANDLERBASE" target="STOCKENTRY">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="STOCKDOCUMENTENTITY" target="CREATETOLLMANUFACTURINGSTOCKENTRYHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="STOCKDOCUMENTENTITY" target="CREATETOLLMANUFACTURINGSTOCKISSUEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="STOCKDOCUMENTENTITY" target="IMPORTEXCELHANDLERBASE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="STOCKDOCUMENTENTITY" target="CREATESTOCKISSUEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="STOCKDOCUMENTENTITY" target="CREATESTOCKSALEHANDLERBASE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="TOLL MANUFACTURING" target="CREATESTOCKENTRYREQUEST">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="CREATESTOCKENTRYREQUEST" target="CREATETOLLMANUFACTURINGSTOCKENTRYHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATETOLLMANUFACTURINGSTOCKISSUEHANDLER" target="CREATESTOCKISSUEREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="POSTJOURNALENTRYHANDLERBASE" target="JOURNALENTRYENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="POSTJOURNALENTRYHANDLERBASE" target="CREATEJOURNALENTRYREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="POSTJOURNALENTRYHANDLERBASE" target="POSTJOURNALENTRYHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="JOURNALENTRYENTITY" target="POSTFOREIGNEXCHANGEREVALUATIONHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="JOURNALENTRYENTITY" target="CREATEJOURNALENTRYHANDLER">
+      <data key="d0">17.0</data>
+    </edge>
+    <edge source="JOURNALENTRYENTITY" target="EXECUTEJOURNALENTRYCARTABLEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="JOURNALENTRYENTITY" target="ADR-0008">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="JOURNALENTRYENTITY" target="PARALLEL WORKERS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="JOURNALENTRYENTITY" target="AMBIENT UOW">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="POSTFOREIGNEXCHANGEREVALUATIONHANDLER" target="CREATEJOURNALENTRYREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATEJOURNALENTRYREQUEST" target="EXECUTEJOURNALENTRYCARTABLEHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="UPDATEDEBITANDCREDITDECLARATIONSTATUSHANDLER" target="CREATEDEBITANDCREDITDECLARATIONREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPDATEDEBITANDCREDITDECLARATIONSTATUSHANDLER" target="DEBITANDCREDITDECLARATIONENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DEBITANDCREDITDECLARATIONENTITY" target="CREATEDEBITANDCREDITDECLARATIONHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="BULKUPSERTSALEOFFERGATEPASSHANDLER" target="CREATESALEOFFERGATEPASSREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKUPSERTSALEOFFERGATEPASSHANDLER" target="SALEOFFERGATEPASSENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEINVENTORYRESERVATIONSALEHANDLER" target="CREATEINVENTORYRESERVATIONREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEINVENTORYRESERVATIONSALEHANDLER" target="INVENTORYRESERVATIONENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="INVENTORYRESERVATIONENTITY" target="CREATEINVENTORYRESERVATIONHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="IMPORTEXCELHANDLERBASE" target="IMPORTEXCELHANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="EXECUTEJOURNALENTRYCARTABLEHANDLER" target="CARTABLE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="CREATEJOURNALENTRYHANDLER" target="ADR-0008">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEHANDLER.MD" target="HANDLER.MD">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="CREATEHANDLER.MD" target="BASEHANDLER.MD">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="CREATEHANDLER.MD" target="UPSERTHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="AMBIENT UOW" target="LEASE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="FASTENDPOINTS" target="ENDPOINTBASE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="FASTENDPOINTS" target="FASTENDPOINT.MD">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="FASTENDPOINTS" target="HTTPAPI">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UPSERTHANDLER" target="HANDLERS/UPSERTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPSERTHANDLER" target="UPSERTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPSERTHANDLER" target="UPSERTHANDLERBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UPSERTHANDLER" target="UPSERTHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UPSERTHANDLER" target="SERVICEDPROVIDER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="UPSERTHANDLER" target="BULKUPSERTHANDLER.MD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="PAGINATEDHANDLER">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="LOOKUPHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="HANDLERS/LISTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="LISTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="PAGINATEDREASONSHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="REPOSITORY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="CREATIONTIME">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="ID">
+      <data key="d0">13.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="IMAGE URLS">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="FILTERREQUESTBASE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="INTERNAL LISTS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="REPORTS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="MAIN UI GRIDS">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="FILTER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="ONQUERYABLE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="ONSORTS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="IDS">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="COMPANYBRANCHIDS">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="SHOULDRETURNONLYTOTALCOUNT">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="LISTHANDLER" target="IGNORESOFTDELETE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="HANDLERS/PAGINATEDHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="PAGINATED*">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="COMPANY BRANCH">
+      <data key="d0">15.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="MAIN UI GRIDS">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="SADGANERP">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="PAGINATEDTREEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="WAREHOUSEENTITY">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="FILTERWAREHOUSESREQUEST">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="PAGINATEDHANDLER" target="PAGEDRESULTDTO">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPHANDLER" target="LOOKUPTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPHANDLER" target="HANDLERS/LOOKUPHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPHANDLER" target="LOOKUPHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="LOOKUPHANDLER" target="LOOKUPREQUESTBASE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="LOOKUPTREEHANDLER" target="HANDLERS/LOOKUPTREEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPTREEHANDLER" target="LOOKUPTREEHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATEDSPECIFIEDPROPERTIESHANDLER" target="HANDLERS/PAGINATEDSPECIFIEDPROPERTIESHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPDATESPECIFIEDPROPERTIESHANDLER" target="HANDLERS/UPDATESPECIFIEDPROPERTIESHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="IMPORTHANDLER" target="HANDLERS/IMPORTHANDLER.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="IMPORTHANDLER" target="IMPORTHANDLER&lt;TENTITY,TREQUEST&gt;">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="IMPORTHANDLER" target="IMPORTHANDLERBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="EXPORTEXCELFORREPORTHANDLERBASE" target="HANDLERS/EXPORTEXCELFORREPORTHANDLERBASE.MD">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="EXPORTEXCELFORREPORTHANDLERBASE" target="EXPORTEXCELFORREPORTHANDLERBASE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="IDETAILSREPORTBUILDER" target="DETAILS-REPORT.MD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="IDETAILSREPORTBUILDER" target="IDETAILSREPORTBUILDER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SHOULDLIMITCONCURRENTREQUEST" target="DECISIONS/0008-REENTRANT-HANDLER-CONCURRENCY-LOCK-KEYS.MD">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="CREATEITEMHANDLER" target="CREATEITEMREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEITEMHANDLER" target="IMYSERVICE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="CREATEITEMHANDLER" target="RELATEDENTITY">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="UPDATETREEHANDLER" target="UPDATEOPERATIONALHANDLER">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="UPDATETREEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="GETSPECIFIEDPROPERTIESHANDLER.MD" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">4.0</data>
+    </edge>
+    <edge source="CREATETREEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="UPDATEOPERATIONALHANDLER" target="UPDATEOPERATIONALHANDLERBASE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="DELETETREEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BULKCREATETREEHANDLER" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPSERTHANDLERBASE" target="SERVICEDPROVIDER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="UPSERTHANDLERBASE" target="UPSERTLEDGERACCOUNTREQUEST">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="MASS TRANSIT" target="BASEHANDLER.GETSERVICERESPONSE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="CREATEOPERATIONALHANDLERBASE" target="OPERATIONAL DOCUMENT">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="DECISIONS/0002-HANDLER-CENTRIC-APPLICATION-LAYER.MD" target="ADR-0002">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="TREE-ENTITY.MD" target="I_HAS_PARENT_WITH_ID">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="TREE-ENTITY.MD" target="I_HAS_ONLY_PARENT_CHILDREN">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="TREE-ENTITY.MD" target="I_HAS_LEAF">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="TREE-ENTITY.MD" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SHARED HANDLERS" target="MODULES">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="MODULES" target="APPLICATION">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="BUSINESS VALIDATION" target="SCRIPT.MD">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="IMPORTCHARTOFACCOUNTHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="IIMPORTENGINEFACTORY">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="EXPORTEXCELFORREPORTHANDLERBASE.MD">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="IMPORTREQUESTBASE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="RESPONSEBASE">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="ENGLISH_*">
+      <data key="d0">5.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.IMPORTHANDLER" target="PERSIAN_*">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="IMPORTCHARTOFACCOUNTHANDLER" target="LEDGERACCOUNTENTITY">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="IMPORTCHARTOFACCOUNTHANDLER" target="IMPORTCHARTOFACCOUNTREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="IMPORTCHARTOFACCOUNTHANDLER" target="IMPORTLEDGERACCOUNTROW">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="LEDGERACCOUNTENTITY" target="UPSERTLEDGERACCOUNTREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATEDREASONSHANDLER" target="REASONENTITY">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="PAGINATEDREASONSHANDLER" target="FILTERREASONSREQUEST">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="PAGINATEDREASONSHANDLER" target="PAGEDRESULTDTO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGEDRESULTDTO" target="FILTERREASONSRESPONSE">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="PAGEDRESULTDTO" target="FILTERWAREHOUSESRESPONSE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="REPOSITORY" target="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="FILTERREQUESTBASE" target="IPAGEDRESULTREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="FILTERREQUESTBASE" target="ILIMITEDRESULTREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" target="TREEHELPER">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" target="LOOKUPFIXEDASSETCATEGORYHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" target="LOOKUPFINANCIALSETTINGPURPOSETREEHANDLER">
+      <data key="d0">10.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" target="PAGINATEDTREEHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" target="LOOKUPBALANCESHEETSETTINGSHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.LOOKUPTREEHANDLER" target="LOOKUPCASHFLOWITEMSHANDLER">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPFIXEDASSETCATEGORYHANDLER" target="FIXEDASSETCATEGORYENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LOOKUPFIXEDASSETCATEGORYHANDLER" target="LOOKUPFIXEDASSETCATEGORYREQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LOOKUPFIXEDASSETCATEGORYHANDLER" target="LOOKUPFIXEDASSETCATEGORYRESPONSE">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LOOKUPFINANCIALSETTINGPURPOSETREEHANDLER" target="FINANCIALSETTINGPURPOSETREEENTITY">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="LOOKUPFINANCIALSETTINGPURPOSETREEHANDLER" target="LOOKUPFINANCIALSETTINGPURPOSETREEREQUEST">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="LOOKUPFINANCIALSETTINGPURPOSETREEHANDLER" target="LOOKUPFINANCIALSETTINGPURPOSETREERESPONSE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATEDTREEHANDLER" target="TREE">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="PAGINATED HANDLER">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="PAGINATED SERVICE RESPONSE BY HANDLER TYPE">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="BASE HANDLER">
+      <data key="d0">6.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="GET SPECIFIED PROPERTIES HANDLER">
+      <data key="d0">3.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="PAGINATED SPECIFIED PROPERTIES REQUEST">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="PAGED RESULT DTO">
+      <data key="d0">8.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="ISERVICE PROVIDER">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="DASHBOARDS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="CROSS-MODULE GRIDS">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="PAGINATED SPECIFIED PROPERTIES HANDLER" target="REPORTING">
+      <data key="d0">7.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER" target="UPDATESPECIFIEDPROPERTIESREQUEST">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER" target="UPDATESPECIFIEDPROPERTIESRESPONSE">
+      <data key="d0">9.0</data>
+    </edge>
+    <edge source="SADGAN.SHARED.SERVER.APPLICATION.HANDLERS.UPDATESPECIFIEDPROPERTIESHANDLER" target="ISENABLED">
+      <data key="d0">1.0</data>
+    </edge>
+    <edge source="UPDATESPECIFIEDPROPERTIESREQUEST" target="ISENABLED">
+      <data key="d0">2.0</data>
+    </edge>
+  </graph>
+</graphml>

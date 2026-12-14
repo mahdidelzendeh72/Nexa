@@ -1,0 +1,2308 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d13" for="edge" attr.name="truncate" attr.type="string"/>
+<key id="d12" for="edge" attr.name="created_at" attr.type="long"/>
+<key id="d11" for="edge" attr.name="file_path" attr.type="string"/>
+<key id="d10" for="edge" attr.name="source_id" attr.type="string"/>
+<key id="d9" for="edge" attr.name="keywords" attr.type="string"/>
+<key id="d8" for="edge" attr.name="description" attr.type="string"/>
+<key id="d7" for="edge" attr.name="weight" attr.type="double"/>
+<key id="d6" for="node" attr.name="truncate" attr.type="string"/>
+<key id="d5" for="node" attr.name="created_at" attr.type="long"/>
+<key id="d4" for="node" attr.name="file_path" attr.type="string"/>
+<key id="d3" for="node" attr.name="source_id" attr.type="string"/>
+<key id="d2" for="node" attr.name="description" attr.type="string"/>
+<key id="d1" for="node" attr.name="entity_type" attr.type="string"/>
+<key id="d0" for="node" attr.name="entity_id" attr.type="string"/>
+<graph edgedefault="undirected"><node id="BaseHandler">
+  <data key="d0">BaseHandler</data>
+  <data key="d1">artifact</data>
+  <data key="d2">A class associated with six static helper methods described in the table.&lt;SEP&gt;Generic root class for request handlers in Sadgan.Shared.Server.Application.Handlers. It implements MassTransit IConsumer&lt;TRequest&gt; and orchestrates request processing.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000&lt;SEP&gt;doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="MassTransit">
+  <data key="d0">MassTransit</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Messaging framework whose IConsumer&lt;TRequest&gt; interface is implemented by BaseHandler.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="IConsumer&lt;TRequest&gt;">
+  <data key="d0">IConsumer&lt;TRequest&gt;</data>
+  <data key="d1">artifact</data>
+  <data key="d2">MassTransit consumer interface implemented by BaseHandler for handling requests of type TRequest.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Request Pipeline">
+  <data key="d0">Request Pipeline</data>
+  <data key="d1">method</data>
+  <data key="d2">Handler workflow that performs license checks, request hooks, preprocessing, permission checks, business processing, post-processing, unit-of-work saving, and completion side effects.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="IServiceProvider">
+  <data key="d0">IServiceProvider</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Dependency-injection service provider passed to the BaseHandler constructor; handlers resolve other services at runtime.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetService&lt;T&gt;()">
+  <data key="d0">GetService&lt;T&gt;()</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler instance helper that resolves a service through dependency injection at runtime.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetRepository&lt;TEntity&gt;()">
+  <data key="d0">GetRepository&lt;TEntity&gt;()</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler instance helper that retrieves an ISadganRepository for the current module.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Unit of Work">
+  <data key="d0">Unit of Work</data>
+  <data key="d1">concept</data>
+  <data key="d2">Transactional scope used by eligible handlers to save changes; root writable handlers own their unit of work, while nested handlers reuse the ambient one.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Read-Only Root Handlers">
+  <data key="d0">Read-Only Root Handlers</data>
+  <data key="d1">concept</data>
+  <data key="d2">Root handlers that are not writable and do not disable read-only behavior; they do not create a unit of work and use the request dependency-injection scope.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Root Writable Handlers">
+  <data key="d0">Root Writable Handlers</data>
+  <data key="d1">concept</data>
+  <data key="d2">Root handlers that perform writes and own creation, completion, and disposal of their transactional unit of work.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ABP Unit of Work Middleware">
+  <data key="d0">ABP Unit of Work Middleware</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Middleware retained for read routes and ABP framework endpoints; the gateway skips it only for writable handler routes.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="DbContext">
+  <data key="d0">DbContext</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Database context that requires an ambient unit of work in the described ABP framework behavior.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="HandlerConcurrencyLimiter">
+  <data key="d0">HandlerConcurrencyLimiter</data>
+  <data key="d1">artifact</data>
+  <data key="d2">In-process concurrency limiter that uses semaphore-based request limiting and shared lock keys.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Concurrency Leases">
+  <data key="d0">Concurrency Leases</data>
+  <data key="d1">concept</data>
+  <data key="d2">Leases acquired inside an ambient unit of work and released only after that unit of work completes or is disposed.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="IHandlerOperationProgress">
+  <data key="d0">IHandlerOperationProgress</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Progress-reporting service used by supported root writable handlers to report live operation progress to the current user.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="SignalR">
+  <data key="d0">SignalR</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Technology used to deliver writable-handler operation progress to the current user.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="NotificationHub">
+  <data key="d0">NotificationHub</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Hub through which handler operation progress is reported using the ReceiveHandlerOperationProgress method.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ReceiveHandlerOperationProgress">
+  <data key="d0">ReceiveHandlerOperationProgress</data>
+  <data key="d1">method</data>
+  <data key="d2">NotificationHub method that delivers handler progress, including group and step details, to the current user.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="SadganSearch">
+  <data key="d0">SadganSearch</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Search index refreshed through BaseHandler search-update functionality.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetScriptExecutor()">
+  <data key="d0">GetScriptExecutor()</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler instance helper for running validation scripts.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="RequestBase">
+  <data key="d0">RequestBase</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Request base type from which the handler pipeline obtains policy checks.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="CRUD Base Handlers">
+  <data key="d0">CRUD Base Handlers</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Specialized handler classes preferred for standard create, update, delete, and list operations.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ConsumeContext&lt;TRequest&gt;">
+  <data key="d0">ConsumeContext&lt;TRequest&gt;</data>
+  <data key="d1">artifact</data>
+  <data key="d2">MassTransit context for a consumed request, passed to the handler's ProcessAsync method.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ISadganRepository">
+  <data key="d0">ISadganRepository</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Repository interface returned by GetRepository&lt;TEntity&gt;() for the current module.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="OnConsumeBase">
+  <data key="d0">OnConsumeBase</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler method that runs the request-processing flow for each consumed request.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="OnCheckLicenseAsync">
+  <data key="d0">OnCheckLicenseAsync</data>
+  <data key="d1">method</data>
+  <data key="d2">Request-pipeline hook for license validation that can be overridden to skip or customize the check.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="OnRequest">
+  <data key="d0">OnRequest</data>
+  <data key="d1">method</data>
+  <data key="d2">A handler customization hook whose default is empty or null.&lt;SEP&gt;Early request hook that can inspect or mutate a request before later processing.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000&lt;SEP&gt;doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="PreProcessAsync">
+  <data key="d0">PreProcessAsync</data>
+  <data key="d1">method</data>
+  <data key="d2">Pre-validation hook that, by default, normalizes Persian strings and converts dates to UTC.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="CheckPermissionsAsync">
+  <data key="d0">CheckPermissionsAsync</data>
+  <data key="d1">method</data>
+  <data key="d2">Request-pipeline method for policy checks, with an override point for custom authorization.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ProcessAsync">
+  <data key="d0">ProcessAsync</data>
+  <data key="d1">method</data>
+  <data key="d2">A handler member marked as required for implementing the main business logic.&lt;SEP&gt;Required abstract handler method containing the main business logic for processing a request.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000&lt;SEP&gt;doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="PostProcessAsync">
+  <data key="d0">PostProcessAsync</data>
+  <data key="d1">method</data>
+  <data key="d2">A handler customization hook whose default is empty or null.&lt;SEP&gt;Request-pipeline hook for post-processing a response.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000&lt;SEP&gt;doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="OnUnitOfWorkCompleted">
+  <data key="d0">OnUnitOfWorkCompleted</data>
+  <data key="d1">method</data>
+  <data key="d2">Hook that runs after unit-of-work completion for cache and search side effects.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ExecuteScriptBeforeSaveAsync / AfterSaveAsync">
+  <data key="d0">ExecuteScriptBeforeSaveAsync / AfterSaveAsync</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler script hooks that run before or after saving and can be customized.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ThrowsBusinessException(...)">
+  <data key="d0">ThrowsBusinessException(...)</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler helper for throwing a localized business error.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="AddOrUpdateIds">
+  <data key="d0">AddOrUpdateIds</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler helper for tracking changes that are used in cache synchronization.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="DeletedIds">
+  <data key="d0">DeletedIds</data>
+  <data key="d1">method</data>
+  <data key="d2">BaseHandler helper for tracking deleted identifiers for cache synchronization.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetServiceResponse&lt;TReq, TRes&gt;(...)">
+  <data key="d0">GetServiceResponse&lt;TReq, TRes&gt;(...)</data>
+  <data key="d1">method</data>
+  <data key="d2">Static BaseHandler helper that invokes another handler through a mediator.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="UpdateProperties(entity, request, ...)">
+  <data key="d0">UpdateProperties(entity, request, ...)</data>
+  <data key="d1">method</data>
+  <data key="d2">Static BaseHandler helper that maps request values onto a tracked entity.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="PaginatedServiceResponseByHandlerType(...)">
+  <data key="d0">PaginatedServiceResponseByHandlerType(...)</data>
+  <data key="d1">method</data>
+  <data key="d2">Static BaseHandler helper that calls a paginated handler.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="FetchById&lt;TReq, TRes&gt;(...)">
+  <data key="d0">FetchById&lt;TReq, TRes&gt;(...)</data>
+  <data key="d1">method</data>
+  <data key="d2">Static BaseHandler helper that fetches a single item through a handler.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetServiceResponseOfSpecifiedValues(...)">
+  <data key="d0">GetServiceResponseOfSpecifiedValues(...)</data>
+  <data key="d1">method</data>
+  <data key="d2">Static BaseHandler helper that reads selected properties.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ApplicationLiveSettingHandler">
+  <data key="d0">ApplicationLiveSettingHandler</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Example custom handler derived from BaseHandler that retrieves ApplicationLiveSetting and returns EmptyResponseBase.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ApplicationLiveSettingRequest">
+  <data key="d0">ApplicationLiveSettingRequest</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Request type consumed by the ApplicationLiveSettingHandler example.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ApplicationLiveSetting">
+  <data key="d0">ApplicationLiveSetting</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Service retrieved by the ApplicationLiveSettingHandler example through GetService&lt;T&gt;().</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="EmptyResponseBase">
+  <data key="d0">EmptyResponseBase</data>
+  <data key="d1">artifact</data>
+  <data key="d2">Response type returned by the ApplicationLiveSettingHandler example.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Built-In Instance Helpers">
+  <data key="d0">Built-In Instance Helpers</data>
+  <data key="d1">method</data>
+  <data key="d2">A group of seven instance helpers whose purposes include repository and dependency-injection access, validation-script execution and save hooks, localized business exceptions, cache-synchronization change tracking, and refreshing the SadganSearch index.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Repository Access">
+  <data key="d0">Repository Access</data>
+  <data key="d1">method</data>
+  <data key="d2">Access to repositories provided by a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Dependency-Injection Access">
+  <data key="d0">Dependency-Injection Access</data>
+  <data key="d1">method</data>
+  <data key="d2">Access to dependency-injection functionality provided by a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Validation-Script Execution">
+  <data key="d0">Validation-Script Execution</data>
+  <data key="d1">method</data>
+  <data key="d2">Execution of validation scripts supported by a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Save Hooks">
+  <data key="d0">Save Hooks</data>
+  <data key="d1">method</data>
+  <data key="d2">Save hooks supported by a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Localized Business Exceptions">
+  <data key="d0">Localized Business Exceptions</data>
+  <data key="d1">concept</data>
+  <data key="d2">Business exceptions localized through a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Cache-Synchronization Change Tracking">
+  <data key="d0">Cache-Synchronization Change Tracking</data>
+  <data key="d1">method</data>
+  <data key="d2">Tracking of changes for cache synchronization, supported by a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="SadganSearch Index">
+  <data key="d0">SadganSearch Index</data>
+  <data key="d1">artifact</data>
+  <data key="d2">A search index that a built-in instance helper can refresh.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="SadganSearch Index Refresh">
+  <data key="d0">SadganSearch Index Refresh</data>
+  <data key="d1">method</data>
+  <data key="d2">The operation of refreshing the SadganSearch index, supported by a built-in instance helper.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d0">tb-6382fc55f85133be396b50ab8c4c2978-0001</data>
+  <data key="d1">table</data>
+  <data key="d2">[Table Name]built_in_instance_helpers
+
+The table lists seven built-in instance helpers and their purposes, with one column for the helper name and one for its function. The helpers support repository and dependency-injection access, validation-script execution and save hooks, localized business exceptions, cache-synchronization change tracking, and refreshing the SadganSearch index. No units, totals, or additional grouping are shown.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Handler Invocation Through a Mediator">
+  <data key="d0">Handler Invocation Through a Mediator</data>
+  <data key="d1">method</data>
+  <data key="d2">A static helper method whose purpose is to invoke handlers through a mediator.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Repository Access Outside a Handler Instance">
+  <data key="d0">Repository Access Outside a Handler Instance</data>
+  <data key="d1">method</data>
+  <data key="d2">A static helper method whose purpose is to access a repository outside a handler instance.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Request Value Mapping onto a Tracked Entity">
+  <data key="d0">Request Value Mapping onto a Tracked Entity</data>
+  <data key="d1">method</data>
+  <data key="d2">A static helper method whose purpose is to map request values onto a tracked entity.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Paginated Handler Call">
+  <data key="d0">Paginated Handler Call</data>
+  <data key="d1">method</data>
+  <data key="d2">A static helper method whose purpose is to call a paginated handler.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Single Item Fetch Through a Handler">
+  <data key="d0">Single Item Fetch Through a Handler</data>
+  <data key="d1">method</data>
+  <data key="d2">A static helper method whose purpose is to fetch a single item through a handler.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Selected Property Reading">
+  <data key="d0">Selected Property Reading</data>
+  <data key="d1">method</data>
+  <data key="d2">A static helper method whose purpose is to read selected properties.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Mediator">
+  <data key="d0">Mediator</data>
+  <data key="d1">concept</data>
+  <data key="d2">A mediator through which a handler can be invoked.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Repository">
+  <data key="d0">Repository</data>
+  <data key="d1">concept</data>
+  <data key="d2">A repository that can be accessed outside a handler instance.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Request Values">
+  <data key="d0">Request Values</data>
+  <data key="d1">data</data>
+  <data key="d2">Values from a request that can be mapped onto a tracked entity.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Tracked Entity">
+  <data key="d0">Tracked Entity</data>
+  <data key="d1">artifact</data>
+  <data key="d2">An entity onto which request values can be mapped.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Paginated Handler">
+  <data key="d0">Paginated Handler</data>
+  <data key="d1">artifact</data>
+  <data key="d2">A handler that can be called by a static helper method for paginated operations.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Single Item">
+  <data key="d0">Single Item</data>
+  <data key="d1">data</data>
+  <data key="d2">An item that can be fetched through a handler.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Selected Properties">
+  <data key="d0">Selected Properties</data>
+  <data key="d1">data</data>
+  <data key="d2">Properties that can be read by a static helper method.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Basehandler Static Helpers Table">
+  <data key="d0">Basehandler Static Helpers Table</data>
+  <data key="d1">data</data>
+  <data key="d2">A two-column table listing six static helper methods associated with the BaseHandler class and describing their purposes.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Handler">
+  <data key="d0">Handler</data>
+  <data key="d1">artifact</data>
+  <data key="d2">A handler from which the static helper methods can be called.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Inheritance">
+  <data key="d0">Inheritance</data>
+  <data key="d1">concept</data>
+  <data key="d2">An inheritance relationship that is not required for handlers to call the static helper methods.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d0">tb-6382fc55f85133be396b50ab8c4c2978-0002</data>
+  <data key="d1">table</data>
+  <data key="d2">[Table Name]basehandler_static_helpers
+
+This two-column table lists six static helper methods associated with the BaseHandler class and explains each method’s purpose. The rows represent methods; “Method” gives the helper signature and “Purpose” describes its use. The helpers cover invoking handlers through a mediator, accessing a repository outside a handler instance, mapping request values onto a tracked entity, calling a paginated handler, fetching a single item through a handler, and reading selected properties. The surrounding text says these helpers can be called from any handler without inheritance. The table contains no units, totals, or footnotes.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Handler Override Points">
+  <data key="d0">Handler Override Points</data>
+  <data key="d1">content</data>
+  <data key="d2">A three-column reference table with 21 entries that lists handler members, their defaults, and their purposes, serving as a guide to customizable handler behavior.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Main Business Logic">
+  <data key="d0">Main Business Logic</data>
+  <data key="d1">concept</data>
+  <data key="d2">The required processing behavior implemented through ProcessAsync.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="IsWritableHandler">
+  <data key="d0">IsWritableHandler</data>
+  <data key="d1">concept</data>
+  <data key="d2">A handler setting that defaults to false; setting it to true enables database writes, unit-of-work handling, and a license check.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Database Writes">
+  <data key="d0">Database Writes</data>
+  <data key="d1">concept</data>
+  <data key="d2">Write operations enabled by setting IsWritableHandler to true.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Unit-of-Work Handling">
+  <data key="d0">Unit-of-Work Handling</data>
+  <data key="d1">concept</data>
+  <data key="d2">Handler behavior associated with writable operations; unit-of-work completion and saving default to true.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="License Check">
+  <data key="d0">License Check</data>
+  <data key="d1">concept</data>
+  <data key="d2">A check enabled when IsWritableHandler is set to true.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="ConnectionResolverType">
+  <data key="d0">ConnectionResolverType</data>
+  <data key="d1">concept</data>
+  <data key="d2">A handler member that specifies the database connection choice, with Main / ReadOnlyUser listed as the default.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Concurrency Limiting">
+  <data key="d0">Concurrency Limiting</data>
+  <data key="d1">concept</data>
+  <data key="d2">A handler behavior that is off by default.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetConcurrentLockKey">
+  <data key="d0">GetConcurrentLockKey</data>
+  <data key="d1">method</data>
+  <data key="d2">A handler member for determining a concurrent lock key; it defaults to GetType() and documents alternatives for nested operational creates and request-dependent keys.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="GetType()">
+  <data key="d0">GetType()</data>
+  <data key="d1">method</data>
+  <data key="d2">The default value used by GetConcurrentLockKey.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="OnAfterSaveUnitOfWork">
+  <data key="d0">OnAfterSaveUnitOfWork</data>
+  <data key="d1">method</data>
+  <data key="d2">A handler customization hook whose default is empty or null.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="LocalizedMessage">
+  <data key="d0">LocalizedMessage</data>
+  <data key="d1">method</data>
+  <data key="d2">A handler customization hook whose default is empty or null.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Request and Response Processing">
+  <data key="d0">Request and Response Processing</data>
+  <data key="d1">concept</data>
+  <data key="d2">Processing behavior identified among the purposes covered by the handler reference table.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Authorization">
+  <data key="d0">Authorization</data>
+  <data key="d1">concept</data>
+  <data key="d2">A handler responsibility identified among the purposes covered by the reference table.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Auditing">
+  <data key="d0">Auditing</data>
+  <data key="d1">concept</data>
+  <data key="d2">A handler responsibility identified among the purposes covered by the reference table.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Database Connection Selection">
+  <data key="d0">Database Connection Selection</data>
+  <data key="d1">concept</data>
+  <data key="d2">The choice of database connection, represented by ConnectionResolverType.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Main / ReadOnlyUser">
+  <data key="d0">Main / ReadOnlyUser</data>
+  <data key="d1">concept</data>
+  <data key="d2">The default connection choice listed for ConnectionResolverType.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Normalize + Dates">
+  <data key="d0">Normalize + Dates</data>
+  <data key="d1">method</data>
+  <data key="d2">A default behavior identified for a handler entry.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Policy Check">
+  <data key="d0">Policy Check</data>
+  <data key="d1">method</data>
+  <data key="d2">A default behavior identified for a handler entry.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Script Runner">
+  <data key="d0">Script Runner</data>
+  <data key="d1">method</data>
+  <data key="d2">A default behavior identified for a handler entry.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Nested Operational Creates">
+  <data key="d0">Nested Operational Creates</data>
+  <data key="d1">concept</data>
+  <data key="d2">A scenario for which GetConcurrentLockKey documents an alternative lock-key approach.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="Request-Dependent Keys">
+  <data key="d0">Request-Dependent Keys</data>
+  <data key="d1">concept</data>
+  <data key="d2">An alternative lock-key approach documented for GetConcurrentLockKey when keys depend on the request.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<node id="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d0">tb-6382fc55f85133be396b50ab8c4c2978-0003</data>
+  <data key="d1">table</data>
+  <data key="d2">[Table Name]handler_override_points
+
+This three-column reference table lists handler members, their defaults, and their purposes. It has a header row and 21 entries, with no visible merged cells, grouped sections, totals, or units. The entries describe required business logic, request and response processing, database connection selection, authorization, auditing, concurrency, unit-of-work behavior, and customization hooks. `ProcessAsync` is marked **Required** for the main business logic. `IsWritableHandler` defaults to `false`; setting it to `true` enables database writes, unit-of-work handling, and a license check. `ConnectionResolverType` lists `Main / ReadOnlyUser` as the default connection choice. Concurrency limiting is off by default, while `GetConcurrentLockKey` defaults to `GetType()` and documents alternatives for nested operational creates and request-dependent keys. Unit-of-work completion and saving defaults to `true`. Several hooks, including `OnRequest`, `PostProcessAsync`, `OnAfterSaveUnitOfWork`, and `LocalizedMessage`, default to `empty` or `null`; other entries identify defaults such as `normalize + dates`, `policy check`, and `script runner`. The table serves as a concise guide to which handler members can be overridden and what behavior each controls.</data>
+  <data key="d3">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d4">basehandler.md</data>
+  <data key="d5">1797168768</data>
+  <data key="d6"></data>
+</node>
+<edge source="BaseHandler" target="IConsumer&lt;TRequest&gt;">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler implements the MassTransit IConsumer&lt;TRequest&gt; interface.</data>
+  <data key="d9">implements,message consumption</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Request Pipeline">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler orchestrates the request pipeline through its OnConsumeBase flow.</data>
+  <data key="d9">orchestration,request processing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="IServiceProvider">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler receives IServiceProvider through its constructor and uses it to resolve services at runtime.</data>
+  <data key="d9">construction,dependency injection</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="GetRepository&lt;TEntity&gt;()">
+  <data key="d7">1.0</data>
+  <data key="d8">GetRepository&lt;TEntity&gt;() is an instance helper supplied by BaseHandler.</data>
+  <data key="d9">helper,repository access</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="SadganSearch">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler provides UpdateSearchValue functionality to refresh the SadganSearch index.</data>
+  <data key="d9">refresh,search indexing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="GetScriptExecutor()">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler provides GetScriptExecutor() as an instance helper for running validation scripts.</data>
+  <data key="d9">helper,script execution</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="CRUD Base Handlers">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler is intended for workflows that do not fit the specialized CRUD base handlers.</data>
+  <data key="d9">handler selection,specialization</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="OnConsumeBase">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler runs its request pipeline through OnConsumeBase.</data>
+  <data key="d9">orchestration,request handling</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="ExecuteScriptBeforeSaveAsync / AfterSaveAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler provides script hooks that can be customized to run before or after saving.</data>
+  <data key="d9">persistence,script hooks</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="ThrowsBusinessException(...)">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler provides ThrowsBusinessException(...) for throwing localized business errors.</data>
+  <data key="d9">business errors,localization</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="AddOrUpdateIds">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler uses AddOrUpdateIds to track changes for cache synchronization.</data>
+  <data key="d9">cache synchronization,change tracking</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="DeletedIds">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler uses DeletedIds to track deletions for cache synchronization.</data>
+  <data key="d9">cache synchronization,deletion tracking</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="GetServiceResponse&lt;TReq, TRes&gt;(...)">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler exposes a static helper for invoking another handler through a mediator.</data>
+  <data key="d9">handler invocation,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="UpdateProperties(entity, request, ...)">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler exposes a static helper for mapping request values onto a tracked entity.</data>
+  <data key="d9">property mapping,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="PaginatedServiceResponseByHandlerType(...)">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler exposes a static helper for calling a paginated handler.</data>
+  <data key="d9">pagination,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="FetchById&lt;TReq, TRes&gt;(...)">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler exposes a static helper for fetching a single item through a handler.</data>
+  <data key="d9">item retrieval,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="GetServiceResponseOfSpecifiedValues(...)">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler exposes a static helper for reading selected properties.</data>
+  <data key="d9">property selection,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="ApplicationLiveSettingHandler">
+  <data key="d7">1.0</data>
+  <data key="d8">ApplicationLiveSettingHandler is an example derived from BaseHandler.</data>
+  <data key="d9">custom handler,inheritance</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Handler Invocation Through a Mediator">
+  <data key="d7">1.0</data>
+  <data key="d8">The handler invocation helper is one of the static helper methods associated with BaseHandler.</data>
+  <data key="d9">association,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Repository Access Outside a Handler Instance">
+  <data key="d7">1.0</data>
+  <data key="d8">The repository access helper is one of the static helper methods associated with BaseHandler.</data>
+  <data key="d9">association,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Request Value Mapping onto a Tracked Entity">
+  <data key="d7">1.0</data>
+  <data key="d8">The request value mapping helper is one of the static helper methods associated with BaseHandler.</data>
+  <data key="d9">association,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Paginated Handler Call">
+  <data key="d7">1.0</data>
+  <data key="d8">The paginated handler call helper is one of the static helper methods associated with BaseHandler.</data>
+  <data key="d9">association,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Single Item Fetch Through a Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The single item fetch helper is one of the static helper methods associated with BaseHandler.</data>
+  <data key="d9">association,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="Selected Property Reading">
+  <data key="d7">1.0</data>
+  <data key="d8">The selected property reading helper is one of the static helper methods associated with BaseHandler.</data>
+  <data key="d9">association,static helper</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="BaseHandler" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">BaseHandler is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="MassTransit" target="IConsumer&lt;TRequest&gt;">
+  <data key="d7">1.0</data>
+  <data key="d8">IConsumer&lt;TRequest&gt; is an interface provided by MassTransit.</data>
+  <data key="d9">framework,interface</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Pipeline" target="Unit of Work">
+  <data key="d7">1.0</data>
+  <data key="d8">The pipeline saves through a unit of work for writable handlers.</data>
+  <data key="d9">persistence,transaction</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Pipeline" target="RequestBase">
+  <data key="d7">1.0</data>
+  <data key="d8">The request pipeline performs policy checks from RequestBase.</data>
+  <data key="d9">permissions,policy checks</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="IServiceProvider" target="GetService&lt;T&gt;()">
+  <data key="d7">1.0</data>
+  <data key="d8">GetService&lt;T&gt;() resolves a requested service through the dependency-injection provider.</data>
+  <data key="d9">dependency injection,service resolution</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="GetRepository&lt;TEntity&gt;()" target="ISadganRepository">
+  <data key="d7">1.0</data>
+  <data key="d8">GetRepository&lt;TEntity&gt;() returns an ISadganRepository for the current module.</data>
+  <data key="d9">interface,repository access</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Unit of Work" target="Read-Only Root Handlers">
+  <data key="d7">1.0</data>
+  <data key="d8">Read-only root handlers do not create a unit of work and instead use the request dependency-injection scope.</data>
+  <data key="d9">read-only,scope ownership</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Unit of Work" target="Root Writable Handlers">
+  <data key="d7">1.0</data>
+  <data key="d8">Root writable handlers create, complete, and dispose their own transactional unit of work.</data>
+  <data key="d9">ownership,transaction</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Unit of Work" target="DbContext">
+  <data key="d7">1.0</data>
+  <data key="d8">The described ABP behavior requires an ambient unit of work for creating a DbContext.</data>
+  <data key="d9">database context,requirement</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Unit of Work" target="Concurrency Leases">
+  <data key="d7">1.0</data>
+  <data key="d8">Concurrency leases acquired inside an ambient unit of work are released after its completion or disposal.</data>
+  <data key="d9">lifecycle,release</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Unit of Work" target="ABP Unit of Work Middleware">
+  <data key="d7">1.0</data>
+  <data key="d8">The middleware provides the unit-of-work context retained for read routes and ABP framework endpoints.</data>
+  <data key="d9">ambient scope,middleware</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Root Writable Handlers" target="ABP Unit of Work Middleware">
+  <data key="d7">1.0</data>
+  <data key="d8">The gateway skips ABP unit-of-work middleware only for writable handler routes.</data>
+  <data key="d9">middleware,routing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Root Writable Handlers" target="IHandlerOperationProgress">
+  <data key="d7">1.0</data>
+  <data key="d8">Supported root writable handlers use IHandlerOperationProgress to report live operation progress.</data>
+  <data key="d9">progress reporting,writable operations</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="HandlerConcurrencyLimiter" target="Concurrency Leases">
+  <data key="d7">1.0</data>
+  <data key="d8">The limiter acquires concurrency leases that remain held until the ambient unit of work completes or is disposed.</data>
+  <data key="d9">concurrency control,lease management</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="IHandlerOperationProgress" target="SignalR">
+  <data key="d7">1.0</data>
+  <data key="d8">IHandlerOperationProgress reports operation progress using SignalR.</data>
+  <data key="d9">communication,live updates</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="SignalR" target="NotificationHub">
+  <data key="d7">1.0</data>
+  <data key="d8">SignalR delivers writable-handler progress to users through NotificationHub.</data>
+  <data key="d9">hub,progress delivery</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="NotificationHub" target="ReceiveHandlerOperationProgress">
+  <data key="d7">1.0</data>
+  <data key="d8">NotificationHub exposes ReceiveHandlerOperationProgress to deliver progress updates.</data>
+  <data key="d9">method,notification</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ConsumeContext&lt;TRequest&gt;" target="ProcessAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">ProcessAsync receives the consumed request through a ConsumeContext&lt;TRequest&gt; parameter.</data>
+  <data key="d9">context,request processing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="OnCheckLicenseAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">OnCheckLicenseAsync is the first step in the OnConsumeBase request flow.</data>
+  <data key="d9">license validation,pipeline</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="OnRequest">
+  <data key="d7">1.0</data>
+  <data key="d8">OnRequest runs early in the OnConsumeBase request flow.</data>
+  <data key="d9">pipeline,request hook</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="PreProcessAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">PreProcessAsync runs in the request flow before permission checks.</data>
+  <data key="d9">pipeline,preprocessing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="CheckPermissionsAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">CheckPermissionsAsync performs policy checks in the request flow.</data>
+  <data key="d9">authorization,pipeline</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="ProcessAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">OnConsumeBase invokes ProcessAsync for the handler's main logic.</data>
+  <data key="d9">business logic,pipeline</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="PostProcessAsync">
+  <data key="d7">1.0</data>
+  <data key="d8">PostProcessAsync runs after the main processing step.</data>
+  <data key="d9">pipeline,response processing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnConsumeBase" target="OnUnitOfWorkCompleted">
+  <data key="d7">1.0</data>
+  <data key="d8">OnUnitOfWorkCompleted runs after the unit-of-work stage for cache and search side effects.</data>
+  <data key="d9">completion side effects,pipeline</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnRequest" target="Handler Override Points">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists OnRequest as a handler customization hook.</data>
+  <data key="d9">customization hook,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnRequest" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">OnRequest is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ProcessAsync" target="Handler Override Points">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists ProcessAsync as a handler member and marks it as required.</data>
+  <data key="d9">lists,required member</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ProcessAsync" target="Main Business Logic">
+  <data key="d7">1.0</data>
+  <data key="d8">ProcessAsync is required for the handler's main business logic.</data>
+  <data key="d9">business logic,implements</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ProcessAsync" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">ProcessAsync is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="PostProcessAsync" target="Handler Override Points">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists PostProcessAsync as a handler customization hook.</data>
+  <data key="d9">customization hook,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="PostProcessAsync" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">PostProcessAsync is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ApplicationLiveSettingHandler" target="ApplicationLiveSettingRequest">
+  <data key="d7">1.0</data>
+  <data key="d8">ApplicationLiveSettingHandler consumes ApplicationLiveSettingRequest.</data>
+  <data key="d9">consumption,request handling</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ApplicationLiveSettingHandler" target="ApplicationLiveSetting">
+  <data key="d7">1.0</data>
+  <data key="d8">ApplicationLiveSettingHandler retrieves ApplicationLiveSetting through GetService&lt;T&gt;().</data>
+  <data key="d9">dependency resolution,service use</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ApplicationLiveSettingHandler" target="EmptyResponseBase">
+  <data key="d7">1.0</data>
+  <data key="d8">ApplicationLiveSettingHandler returns EmptyResponseBase.</data>
+  <data key="d9">handler output,response</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-chunk-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="Repository Access">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support access to repositories.</data>
+  <data key="d9">access,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="Dependency-Injection Access">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support dependency-injection access.</data>
+  <data key="d9">access,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="Validation-Script Execution">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support validation-script execution.</data>
+  <data key="d9">execution,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="Save Hooks">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support save hooks.</data>
+  <data key="d9">hooks,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="Localized Business Exceptions">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support localized business exceptions.</data>
+  <data key="d9">localization,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="Cache-Synchronization Change Tracking">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support change tracking for cache synchronization.</data>
+  <data key="d9">change tracking,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="SadganSearch Index Refresh">
+  <data key="d7">1.0</data>
+  <data key="d8">The built-in instance helpers support refreshing the SadganSearch index.</data>
+  <data key="d9">refresh,supports</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Built-In Instance Helpers" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Built-In Instance Helpers is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository Access" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Repository Access is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Dependency-Injection Access" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Dependency-Injection Access is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Validation-Script Execution" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Validation-Script Execution is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Save Hooks" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Save Hooks is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Localized Business Exceptions" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Localized Business Exceptions is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Cache-Synchronization Change Tracking" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">Cache-Synchronization Change Tracking is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="SadganSearch Index" target="SadganSearch Index Refresh">
+  <data key="d7">1.0</data>
+  <data key="d8">The SadganSearch index refresh operation refreshes the SadganSearch index.</data>
+  <data key="d9">refreshes,search index</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="SadganSearch Index" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">SadganSearch Index is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="SadganSearch Index Refresh" target="tb-6382fc55f85133be396b50ab8c4c2978-0001">
+  <data key="d7">1.0</data>
+  <data key="d8">SadganSearch Index Refresh is associated with table built_in_instance_helpers in section Built-in helpers (instance) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Invocation Through a Mediator" target="Mediator">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper invokes handlers through a mediator.</data>
+  <data key="d9">invocation,mediation</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Invocation Through a Mediator" target="Basehandler Static Helpers Table">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists the handler invocation helper and describes its purpose.</data>
+  <data key="d9">documents,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Invocation Through a Mediator" target="Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called from any handler.</data>
+  <data key="d9">callability,handler</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Invocation Through a Mediator" target="Inheritance">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called without inheritance.</data>
+  <data key="d9">no inheritance required</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Invocation Through a Mediator" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Handler Invocation Through a Mediator is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository Access Outside a Handler Instance" target="Repository">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper provides access to a repository outside a handler instance.</data>
+  <data key="d9">access</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository Access Outside a Handler Instance" target="Basehandler Static Helpers Table">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists the repository access helper and describes its purpose.</data>
+  <data key="d9">documents,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository Access Outside a Handler Instance" target="Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called from any handler.</data>
+  <data key="d9">callability,handler</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository Access Outside a Handler Instance" target="Inheritance">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called without inheritance.</data>
+  <data key="d9">no inheritance required</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository Access Outside a Handler Instance" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Repository Access Outside a Handler Instance is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Value Mapping onto a Tracked Entity" target="Request Values">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper maps request values onto a tracked entity.</data>
+  <data key="d9">input,mapping</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Value Mapping onto a Tracked Entity" target="Tracked Entity">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper maps request values onto a tracked entity.</data>
+  <data key="d9">entity,mapping</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Value Mapping onto a Tracked Entity" target="Basehandler Static Helpers Table">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists the request value mapping helper and describes its purpose.</data>
+  <data key="d9">documents,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Value Mapping onto a Tracked Entity" target="Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called from any handler.</data>
+  <data key="d9">callability,handler</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Value Mapping onto a Tracked Entity" target="Inheritance">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called without inheritance.</data>
+  <data key="d9">no inheritance required</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Value Mapping onto a Tracked Entity" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Request Value Mapping onto a Tracked Entity is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Paginated Handler Call" target="Paginated Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper calls a paginated handler.</data>
+  <data key="d9">call,pagination</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Paginated Handler Call" target="Basehandler Static Helpers Table">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists the paginated handler call helper and describes its purpose.</data>
+  <data key="d9">documents,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Paginated Handler Call" target="Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called from any handler.</data>
+  <data key="d9">callability,handler</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Paginated Handler Call" target="Inheritance">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called without inheritance.</data>
+  <data key="d9">no inheritance required</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Paginated Handler Call" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Paginated Handler Call is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Single Item Fetch Through a Handler" target="Single Item">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper fetches a single item through a handler.</data>
+  <data key="d9">fetch,item</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Single Item Fetch Through a Handler" target="Basehandler Static Helpers Table">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists the single item fetch helper and describes its purpose.</data>
+  <data key="d9">documents,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Single Item Fetch Through a Handler" target="Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called from any handler.</data>
+  <data key="d9">callability,handler</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Single Item Fetch Through a Handler" target="Inheritance">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called without inheritance.</data>
+  <data key="d9">no inheritance required</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Single Item Fetch Through a Handler" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Single Item Fetch Through a Handler is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Selected Property Reading" target="Selected Properties">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper reads selected properties.</data>
+  <data key="d9">properties,reading</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Selected Property Reading" target="Basehandler Static Helpers Table">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists the selected property reading helper and describes its purpose.</data>
+  <data key="d9">documents,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Selected Property Reading" target="Handler">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called from any handler.</data>
+  <data key="d9">callability,handler</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Selected Property Reading" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Selected Property Reading is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Selected Property Reading" target="Inheritance">
+  <data key="d7">1.0</data>
+  <data key="d8">The helper can be called without inheritance.</data>
+  <data key="d9">no inheritance required</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Mediator" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Mediator is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Repository" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Repository is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request Values" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Request Values is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Tracked Entity" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Tracked Entity is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Paginated Handler" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Paginated Handler is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Single Item" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Single Item is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Selected Properties" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Selected Properties is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Basehandler Static Helpers Table" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Basehandler Static Helpers Table is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Handler is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Inheritance" target="tb-6382fc55f85133be396b50ab8c4c2978-0002">
+  <data key="d7">1.0</data>
+  <data key="d8">Inheritance is associated with table basehandler_static_helpers in section Static helpers (`BaseHandler` class) of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="IsWritableHandler">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists IsWritableHandler and describes its default and effects.</data>
+  <data key="d9">handler setting,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="ConnectionResolverType">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists ConnectionResolverType and its default connection choice.</data>
+  <data key="d9">connection selection,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Concurrency Limiting">
+  <data key="d7">1.0</data>
+  <data key="d8">The table states that concurrency limiting is off by default.</data>
+  <data key="d9">default behavior,documents</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="GetConcurrentLockKey">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists GetConcurrentLockKey and describes its default and alternatives.</data>
+  <data key="d9">concurrency,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="OnAfterSaveUnitOfWork">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists OnAfterSaveUnitOfWork as a handler customization hook.</data>
+  <data key="d9">customization hook,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="LocalizedMessage">
+  <data key="d7">1.0</data>
+  <data key="d8">The table lists LocalizedMessage as a handler customization hook.</data>
+  <data key="d9">customization hook,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Request and Response Processing">
+  <data key="d7">1.0</data>
+  <data key="d8">The table describes request and response processing among the purposes controlled by handler members.</data>
+  <data key="d9">covers,processing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Authorization">
+  <data key="d7">1.0</data>
+  <data key="d8">The table identifies authorization among the handler responsibilities described.</data>
+  <data key="d9">authorization,covers</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Auditing">
+  <data key="d7">1.0</data>
+  <data key="d8">The table identifies auditing among the handler responsibilities described.</data>
+  <data key="d9">auditing,covers</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Normalize + Dates">
+  <data key="d7">1.0</data>
+  <data key="d8">The table identifies normalize + dates as a default for one of its entries.</data>
+  <data key="d9">default behavior,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Policy Check">
+  <data key="d7">1.0</data>
+  <data key="d8">The table identifies policy check as a default for one of its entries.</data>
+  <data key="d9">default behavior,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="Script Runner">
+  <data key="d7">1.0</data>
+  <data key="d8">The table identifies script runner as a default for one of its entries.</data>
+  <data key="d9">default behavior,lists</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Handler Override Points" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Handler Override Points is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Main Business Logic" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Main Business Logic is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="IsWritableHandler" target="Database Writes">
+  <data key="d7">1.0</data>
+  <data key="d8">Setting IsWritableHandler to true enables database writes.</data>
+  <data key="d9">enables,writes</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="IsWritableHandler" target="Unit-of-Work Handling">
+  <data key="d7">1.0</data>
+  <data key="d8">Setting IsWritableHandler to true enables unit-of-work handling.</data>
+  <data key="d9">enables,unit of work</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="IsWritableHandler" target="License Check">
+  <data key="d7">1.0</data>
+  <data key="d8">Setting IsWritableHandler to true enables a license check.</data>
+  <data key="d9">enables,licensing</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="IsWritableHandler" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">IsWritableHandler is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Database Writes" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Database Writes is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Unit-of-Work Handling" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Unit-of-Work Handling is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="License Check" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">License Check is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ConnectionResolverType" target="Database Connection Selection">
+  <data key="d7">1.0</data>
+  <data key="d8">ConnectionResolverType specifies the database connection choice.</data>
+  <data key="d9">database connection,specifies</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ConnectionResolverType" target="Main / ReadOnlyUser">
+  <data key="d7">1.0</data>
+  <data key="d8">ConnectionResolverType lists Main / ReadOnlyUser as its default connection choice.</data>
+  <data key="d9">connection choice,defaults to</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="ConnectionResolverType" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">ConnectionResolverType is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Concurrency Limiting" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Concurrency Limiting is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="GetConcurrentLockKey" target="GetType()">
+  <data key="d7">1.0</data>
+  <data key="d8">GetConcurrentLockKey defaults to GetType().</data>
+  <data key="d9">defaults to,lock key</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="GetConcurrentLockKey" target="Nested Operational Creates">
+  <data key="d7">1.0</data>
+  <data key="d8">GetConcurrentLockKey documents an alternative lock-key approach for nested operational creates.</data>
+  <data key="d9">concurrency,documents alternative</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="GetConcurrentLockKey" target="Request-Dependent Keys">
+  <data key="d7">1.0</data>
+  <data key="d8">GetConcurrentLockKey documents request-dependent keys as an alternative lock-key approach.</data>
+  <data key="d9">documents alternative,request-dependent</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="GetConcurrentLockKey" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">GetConcurrentLockKey is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="GetType()" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">GetType() is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="OnAfterSaveUnitOfWork" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">OnAfterSaveUnitOfWork is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="LocalizedMessage" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">LocalizedMessage is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request and Response Processing" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Request and Response Processing is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Authorization" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Authorization is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Auditing" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Auditing is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Database Connection Selection" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Database Connection Selection is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Main / ReadOnlyUser" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Main / ReadOnlyUser is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Normalize + Dates" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Normalize + Dates is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Policy Check" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Policy Check is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Script Runner" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Script Runner is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Nested Operational Creates" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Nested Operational Creates is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Request-Dependent Keys" target="tb-6382fc55f85133be396b50ab8c4c2978-0003">
+  <data key="d7">1.0</data>
+  <data key="d8">Request-Dependent Keys is associated with table handler_override_points in section Override points of document "basehandler.md"</data>
+  <data key="d9">associated with,contained in</data>
+  <data key="d10">doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002</data>
+  <data key="d11">basehandler.md</data>
+  <data key="d12">1797168768</data>
+  <data key="d13"></data>
+</edge>
+</graph></graphml>

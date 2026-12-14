@@ -1,0 +1,646 @@
+{
+  "doc-6382fc55f85133be396b50ab8c4c2978": {
+    "relation_pairs": [
+      [
+        "ABP Unit of Work Middleware",
+        "Root Writable Handlers"
+      ],
+      [
+        "ABP Unit of Work Middleware",
+        "Unit of Work"
+      ],
+      [
+        "AddOrUpdateIds",
+        "BaseHandler"
+      ],
+      [
+        "ApplicationLiveSetting",
+        "ApplicationLiveSettingHandler"
+      ],
+      [
+        "ApplicationLiveSettingHandler",
+        "ApplicationLiveSettingRequest"
+      ],
+      [
+        "ApplicationLiveSettingHandler",
+        "BaseHandler"
+      ],
+      [
+        "ApplicationLiveSettingHandler",
+        "EmptyResponseBase"
+      ],
+      [
+        "Auditing",
+        "Handler Override Points"
+      ],
+      [
+        "Auditing",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Authorization",
+        "Handler Override Points"
+      ],
+      [
+        "Authorization",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "BaseHandler",
+        "CRUD Base Handlers"
+      ],
+      [
+        "BaseHandler",
+        "DeletedIds"
+      ],
+      [
+        "BaseHandler",
+        "ExecuteScriptBeforeSaveAsync / AfterSaveAsync"
+      ],
+      [
+        "BaseHandler",
+        "FetchById<TReq, TRes>(...)"
+      ],
+      [
+        "BaseHandler",
+        "GetRepository<TEntity>()"
+      ],
+      [
+        "BaseHandler",
+        "GetScriptExecutor()"
+      ],
+      [
+        "BaseHandler",
+        "GetServiceResponse<TReq, TRes>(...)"
+      ],
+      [
+        "BaseHandler",
+        "GetServiceResponseOfSpecifiedValues(...)"
+      ],
+      [
+        "BaseHandler",
+        "Handler Invocation Through a Mediator"
+      ],
+      [
+        "BaseHandler",
+        "IConsumer<TRequest>"
+      ],
+      [
+        "BaseHandler",
+        "IServiceProvider"
+      ],
+      [
+        "BaseHandler",
+        "OnConsumeBase"
+      ],
+      [
+        "BaseHandler",
+        "Paginated Handler Call"
+      ],
+      [
+        "BaseHandler",
+        "PaginatedServiceResponseByHandlerType(...)"
+      ],
+      [
+        "BaseHandler",
+        "Repository Access Outside a Handler Instance"
+      ],
+      [
+        "BaseHandler",
+        "Request Pipeline"
+      ],
+      [
+        "BaseHandler",
+        "Request Value Mapping onto a Tracked Entity"
+      ],
+      [
+        "BaseHandler",
+        "SadganSearch"
+      ],
+      [
+        "BaseHandler",
+        "Selected Property Reading"
+      ],
+      [
+        "BaseHandler",
+        "Single Item Fetch Through a Handler"
+      ],
+      [
+        "BaseHandler",
+        "ThrowsBusinessException(...)"
+      ],
+      [
+        "BaseHandler",
+        "UpdateProperties(entity, request, ...)"
+      ],
+      [
+        "BaseHandler",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "Handler Invocation Through a Mediator"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "Paginated Handler Call"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "Repository Access Outside a Handler Instance"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "Request Value Mapping onto a Tracked Entity"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "Selected Property Reading"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "Single Item Fetch Through a Handler"
+      ],
+      [
+        "Basehandler Static Helpers Table",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "Cache-Synchronization Change Tracking"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "Dependency-Injection Access"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "Localized Business Exceptions"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "Repository Access"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "SadganSearch Index Refresh"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "Save Hooks"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "Validation-Script Execution"
+      ],
+      [
+        "Built-In Instance Helpers",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "Cache-Synchronization Change Tracking",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "CheckPermissionsAsync",
+        "OnConsumeBase"
+      ],
+      [
+        "Concurrency Leases",
+        "HandlerConcurrencyLimiter"
+      ],
+      [
+        "Concurrency Leases",
+        "Unit of Work"
+      ],
+      [
+        "Concurrency Limiting",
+        "Handler Override Points"
+      ],
+      [
+        "Concurrency Limiting",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "ConnectionResolverType",
+        "Database Connection Selection"
+      ],
+      [
+        "ConnectionResolverType",
+        "Handler Override Points"
+      ],
+      [
+        "ConnectionResolverType",
+        "Main / ReadOnlyUser"
+      ],
+      [
+        "ConnectionResolverType",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "ConsumeContext<TRequest>",
+        "ProcessAsync"
+      ],
+      [
+        "Database Connection Selection",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Database Writes",
+        "IsWritableHandler"
+      ],
+      [
+        "Database Writes",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "DbContext",
+        "Unit of Work"
+      ],
+      [
+        "Dependency-Injection Access",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "GetConcurrentLockKey",
+        "GetType()"
+      ],
+      [
+        "GetConcurrentLockKey",
+        "Handler Override Points"
+      ],
+      [
+        "GetConcurrentLockKey",
+        "Nested Operational Creates"
+      ],
+      [
+        "GetConcurrentLockKey",
+        "Request-Dependent Keys"
+      ],
+      [
+        "GetConcurrentLockKey",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "GetRepository<TEntity>()",
+        "ISadganRepository"
+      ],
+      [
+        "GetService<T>()",
+        "IServiceProvider"
+      ],
+      [
+        "GetType()",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Handler",
+        "Handler Invocation Through a Mediator"
+      ],
+      [
+        "Handler",
+        "Paginated Handler Call"
+      ],
+      [
+        "Handler",
+        "Repository Access Outside a Handler Instance"
+      ],
+      [
+        "Handler",
+        "Request Value Mapping onto a Tracked Entity"
+      ],
+      [
+        "Handler",
+        "Selected Property Reading"
+      ],
+      [
+        "Handler",
+        "Single Item Fetch Through a Handler"
+      ],
+      [
+        "Handler",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Handler Invocation Through a Mediator",
+        "Inheritance"
+      ],
+      [
+        "Handler Invocation Through a Mediator",
+        "Mediator"
+      ],
+      [
+        "Handler Invocation Through a Mediator",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Handler Override Points",
+        "IsWritableHandler"
+      ],
+      [
+        "Handler Override Points",
+        "LocalizedMessage"
+      ],
+      [
+        "Handler Override Points",
+        "Normalize + Dates"
+      ],
+      [
+        "Handler Override Points",
+        "OnAfterSaveUnitOfWork"
+      ],
+      [
+        "Handler Override Points",
+        "OnRequest"
+      ],
+      [
+        "Handler Override Points",
+        "Policy Check"
+      ],
+      [
+        "Handler Override Points",
+        "PostProcessAsync"
+      ],
+      [
+        "Handler Override Points",
+        "ProcessAsync"
+      ],
+      [
+        "Handler Override Points",
+        "Request and Response Processing"
+      ],
+      [
+        "Handler Override Points",
+        "Script Runner"
+      ],
+      [
+        "Handler Override Points",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "IConsumer<TRequest>",
+        "MassTransit"
+      ],
+      [
+        "IHandlerOperationProgress",
+        "Root Writable Handlers"
+      ],
+      [
+        "IHandlerOperationProgress",
+        "SignalR"
+      ],
+      [
+        "Inheritance",
+        "Paginated Handler Call"
+      ],
+      [
+        "Inheritance",
+        "Repository Access Outside a Handler Instance"
+      ],
+      [
+        "Inheritance",
+        "Request Value Mapping onto a Tracked Entity"
+      ],
+      [
+        "Inheritance",
+        "Selected Property Reading"
+      ],
+      [
+        "Inheritance",
+        "Single Item Fetch Through a Handler"
+      ],
+      [
+        "Inheritance",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "IsWritableHandler",
+        "License Check"
+      ],
+      [
+        "IsWritableHandler",
+        "Unit-of-Work Handling"
+      ],
+      [
+        "IsWritableHandler",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "License Check",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Localized Business Exceptions",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "LocalizedMessage",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Main / ReadOnlyUser",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Main Business Logic",
+        "ProcessAsync"
+      ],
+      [
+        "Main Business Logic",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Mediator",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Nested Operational Creates",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Normalize + Dates",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "NotificationHub",
+        "ReceiveHandlerOperationProgress"
+      ],
+      [
+        "NotificationHub",
+        "SignalR"
+      ],
+      [
+        "OnAfterSaveUnitOfWork",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "OnCheckLicenseAsync",
+        "OnConsumeBase"
+      ],
+      [
+        "OnConsumeBase",
+        "OnRequest"
+      ],
+      [
+        "OnConsumeBase",
+        "OnUnitOfWorkCompleted"
+      ],
+      [
+        "OnConsumeBase",
+        "PostProcessAsync"
+      ],
+      [
+        "OnConsumeBase",
+        "PreProcessAsync"
+      ],
+      [
+        "OnConsumeBase",
+        "ProcessAsync"
+      ],
+      [
+        "OnRequest",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Paginated Handler",
+        "Paginated Handler Call"
+      ],
+      [
+        "Paginated Handler",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Paginated Handler Call",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Policy Check",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "PostProcessAsync",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "ProcessAsync",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Read-Only Root Handlers",
+        "Unit of Work"
+      ],
+      [
+        "Repository",
+        "Repository Access Outside a Handler Instance"
+      ],
+      [
+        "Repository",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Repository Access",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "Repository Access Outside a Handler Instance",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Request Pipeline",
+        "RequestBase"
+      ],
+      [
+        "Request Pipeline",
+        "Unit of Work"
+      ],
+      [
+        "Request Value Mapping onto a Tracked Entity",
+        "Request Values"
+      ],
+      [
+        "Request Value Mapping onto a Tracked Entity",
+        "Tracked Entity"
+      ],
+      [
+        "Request Value Mapping onto a Tracked Entity",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Request Values",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Request and Response Processing",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Request-Dependent Keys",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Root Writable Handlers",
+        "Unit of Work"
+      ],
+      [
+        "SadganSearch Index",
+        "SadganSearch Index Refresh"
+      ],
+      [
+        "SadganSearch Index",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "SadganSearch Index Refresh",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "Save Hooks",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ],
+      [
+        "Script Runner",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Selected Properties",
+        "Selected Property Reading"
+      ],
+      [
+        "Selected Properties",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Selected Property Reading",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Single Item",
+        "Single Item Fetch Through a Handler"
+      ],
+      [
+        "Single Item",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Single Item Fetch Through a Handler",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Tracked Entity",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0002"
+      ],
+      [
+        "Unit-of-Work Handling",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0003"
+      ],
+      [
+        "Validation-Script Execution",
+        "tb-6382fc55f85133be396b50ab8c4c2978-0001"
+      ]
+    ],
+    "count": 159,
+    "create_time": 1797168768,
+    "update_time": 1797168768,
+    "_id": "doc-6382fc55f85133be396b50ab8c4c2978"
+  }
+}

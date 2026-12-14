@@ -1,0 +1,35 @@
+{
+  "doc-6382fc55f85133be396b50ab8c4c2978": {
+    "status": "processed",
+    "content_summary": "# BaseHandler\n\n**Location:** `Sadgan.Shared.Server.Application.Handlers.BaseHandler<TRequest, TResponse>`\n\nRoot class for all handlers. Implements MassTransit `IConsumer<TRequest>` and orchestrates the request pipeline.\n\n## When to use\n\nUse `BaseHand...",
+    "content_length": 7166,
+    "created_at": "2026-12-13T13:32:11.920372+00:00",
+    "updated_at": "2026-12-13T13:32:52.289742+00:00",
+    "file_path": "basehandler.md",
+    "track_id": "upload_20261213_170211_6a566aa7",
+    "content_hash": "ef0b9854e00709ed0fd6f744a98fcaa4",
+    "metadata": {
+      "process_options": "teP",
+      "source_file": "basehandler.md",
+      "parse_start_time": 1797168731,
+      "parse_end_time": 1797168731,
+      "parse_format": "lightrag",
+      "parse_engine": "native",
+      "analyzing_start_time": 1797168731,
+      "analyzing_end_time": 1797168738,
+      "kg_write_state": "graph_mutation_started",
+      "process_start_time": 1797168738,
+      "process_end_time": 1797168772,
+      "chunk_method": "paragraph_semantic",
+      "chunk_opts": "size=2000, overlap=100",
+      "mm_chunks": 3
+    },
+    "chunks_count": 4,
+    "chunks_list": [
+      "doc-6382fc55f85133be396b50ab8c4c2978-chunk-000",
+      "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-000",
+      "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-001",
+      "doc-6382fc55f85133be396b50ab8c4c2978-mm-table-002"
+    ]
+  }
+}
