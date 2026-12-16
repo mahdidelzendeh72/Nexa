@@ -1,0 +1,5 @@
+<Project>
+  <!-- این فایل باعث می‌شود MSBuild تنظیمات Directory.Build.props پوشه‌ی والد
+       (E:\Work\Nexa) را به این solution تحمیل نکند.
+       هر پروژه تنظیمات خود (TargetFramework و ...) را در csproj دارد. -->
+</Project>

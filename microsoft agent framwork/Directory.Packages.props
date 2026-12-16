@@ -1,0 +1,8 @@
+<Project>
+  <!-- این فایل مانع از آن می‌شود که NuGet به پوشه‌ی والد (E:\Work\Nexa) برسد
+       و Central Package Management را به این solution تحمیل کند.
+       این پروژه نسخه‌ها را به‌صورت inline در PackageReference مدیریت می‌کند. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
