@@ -1,0 +1,150 @@
+using Maf.Agent.Api.Data;
+using Maf.Agent.Api.GraphRag.Application;
+using Maf.Agent.Api.GraphRag.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace Maf.Agent.Api.GraphRag.Infrastructure;
+
+/// <summary>
+/// پیاده‌سازیِ مسیرِ نوشتنِ گراف روی <see cref="ApplicationDbContext"/>. هر متدِ
+/// تغییردهنده در کنارِ ردیابیِ تغییرِ aggregate، یک رکوردِ Outbox با اسنپ‌شاتِ کاملِ
+/// موجودیت و نسخهٔ فعلیِ آن صف می‌کند (enqueueِ صریح). این رکوردها تنها هنگام
+/// <see cref="GraphUnitOfWork.SaveChangesAsync"/> به‌صورت اتمی ذخیره می‌شوند.
+/// </summary>
+public sealed class GraphWriteRepository(
+    ApplicationDbContext dbContext,
+    TimeProvider timeProvider)
+    : IGraphWriteRepository
+{
+    public Task<GraphNode?> FindNodeAsync(Guid id, CancellationToken cancellationToken) =>
+        dbContext.GraphNodes.FirstOrDefaultAsync(node => node.Id == id, cancellationToken);
+
+    public Task<GraphEdge?> FindEdgeAsync(Guid id, CancellationToken cancellationToken) =>
+        dbContext.GraphEdges.FirstOrDefaultAsync(edge => edge.Id == id, cancellationToken);
+
+    public Task<GraphCommunity?> FindCommunityAsync(
+        Guid id,
+        CancellationToken cancellationToken) =>
+        dbContext.GraphCommunities.FirstOrDefaultAsync(
+            community => community.Id == id,
+            cancellationToken);
+
+    public void AddNode(GraphNode node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        dbContext.GraphNodes.Add(node);
+        Enqueue(
+            GraphEntityKind.Node,
+            node.Id,
+            GraphSyncOperation.Insert,
+            node.Version,
+            GraphSyncPayloadSerializer.Serialize(node));
+    }
+
+    public void UpdateNode(GraphNode node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        Enqueue(
+            GraphEntityKind.Node,
+            node.Id,
+            GraphSyncOperation.Update,
+            node.Version,
+            GraphSyncPayloadSerializer.Serialize(node));
+    }
+
+    public void RemoveNode(GraphNode node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        dbContext.GraphNodes.Remove(node);
+        Enqueue(
+            GraphEntityKind.Node,
+            node.Id,
+            GraphSyncOperation.Delete,
+            node.Version,
+            GraphSyncPayloadSerializer.Serialize(node));
+    }
+
+    public void AddEdge(GraphEdge edge)
+    {
+        ArgumentNullException.ThrowIfNull(edge);
+        dbContext.GraphEdges.Add(edge);
+        Enqueue(
+            GraphEntityKind.Edge,
+            edge.Id,
+            GraphSyncOperation.Insert,
+            edge.Version,
+            GraphSyncPayloadSerializer.Serialize(edge));
+    }
+
+    public void UpdateEdge(GraphEdge edge)
+    {
+        ArgumentNullException.ThrowIfNull(edge);
+        Enqueue(
+            GraphEntityKind.Edge,
+            edge.Id,
+            GraphSyncOperation.Update,
+            edge.Version,
+            GraphSyncPayloadSerializer.Serialize(edge));
+    }
+
+    public void RemoveEdge(GraphEdge edge)
+    {
+        ArgumentNullException.ThrowIfNull(edge);
+        dbContext.GraphEdges.Remove(edge);
+        Enqueue(
+            GraphEntityKind.Edge,
+            edge.Id,
+            GraphSyncOperation.Delete,
+            edge.Version,
+            GraphSyncPayloadSerializer.Serialize(edge));
+    }
+
+    public void AddCommunity(GraphCommunity community)
+    {
+        ArgumentNullException.ThrowIfNull(community);
+        dbContext.GraphCommunities.Add(community);
+        Enqueue(
+            GraphEntityKind.Community,
+            community.Id,
+            GraphSyncOperation.Insert,
+            community.Version,
+            GraphSyncPayloadSerializer.Serialize(community));
+    }
+
+    public void UpdateCommunity(GraphCommunity community)
+    {
+        ArgumentNullException.ThrowIfNull(community);
+        Enqueue(
+            GraphEntityKind.Community,
+            community.Id,
+            GraphSyncOperation.Update,
+            community.Version,
+            GraphSyncPayloadSerializer.Serialize(community));
+    }
+
+    public void RemoveCommunity(GraphCommunity community)
+    {
+        ArgumentNullException.ThrowIfNull(community);
+        dbContext.GraphCommunities.Remove(community);
+        Enqueue(
+            GraphEntityKind.Community,
+            community.Id,
+            GraphSyncOperation.Delete,
+            community.Version,
+            GraphSyncPayloadSerializer.Serialize(community));
+    }
+
+    private void Enqueue(
+        GraphEntityKind entityKind,
+        Guid entityId,
+        GraphSyncOperation operation,
+        int version,
+        string payload) =>
+        dbContext.GraphSyncOutbox.Add(GraphSyncOutboxEntry.Enqueue(
+            entityKind,
+            entityId,
+            operation,
+            payload,
+            version,
+            timeProvider.GetUtcNow()));
+}

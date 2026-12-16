@@ -1,6 +1,8 @@
 using Maf.Agent.Api.GraphRag.Application;
 using Maf.Agent.Api.GraphRag.Endpoints;
+using Maf.Agent.Api.GraphRag.Infrastructure;
 using Maf.Agent.Api.Knowledge.Application;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Neo4j.Driver;
 
@@ -48,6 +50,10 @@ public static class GraphRagFeature
                 options.Uri,
                 AuthTokens.Basic(options.Username, options.Password));
         });
+
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
+        services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
 
         return services;
     }
