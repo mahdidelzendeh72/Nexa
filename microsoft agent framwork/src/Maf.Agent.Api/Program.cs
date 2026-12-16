@@ -43,7 +43,7 @@ builder.Services
 
 builder.Services.AddAccountFeature();
 builder.Services.AddKnowledgeFeature(builder.Configuration);
-builder.Services.AddGraphRagFeature();
+builder.Services.AddGraphRagFeature(builder.Configuration);
 builder.Services.AddMcpFeature();
 builder.Services.AddModelFeature();
 builder.Services.AddChatFeature();

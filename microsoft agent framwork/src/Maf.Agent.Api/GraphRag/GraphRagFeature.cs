@@ -1,12 +1,16 @@
 using Maf.Agent.Api.GraphRag.Application;
 using Maf.Agent.Api.GraphRag.Endpoints;
 using Maf.Agent.Api.Knowledge.Application;
+using Microsoft.Extensions.Options;
+using Neo4j.Driver;
 
 namespace Maf.Agent.Api.GraphRag;
 
 public static class GraphRagFeature
 {
-    public static IServiceCollection AddGraphRagFeature(this IServiceCollection services)
+    public static IServiceCollection AddGraphRagFeature(
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
         services.AddAuthorizationBuilder()
             .AddPolicy(
@@ -17,6 +21,33 @@ public static class GraphRagFeature
             .AddPolicy(
                 GraphRagPolicies.Manage,
                 policy => policy.RequireRole(KnowledgeRoles.Manager));
+
+        services
+            .AddOptions<GraphRagNeo4jOptions>()
+            .Bind(configuration.GetSection(GraphRagNeo4jOptions.SectionName))
+            .Validate(
+                options => !string.IsNullOrWhiteSpace(options.Uri),
+                "GraphRag:Neo4j:Uri is required.")
+            .Validate(
+                options => !string.IsNullOrWhiteSpace(options.Username),
+                "GraphRag:Neo4j:Username is required.")
+            .Validate(
+                options => !string.IsNullOrWhiteSpace(options.Password),
+                "GraphRag:Neo4j:Password is required.")
+            .Validate(
+                options => !string.IsNullOrWhiteSpace(options.Database),
+                "GraphRag:Neo4j:Database is required.")
+            .ValidateOnStart();
+
+        services.AddSingleton<IDriver>(provider =>
+        {
+            GraphRagNeo4jOptions options = provider
+                .GetRequiredService<IOptions<GraphRagNeo4jOptions>>()
+                .Value;
+            return GraphDatabase.Driver(
+                options.Uri,
+                AuthTokens.Basic(options.Username, options.Password));
+        });
 
         return services;
     }

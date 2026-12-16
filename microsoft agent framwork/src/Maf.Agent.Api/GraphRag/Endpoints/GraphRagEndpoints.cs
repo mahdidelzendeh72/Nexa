@@ -2,6 +2,8 @@ using Maf.Agent.Api.Data;
 using Maf.Agent.Api.GraphRag.Application;
 using Maf.Agent.Api.GraphRag.Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Neo4j.Driver;
 
 namespace Maf.Agent.Api.GraphRag.Endpoints;
 
@@ -16,8 +18,36 @@ public static class GraphRagEndpoints
 
         group.MapGet("/sync/status", GetSyncStatusAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
+        group.MapGet("/health", GetHealthAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
 
         return endpoints;
+    }
+
+    /// <summary>بررسیِ اتصال به Neo4j (سمتِ خواندنِ گراف).</summary>
+    private static async Task<IResult> GetHealthAsync(
+        IDriver driver,
+        IOptions<GraphRagNeo4jOptions> options,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            await driver.VerifyConnectivityAsync();
+            return Results.Ok(new
+            {
+                neo4j = "Healthy",
+                database = options.Value.Database,
+            });
+        }
+        catch (Neo4jException exception)
+        {
+            return Results.Ok(new { neo4j = "Unavailable", error = exception.Message });
+        }
+        catch (Exception exception)
+            when (exception is InvalidOperationException or IOException)
+        {
+            return Results.Ok(new { neo4j = "Unavailable", error = exception.Message });
+        }
     }
 
     /// <summary>
