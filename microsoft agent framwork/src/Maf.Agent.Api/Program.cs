@@ -1,5 +1,6 @@
 using Maf.Agent.Api.Chat;
 using Maf.Agent.Api.Data;
+using Maf.Agent.Api.GraphRag;
 using Maf.Agent.Api.Identity;
 using Maf.Agent.Api.Identity.Domain;
 using Maf.Agent.Api.Identity.Infrastructure;
@@ -42,6 +43,7 @@ builder.Services
 
 builder.Services.AddAccountFeature();
 builder.Services.AddKnowledgeFeature(builder.Configuration);
+builder.Services.AddGraphRagFeature();
 builder.Services.AddMcpFeature();
 builder.Services.AddModelFeature();
 builder.Services.AddChatFeature();
@@ -93,6 +95,7 @@ app.MapGet(
 
 app.MapAccountFeature();
 app.MapKnowledgeFeature();
+app.MapGraphRagFeature();
 app.MapMcpFeature();
 app.MapModelFeature();
 app.MapChatFeature();

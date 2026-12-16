@@ -1,5 +1,7 @@
 using Maf.Agent.Api.Chat.Domain;
 using Maf.Agent.Api.Chat.Infrastructure.History;
+using Maf.Agent.Api.GraphRag.Domain;
+using Maf.Agent.Api.GraphRag.Infrastructure;
 using Maf.Agent.Api.Identity.Domain;
 using Maf.Agent.Api.Knowledge.Domain;
 using Maf.Agent.Api.Knowledge.Infrastructure;
@@ -37,6 +39,12 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<ChatTraceRun> ChatTraceRuns => Set<ChatTraceRun>();
     public DbSet<ChatTraceStep> ChatTraceSteps => Set<ChatTraceStep>();
 
+    public DbSet<GraphNode> GraphNodes => Set<GraphNode>();
+    public DbSet<GraphEdge> GraphEdges => Set<GraphEdge>();
+    public DbSet<GraphCommunity> GraphCommunities => Set<GraphCommunity>();
+    public DbSet<GraphSourceLink> GraphSourceLinks => Set<GraphSourceLink>();
+    public DbSet<GraphSyncOutboxEntry> GraphSyncOutbox => Set<GraphSyncOutboxEntry>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -45,5 +53,6 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         builder.ConfigureModelProviders();
         builder.ConfigureChatHistory();
         builder.ConfigureChatTrace();
+        builder.ConfigureGraphRagModel();
     }
 }
