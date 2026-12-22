@@ -91,6 +91,7 @@ public static class GraphRagFeature
             provider.GetRequiredService<GraphRagChatClientProvider>().Client,
             provider.GetRequiredService<IOptions<GraphRagExtractionOptions>>(),
             provider.GetRequiredService<ILogger<StructuredGraphEntityExtractor>>()));
+        services.AddScoped<IGraphExtractionPersister, GraphExtractionPersister>();
 
         // مرحلهٔ گراف در pipelineِ واحدِ ingestion (بعد از مرحله‌های Knowledge).
         services.AddScoped<IIngestionStage, GraphIngestionStage>();

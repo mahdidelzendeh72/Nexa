@@ -37,3 +37,26 @@ public interface IGraphEntityExtractor
 
     Task<GraphExtractionResult> ExtractAsync(string chunkText, CancellationToken cancellationToken);
 }
+
+/// <summary>
+/// نتیجهٔ خامِ استخراج را به گره/یالِ دامنه resolve و از طریقِ مسیرِ نوشتن ثبت می‌کند
+/// (بدونِ <c>SaveChanges</c>؛ ذخیرهٔ اتمی را فراخواننده انجام می‌دهد). حالتِ resolve را
+/// در طولِ یک سند نگه می‌دارد، پس به‌ازای هر سند یک نمونهٔ scoped لازم است. گره‌ها با
+/// کلیدِ طبیعیِ (Label+Type) و یال‌ها با (مبدأ+مقصد+نوع) upsert می‌شوند و وزنِ یال‌های
+/// تکراری جمع می‌شود.
+/// </summary>
+public interface IGraphExtractionPersister
+{
+    /// <summary>تعدادِ گره‌های یکتای لمس‌شده در این سند (موجود یا نوساخته).</summary>
+    int NodeCount { get; }
+
+    /// <summary>تعدادِ یال‌های یکتای لمس‌شده در این سند.</summary>
+    int EdgeCount { get; }
+
+    Task PersistChunkAsync(
+        Guid documentId,
+        long chunkId,
+        string sourceHash,
+        GraphExtractionResult extraction,
+        CancellationToken cancellationToken);
+}

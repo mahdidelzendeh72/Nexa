@@ -18,6 +18,19 @@ public interface IGraphWriteRepository
 
     Task<GraphCommunity?> FindCommunityAsync(Guid id, CancellationToken cancellationToken);
 
+    /// <summary>گره را با کلیدِ طبیعی (Label به‌صورتِ case-insensitive + Type) می‌یابد.</summary>
+    Task<GraphNode?> FindNodeByNaturalKeyAsync(
+        string label,
+        NodeType type,
+        CancellationToken cancellationToken);
+
+    /// <summary>یال را با کلیدِ طبیعی (مبدأ + مقصد + نوع) می‌یابد.</summary>
+    Task<GraphEdge?> FindEdgeByEndpointsAsync(
+        Guid sourceNodeId,
+        Guid targetNodeId,
+        RelationType type,
+        CancellationToken cancellationToken);
+
     void AddNode(GraphNode node);
 
     void UpdateNode(GraphNode node);
@@ -35,6 +48,12 @@ public interface IGraphWriteRepository
     void UpdateCommunity(GraphCommunity community);
 
     void RemoveCommunity(GraphCommunity community);
+
+    /// <summary>
+    /// یک رکوردِ provenance ثبت می‌کند. برخلافِ گره/یال، این رکورد به Neo4j سینک نمی‌شود
+    /// و تنها در Postgres (منشأ و چرخهٔ عمر) نگه داشته می‌شود؛ پس Outbox صف نمی‌کند.
+    /// </summary>
+    void AddSourceLink(GraphSourceLink link);
 }
 
 /// <summary>

@@ -29,6 +29,28 @@ public sealed class GraphWriteRepository(
             community => community.Id == id,
             cancellationToken);
 
+    public Task<GraphNode?> FindNodeByNaturalKeyAsync(
+        string label,
+        NodeType type,
+        CancellationToken cancellationToken)
+    {
+        string normalizedLabel = label.Trim().ToLower();
+        return dbContext.GraphNodes.FirstOrDefaultAsync(
+            node => node.Type == type && node.Label.ToLower() == normalizedLabel,
+            cancellationToken);
+    }
+
+    public Task<GraphEdge?> FindEdgeByEndpointsAsync(
+        Guid sourceNodeId,
+        Guid targetNodeId,
+        RelationType type,
+        CancellationToken cancellationToken) =>
+        dbContext.GraphEdges.FirstOrDefaultAsync(
+            edge => edge.SourceNodeId == sourceNodeId &&
+                edge.TargetNodeId == targetNodeId &&
+                edge.Type == type,
+            cancellationToken);
+
     public void AddNode(GraphNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
@@ -132,6 +154,12 @@ public sealed class GraphWriteRepository(
             GraphSyncOperation.Delete,
             community.Version,
             GraphSyncPayloadSerializer.Serialize(community));
+    }
+
+    public void AddSourceLink(GraphSourceLink link)
+    {
+        ArgumentNullException.ThrowIfNull(link);
+        dbContext.GraphSourceLinks.Add(link);
     }
 
     private void Enqueue(

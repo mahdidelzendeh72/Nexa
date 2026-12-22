@@ -23,6 +23,7 @@ internal sealed record GraphIngestionChunk(
 internal sealed class GraphIngestionStage(
     ApplicationDbContext dbContext,
     IGraphEntityExtractor extractor,
+    IGraphExtractionPersister persister,
     TimeProvider timeProvider,
     ILogger<GraphIngestionStage> logger)
     : IIngestionStage
@@ -66,10 +67,9 @@ internal sealed class GraphIngestionStage(
 
             string contentHash = ComputeHash(chunks);
 
-            // استخراجِ موجودیت/رابطه از هر chunk. ذخیره در گراف (resolve/persist) قدمِ بعد است؛
-            // فعلاً فقط تعدادِ یکتا و توکنِ مصرف‌شده را گزارش می‌کنیم.
-            HashSet<(string, string)> nodeKeys = [];
-            HashSet<(string, string, string)> edgeKeys = [];
+            // استخراجِ هر chunk با LLM و ثبتِ گره/یال/منشأ از طریقِ persister. گره‌ها و یال‌ها
+            // در همان DbContext ردیابی می‌شوند و در SaveChanges نهایی به‌صورت اتمی (کنارِ Outbox
+            // و وضعیتِ ingestion) ذخیره می‌شوند.
             long tokenUsage = 0;
 
             if (extractor.IsEnabled)
@@ -80,38 +80,28 @@ internal sealed class GraphIngestionStage(
                         await extractor.ExtractAsync(chunk.Content, cancellationToken);
                     tokenUsage += extraction.Tokens;
 
-                    foreach (ExtractedEntity entity in extraction.Entities)
-                    {
-                        nodeKeys.Add(
-                            (entity.Name.ToLowerInvariant(), entity.Type.ToLowerInvariant()));
-                    }
-
-                    foreach (ExtractedRelationship relationship in extraction.Relationships)
-                    {
-                        edgeKeys.Add((
-                            relationship.Source.ToLowerInvariant(),
-                            relationship.Target.ToLowerInvariant(),
-                            relationship.Type.ToLowerInvariant()));
-                    }
+                    await persister.PersistChunkAsync(
+                        documentId,
+                        chunk.Id,
+                        ComputeChunkHash(chunk.NormalizedContent),
+                        extraction,
+                        cancellationToken);
                 }
             }
-
-            int nodeCount = nodeKeys.Count;
-            int edgeCount = edgeKeys.Count;
 
             ingestion.Complete(
                 contentHash,
                 tokenUsage,
-                nodeCount,
-                edgeCount,
+                persister.NodeCount,
+                persister.EdgeCount,
                 timeProvider.GetUtcNow());
             await dbContext.SaveChangesAsync(cancellationToken);
 
             logger.LogInformation(
                 "Graph ingestion for document {DocumentId} completed: {Nodes} nodes, {Edges} edges, {Tokens} tokens.",
                 documentId,
-                nodeCount,
-                edgeCount,
+                persister.NodeCount,
+                persister.EdgeCount,
                 tokenUsage);
         }
         catch (Exception exception) when (
@@ -144,6 +134,12 @@ internal sealed class GraphIngestionStage(
         }
 
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(builder.ToString()));
+        return Convert.ToHexString(hash).ToLowerInvariant();
+    }
+
+    private static string ComputeChunkHash(string normalizedContent)
+    {
+        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(normalizedContent));
         return Convert.ToHexString(hash).ToLowerInvariant();
     }
 }
