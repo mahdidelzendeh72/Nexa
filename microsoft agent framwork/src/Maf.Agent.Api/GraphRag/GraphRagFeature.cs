@@ -51,9 +51,26 @@ public static class GraphRagFeature
                 AuthTokens.Basic(options.Username, options.Password));
         });
 
+        services
+            .AddOptions<GraphSyncOptions>()
+            .Bind(configuration.GetSection(GraphSyncOptions.SectionName))
+            .Validate(
+                sync => sync.PollInterval > TimeSpan.Zero,
+                "GraphRag:Sync:PollInterval must be positive.")
+            .Validate(
+                sync => sync.BatchSize > 0,
+                "GraphRag:Sync:BatchSize must be positive.")
+            .Validate(
+                sync => sync.MaxAttempts > 0,
+                "GraphRag:Sync:MaxAttempts must be positive.")
+            .ValidateOnStart();
+
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
         services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
+        services.AddScoped<IGraphProjectionWriter, Neo4jGraphProjectionWriter>();
+        services.AddHostedService<Neo4jGraphSchemaInitializer>();
+        services.AddHostedService<GraphSyncWorker>();
 
         return services;
     }
