@@ -1,6 +1,8 @@
 using Maf.Agent.Api.GraphRag.Application;
 using Maf.Agent.Api.GraphRag.Endpoints;
 using Maf.Agent.Api.GraphRag.Infrastructure;
+using Maf.Agent.Api.GraphRag.Infrastructure.Stages;
+using Maf.Agent.Api.Ingestion.Application;
 using Maf.Agent.Api.Knowledge.Application;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
@@ -68,6 +70,11 @@ public static class GraphRagFeature
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
         services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
+
+        // مرحلهٔ گراف در pipelineِ واحدِ ingestion (بعد از مرحله‌های Knowledge).
+        services.AddScoped<IIngestionStage, GraphIngestionStage>();
+        services.AddScoped<IIngestionBacklogSource, GraphBacklogSource>();
+
         services.AddScoped<IGraphProjectionWriter, Neo4jGraphProjectionWriter>();
         services.AddHostedService<Neo4jGraphSchemaInitializer>();
         services.AddHostedService<GraphSyncWorker>();

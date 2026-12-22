@@ -34,9 +34,3 @@ public interface IKnowledgeChunker
     IReadOnlyList<KnowledgeChunkDraft> CreateChunks(
         IReadOnlyList<ExtractedSection> sections);
 }
-
-public interface IKnowledgeIngestionQueue
-{
-    ValueTask EnqueueAsync(Guid documentId, CancellationToken cancellationToken);
-    IAsyncEnumerable<Guid> ReadAllAsync(CancellationToken cancellationToken);
-}

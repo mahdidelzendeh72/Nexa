@@ -1,7 +1,9 @@
+using Maf.Agent.Api.Ingestion.Application;
 using Maf.Agent.Api.Knowledge.Application;
 using Maf.Agent.Api.Knowledge.Endpoints;
 using Maf.Agent.Api.Knowledge.Infrastructure;
 using Maf.Agent.Api.Knowledge.Infrastructure.Extractors;
+using Maf.Agent.Api.Knowledge.Infrastructure.Ingestion;
 using Microsoft.Extensions.AI;
 
 namespace Maf.Agent.Api.Knowledge;
@@ -30,7 +32,6 @@ public static class KnowledgeFeature
 
         services.AddSingleton<ITextNormalizer, PersianTextNormalizer>();
         services.AddSingleton<IKnowledgeChunker, StructureAwareKnowledgeChunker>();
-        services.AddSingleton<IKnowledgeIngestionQueue, KnowledgeIngestionQueue>();
         services.AddScoped<IKnowledgeDocumentStorage, PostgresKnowledgeDocumentStorage>();
         services.AddSingleton<IDocumentTextExtractor, PlainTextExtractor>();
         services.AddSingleton<IDocumentTextExtractor, DocxTextExtractor>();
@@ -38,7 +39,14 @@ public static class KnowledgeFeature
         services.AddSingleton<IDocumentTextExtractor, PdfTextExtractor>();
         services.AddScoped<IKnowledgeEmbeddingService, KnowledgeEmbeddingService>();
         services.AddScoped<IKnowledgeRetriever, PostgresHybridKnowledgeRetriever>();
-        services.AddHostedService<KnowledgeIngestionWorker>();
+
+        // مرحله‌های Knowledge در pipelineِ واحدِ ingestion.
+        services.AddScoped<IIngestionStage, ExtractTextStage>();
+        services.AddScoped<IIngestionStage, ChunkStage>();
+        services.AddScoped<IIngestionStage, EmbedStage>();
+        services.AddScoped<IIngestionStage, PersistDocumentStage>();
+        services.AddScoped<IIngestionFailureObserver, KnowledgeIngestionFailureObserver>();
+        services.AddScoped<IIngestionBacklogSource, KnowledgeBacklogSource>();
 
         services.AddHttpClient<OllamaEmbeddingGenerator>((provider, client) =>
         {

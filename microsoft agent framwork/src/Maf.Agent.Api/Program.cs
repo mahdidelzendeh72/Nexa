@@ -4,6 +4,7 @@ using Maf.Agent.Api.GraphRag;
 using Maf.Agent.Api.Identity;
 using Maf.Agent.Api.Identity.Domain;
 using Maf.Agent.Api.Identity.Infrastructure;
+using Maf.Agent.Api.Ingestion;
 using Maf.Agent.Api.Knowledge;
 using Maf.Agent.Api.Mcp;
 using Maf.Agent.Api.Models;
@@ -42,6 +43,7 @@ builder.Services
     .AddApiEndpoints();
 
 builder.Services.AddAccountFeature();
+builder.Services.AddIngestionFeature();
 builder.Services.AddKnowledgeFeature(builder.Configuration);
 builder.Services.AddGraphRagFeature(builder.Configuration);
 builder.Services.AddMcpFeature();

@@ -43,6 +43,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<GraphEdge> GraphEdges => Set<GraphEdge>();
     public DbSet<GraphCommunity> GraphCommunities => Set<GraphCommunity>();
     public DbSet<GraphSourceLink> GraphSourceLinks => Set<GraphSourceLink>();
+    public DbSet<GraphDocumentIngestion> GraphDocumentIngestions =>
+        Set<GraphDocumentIngestion>();
     public DbSet<GraphSyncOutboxEntry> GraphSyncOutbox => Set<GraphSyncOutboxEntry>();
 
     protected override void OnModelCreating(ModelBuilder builder)

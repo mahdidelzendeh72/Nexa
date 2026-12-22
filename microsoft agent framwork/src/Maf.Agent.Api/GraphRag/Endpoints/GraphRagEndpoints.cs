@@ -1,6 +1,7 @@
 using Maf.Agent.Api.Data;
 using Maf.Agent.Api.GraphRag.Application;
 using Maf.Agent.Api.GraphRag.Domain;
+using Maf.Agent.Api.Ingestion.Application;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Neo4j.Driver;
@@ -20,8 +21,52 @@ public static class GraphRagEndpoints
             .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/health", GetHealthAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
+        group.MapPost("/ingest/{documentId:guid}", EnqueueIngestionAsync)
+            .RequireAuthorization(GraphRagPolicies.Manage);
+        group.MapGet("/ingest/{documentId:guid}", GetIngestionStatusAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
 
         return endpoints;
+    }
+
+    /// <summary>یک سند را به‌صورتِ دستی برای استخراجِ گراف در صف می‌گذارد.</summary>
+    private static async Task<IResult> EnqueueIngestionAsync(
+        Guid documentId,
+        ApplicationDbContext dbContext,
+        IIngestionQueue queue,
+        CancellationToken cancellationToken)
+    {
+        bool exists = await dbContext.KnowledgeDocuments
+            .AnyAsync(document => document.Id == documentId, cancellationToken);
+        if (!exists)
+        {
+            return Results.NotFound();
+        }
+
+        await queue.EnqueueAsync(documentId, cancellationToken);
+        return Results.Accepted($"/api/graph/ingest/{documentId}");
+    }
+
+    /// <summary>وضعیتِ استخراجِ گرافِ یک سند.</summary>
+    private static async Task<IResult> GetIngestionStatusAsync(
+        Guid documentId,
+        ApplicationDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        GraphIngestionStatusDto? status = await dbContext.GraphDocumentIngestions
+            .AsNoTracking()
+            .Where(ingestion => ingestion.DocumentId == documentId)
+            .Select(ingestion => new GraphIngestionStatusDto(
+                ingestion.DocumentId,
+                ingestion.Status.ToString(),
+                ingestion.NodeCount,
+                ingestion.EdgeCount,
+                ingestion.TokenUsage,
+                ingestion.CompletedAt,
+                ingestion.Error))
+            .SingleOrDefaultAsync(cancellationToken);
+
+        return status is null ? Results.NotFound() : Results.Ok(status);
     }
 
     /// <summary>بررسیِ اتصال به Neo4j (سمتِ خواندنِ گراف).</summary>
@@ -81,4 +126,13 @@ public static class GraphRagEndpoints
         int Failed,
         bool IsSyncing,
         DateTimeOffset? OldestPendingAt);
+
+    private sealed record GraphIngestionStatusDto(
+        Guid DocumentId,
+        string Status,
+        int NodeCount,
+        int EdgeCount,
+        long TokenUsage,
+        DateTimeOffset? CompletedAt,
+        string? Error);
 }

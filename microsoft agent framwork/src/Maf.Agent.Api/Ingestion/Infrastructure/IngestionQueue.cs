@@ -1,9 +1,9 @@
 using System.Threading.Channels;
-using Maf.Agent.Api.Knowledge.Application;
+using Maf.Agent.Api.Ingestion.Application;
 
-namespace Maf.Agent.Api.Knowledge.Infrastructure;
+namespace Maf.Agent.Api.Ingestion.Infrastructure;
 
-public sealed class KnowledgeIngestionQueue : IKnowledgeIngestionQueue
+public sealed class IngestionQueue : IIngestionQueue
 {
     private readonly Channel<Guid> _channel =
         Channel.CreateUnbounded<Guid>(new UnboundedChannelOptions

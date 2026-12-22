@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Maf.Agent.Api.Data;
+using Maf.Agent.Api.Ingestion.Application;
 using Maf.Agent.Api.Knowledge.Application;
 using Maf.Agent.Api.Knowledge.Domain;
 using Microsoft.AspNetCore.Http.Features;
@@ -74,7 +75,7 @@ public static class KnowledgeEndpoints
         HttpRequest request,
         ClaimsPrincipal user,
         IKnowledgeDocumentStorage storage,
-        IKnowledgeIngestionQueue queue,
+        IIngestionQueue queue,
         CancellationToken cancellationToken)
     {
         if (!request.HasFormContentType)
@@ -196,7 +197,7 @@ public static class KnowledgeEndpoints
     private static async Task<IResult> RetryAsync(
         Guid documentId,
         ApplicationDbContext dbContext,
-        IKnowledgeIngestionQueue queue,
+        IIngestionQueue queue,
         CancellationToken cancellationToken)
     {
         KnowledgeDocument? document =

@@ -94,6 +94,17 @@ public static class GraphRagModelConfiguration
                 .IsUnique();
         });
 
+        builder.Entity<GraphDocumentIngestion>(entity =>
+        {
+            entity.ToTable("GraphDocumentIngestions");
+            entity.HasKey(ingestion => ingestion.DocumentId);
+            entity.Property(ingestion => ingestion.Status)
+                .HasConversion<string>()
+                .HasMaxLength(32);
+            entity.Property(ingestion => ingestion.ContentHash).HasMaxLength(64);
+            entity.HasIndex(ingestion => ingestion.Status);
+        });
+
         builder.Entity<GraphSyncOutboxEntry>(entity =>
         {
             entity.ToTable("GraphSyncOutbox");
