@@ -22,6 +22,7 @@ internal sealed record GraphIngestionChunk(
 /// </summary>
 internal sealed class GraphIngestionStage(
     ApplicationDbContext dbContext,
+    IGraphEntityExtractor extractor,
     TimeProvider timeProvider,
     ILogger<GraphIngestionStage> logger)
     : IIngestionStage
@@ -65,10 +66,38 @@ internal sealed class GraphIngestionStage(
 
             string contentHash = ComputeHash(chunks);
 
-            // قدم‌های بعد اینجا را با استخراجِ LLM + resolve + persist پر می‌کنند.
-            int nodeCount = 0;
-            int edgeCount = 0;
+            // استخراجِ موجودیت/رابطه از هر chunk. ذخیره در گراف (resolve/persist) قدمِ بعد است؛
+            // فعلاً فقط تعدادِ یکتا و توکنِ مصرف‌شده را گزارش می‌کنیم.
+            HashSet<(string, string)> nodeKeys = [];
+            HashSet<(string, string, string)> edgeKeys = [];
             long tokenUsage = 0;
+
+            if (extractor.IsEnabled)
+            {
+                foreach (GraphIngestionChunk chunk in chunks)
+                {
+                    GraphExtractionResult extraction =
+                        await extractor.ExtractAsync(chunk.Content, cancellationToken);
+                    tokenUsage += extraction.Tokens;
+
+                    foreach (ExtractedEntity entity in extraction.Entities)
+                    {
+                        nodeKeys.Add(
+                            (entity.Name.ToLowerInvariant(), entity.Type.ToLowerInvariant()));
+                    }
+
+                    foreach (ExtractedRelationship relationship in extraction.Relationships)
+                    {
+                        edgeKeys.Add((
+                            relationship.Source.ToLowerInvariant(),
+                            relationship.Target.ToLowerInvariant(),
+                            relationship.Type.ToLowerInvariant()));
+                    }
+                }
+            }
+
+            int nodeCount = nodeKeys.Count;
+            int edgeCount = edgeKeys.Count;
 
             ingestion.Complete(
                 contentHash,
