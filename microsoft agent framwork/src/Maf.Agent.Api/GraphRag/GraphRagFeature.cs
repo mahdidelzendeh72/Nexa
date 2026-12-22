@@ -67,9 +67,30 @@ public static class GraphRagFeature
                 "GraphRag:Sync:MaxAttempts must be positive.")
             .ValidateOnStart();
 
+        services
+            .AddOptions<GraphRagExtractionOptions>()
+            .Bind(configuration.GetSection(GraphRagExtractionOptions.SectionName))
+            .Validate(
+                extraction => extraction.MaxGleanings >= 0,
+                "GraphRag:Extraction:MaxGleanings cannot be negative.")
+            .Validate(
+                extraction => !string.IsNullOrWhiteSpace(extraction.Endpoint),
+                "GraphRag:Extraction:Endpoint is required.")
+            .Validate(
+                extraction => !string.IsNullOrWhiteSpace(extraction.Model),
+                "GraphRag:Extraction:Model is required.")
+            .ValidateOnStart();
+
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
         services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
+
+        // استخراجگرِ گراف: clientِ اختصاصی singleton، خودِ استخراجگر scoped.
+        services.AddSingleton<GraphRagChatClientProvider>();
+        services.AddScoped<IGraphEntityExtractor>(provider => new StructuredGraphEntityExtractor(
+            provider.GetRequiredService<GraphRagChatClientProvider>().Client,
+            provider.GetRequiredService<IOptions<GraphRagExtractionOptions>>(),
+            provider.GetRequiredService<ILogger<StructuredGraphEntityExtractor>>()));
 
         // مرحلهٔ گراف در pipelineِ واحدِ ingestion (بعد از مرحله‌های Knowledge).
         services.AddScoped<IIngestionStage, GraphIngestionStage>();
