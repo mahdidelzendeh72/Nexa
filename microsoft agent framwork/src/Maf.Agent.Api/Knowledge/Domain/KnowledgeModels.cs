@@ -77,6 +77,15 @@ public sealed class KnowledgeDocument
     public int ChunkCount { get; private set; }
     public string? EmbeddingModel { get; private set; }
 
+    /// <summary>
+    /// زمانِ حذفِ منطقی. وقتی مقدار دارد سند حذف‌شده است؛ داده‌های وابسته
+    /// (chunk/embedding/attempt/content) باقی می‌مانند و فقط از دید کاربر و
+    /// بازیابی پنهان می‌شوند. فیلترِ سراسریِ کوئری روی همین مقدار بنا شده است.
+    /// </summary>
+    public DateTimeOffset? DeletedAt { get; private set; }
+
+    public bool IsDeleted => DeletedAt is not null;
+
     public KnowledgeDocumentContent? OriginalContent { get; private set; }
     public IReadOnlyCollection<KnowledgeChunk> Chunks => _chunks;
     public IReadOnlyCollection<KnowledgeProcessingAttempt> Attempts => _attempts;
@@ -157,6 +166,25 @@ public sealed class KnowledgeDocument
         Status = KnowledgeDocumentStatus.Failed;
         Error = error;
         CompletedAt = failedAt;
+    }
+
+    public void MarkDeleted(DateTimeOffset deletedAt)
+    {
+        if (IsDeleted)
+        {
+            return;
+        }
+
+        DeletedAt = deletedAt;
+    }
+
+    /// <summary>
+    /// سند را از حالتِ حذفِ منطقی خارج می‌کند؛ هنگامِ بارگذاریِ مجددِ همان محتوا
+    /// (هشِ یکسان) استفاده می‌شود.
+    /// </summary>
+    public void Restore()
+    {
+        DeletedAt = null;
     }
 
     private void EnsureProcessing()

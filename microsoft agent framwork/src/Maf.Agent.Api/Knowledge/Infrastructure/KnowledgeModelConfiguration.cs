@@ -24,6 +24,12 @@ public static class KnowledgeModelConfiguration
                 .HasMaxLength(64);
             entity.HasIndex(document => document.Sha256).IsUnique();
             entity.HasIndex(document => document.Status);
+            entity.HasIndex(document => document.DeletedAt);
+
+            // فیلترِ سراسریِ حذفِ منطقی: پیش‌فرض فقط اسنادِ حذف‌نشده دیده می‌شوند.
+            // List/Get با IgnoreQueryFilters() این را دور می‌زنند تا اسنادِ حذف‌شده
+            // را هم با وضعیتِ «حذف‌شده» نشان دهند.
+            entity.HasQueryFilter(document => document.DeletedAt == null);
         });
 
         builder.Entity<KnowledgeDocumentContent>(entity =>
@@ -37,6 +43,7 @@ public static class KnowledgeModelConfiguration
                 .WithOne(document => document.OriginalContent)
                 .HasForeignKey<KnowledgeDocumentContent>(content => content.DocumentId)
                 .OnDelete(DeleteBehavior.Cascade);
+            entity.HasQueryFilter(content => content.Document.DeletedAt == null);
         });
 
         builder.Entity<KnowledgeChunk>(entity =>
@@ -63,6 +70,7 @@ public static class KnowledgeModelConfiguration
                 .WithMany(document => document.Chunks)
                 .HasForeignKey(chunk => chunk.DocumentId)
                 .OnDelete(DeleteBehavior.Cascade);
+            entity.HasQueryFilter(chunk => chunk.Document.DeletedAt == null);
         });
 
         builder.Entity<KnowledgeEmbedding>(entity =>
@@ -80,6 +88,7 @@ public static class KnowledgeModelConfiguration
                 .WithOne(chunk => chunk.Embedding)
                 .HasForeignKey<KnowledgeEmbedding>(embedding => embedding.ChunkId)
                 .OnDelete(DeleteBehavior.Cascade);
+            entity.HasQueryFilter(embedding => embedding.Chunk.Document.DeletedAt == null);
         });
 
         builder.Entity<KnowledgeProcessingAttempt>(entity =>
@@ -100,6 +109,7 @@ public static class KnowledgeModelConfiguration
                 .WithMany(document => document.Attempts)
                 .HasForeignKey(attempt => attempt.DocumentId)
                 .OnDelete(DeleteBehavior.Cascade);
+            entity.HasQueryFilter(attempt => attempt.Document.DeletedAt == null);
         });
 
         return builder;

@@ -791,6 +791,9 @@ namespace Maf.Agent.Api.Data.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("character varying(450)");
 
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("EmbeddingModel")
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
@@ -820,6 +823,8 @@ namespace Maf.Agent.Api.Data.Migrations
                         .HasColumnType("character varying(64)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DeletedAt");
 
                     b.HasIndex("Sha256")
                         .IsUnique();
