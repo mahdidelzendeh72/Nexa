@@ -88,6 +88,7 @@ public static class GraphRagFeature
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
         services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
+        services.AddScoped<IGraphDocumentCleaner, GraphDocumentCleanupService>();
 
         // استخراجگرِ گراف: clientِ اختصاصی singleton، خودِ استخراجگر scoped.
         services.AddSingleton<GraphRagChatClientProvider>();

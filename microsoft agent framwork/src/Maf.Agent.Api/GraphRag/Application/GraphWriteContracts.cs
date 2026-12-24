@@ -54,6 +54,24 @@ public interface IGraphWriteRepository
     /// و تنها در Postgres (منشأ و چرخهٔ عمر) نگه داشته می‌شود؛ پس Outbox صف نمی‌کند.
     /// </summary>
     void AddSourceLink(GraphSourceLink link);
+
+    /// <summary>همهٔ provenanceهای یک سند را می‌آورد (برای پاک‌سازیِ سهمِ سند).</summary>
+    Task<IReadOnlyList<GraphSourceLink>> GetSourceLinksByDocumentAsync(
+        Guid documentId,
+        CancellationToken cancellationToken);
+
+    /// <summary>
+    /// شمارِ provenanceهای یک موجودیت (گره/یال) که از سندی غیر از سندِ داده‌شده آمده‌اند؛
+    /// اگر صفر باشد یعنی آن موجودیت فقط به همین سند وابسته است و یتیم می‌شود.
+    /// </summary>
+    Task<int> CountOtherDocumentSourceLinksAsync(
+        GraphEntityKind entityKind,
+        Guid entityId,
+        Guid documentId,
+        CancellationToken cancellationToken);
+
+    /// <summary>یک رکوردِ provenance را حذف می‌کند (بدونِ Outbox).</summary>
+    void RemoveSourceLink(GraphSourceLink link);
 }
 
 /// <summary>
@@ -64,4 +82,15 @@ public interface IGraphWriteRepository
 public interface IGraphUnitOfWork
 {
     Task SaveChangesAsync(CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// سهمِ یک سند را از گراف پاک می‌کند: وزنِ یال‌ها را به‌اندازهٔ strengthِ سند کم می‌کند،
+/// گره/یالی که دیگر هیچ سندی به آن وابسته نیست را حذف می‌کند و provenanceهای سند را
+/// برمی‌دارد. حذف‌ها به Neo4j هم سینک می‌شوند. هنگامِ حذف یا تغییرِ محتوای سند استفاده
+/// می‌شود.
+/// </summary>
+public interface IGraphDocumentCleaner
+{
+    Task CleanupAsync(Guid documentId, CancellationToken cancellationToken);
 }

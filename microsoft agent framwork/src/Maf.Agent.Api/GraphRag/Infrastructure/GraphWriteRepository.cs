@@ -162,6 +162,30 @@ public sealed class GraphWriteRepository(
         dbContext.GraphSourceLinks.Add(link);
     }
 
+    public async Task<IReadOnlyList<GraphSourceLink>> GetSourceLinksByDocumentAsync(
+        Guid documentId,
+        CancellationToken cancellationToken) =>
+        await dbContext.GraphSourceLinks
+            .Where(link => link.DocumentId == documentId)
+            .ToListAsync(cancellationToken);
+
+    public Task<int> CountOtherDocumentSourceLinksAsync(
+        GraphEntityKind entityKind,
+        Guid entityId,
+        Guid documentId,
+        CancellationToken cancellationToken) =>
+        dbContext.GraphSourceLinks.CountAsync(
+            link => link.EntityKind == entityKind &&
+                link.EntityId == entityId &&
+                link.DocumentId != documentId,
+            cancellationToken);
+
+    public void RemoveSourceLink(GraphSourceLink link)
+    {
+        ArgumentNullException.ThrowIfNull(link);
+        dbContext.GraphSourceLinks.Remove(link);
+    }
+
     private void Enqueue(
         GraphEntityKind entityKind,
         Guid entityId,

@@ -177,6 +177,24 @@ public sealed class GraphExtractionPersisterTests
 
         public void AddSourceLink(GraphSourceLink link) => SourceLinks.Add(link);
 
+        public Task<IReadOnlyList<GraphSourceLink>> GetSourceLinksByDocumentAsync(
+            Guid documentId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphSourceLink>>(
+                [.. SourceLinks.Where(link => link.DocumentId == documentId)]);
+
+        public Task<int> CountOtherDocumentSourceLinksAsync(
+            GraphEntityKind entityKind,
+            Guid entityId,
+            Guid documentId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult(SourceLinks.Count(link =>
+                link.EntityKind == entityKind &&
+                link.EntityId == entityId &&
+                link.DocumentId != documentId));
+
+        public void RemoveSourceLink(GraphSourceLink link) => SourceLinks.Remove(link);
+
         public void UpdateEdge(GraphEdge edge)
         {
         }
