@@ -24,6 +24,7 @@ internal sealed class GraphIngestionStage(
     ApplicationDbContext dbContext,
     IGraphEntityExtractor extractor,
     IGraphExtractionPersister persister,
+    IGraphDocumentCleaner cleaner,
     TimeProvider timeProvider,
     ILogger<GraphIngestionStage> logger)
     : IIngestionStage
@@ -52,19 +53,21 @@ internal sealed class GraphIngestionStage(
 
         string contentHash = ComputeHash(chunks);
 
+        if (ingestion is { Status: GraphIngestionStatus.Completed } &&
+            string.Equals(ingestion.ContentHash, contentHash, StringComparison.Ordinal))
+        {
+            // محتوا تغییر نکرده؛ کارِ اضافه لازم نیست.
+            return IngestionStageOutcome.Skipped;
+        }
+
         if (ingestion is { Status: GraphIngestionStatus.Completed })
         {
-            if (string.Equals(ingestion.ContentHash, contentHash, StringComparison.Ordinal))
-            {
-                // محتوا تغییر نکرده؛ کارِ اضافه لازم نیست.
-                return IngestionStageOutcome.Skipped;
-            }
-
-            // محتوا تغییر کرده؛ باز-استخراج نیازمندِ پاک‌سازیِ سهمِ قبلیِ سند است (۳b.۲).
+            // محتوا عوض شده؛ اول سهمِ قبلیِ سند از گراف پاک و سپس از نو استخراج می‌شود.
+            // cleanup خودش به‌صورتِ اتمی commit می‌کند تا استخراجِ تازه از یک حالتِ پاک شروع شود.
             logger.LogInformation(
-                "Graph content changed for document {DocumentId}; re-extraction is deferred to cleanup.",
+                "Graph content changed for document {DocumentId}; cleaning up the previous contribution before re-extraction.",
                 documentId);
-            return IngestionStageOutcome.Skipped;
+            await cleaner.CleanupAsync(documentId, cancellationToken);
         }
 
         if (ingestion is null)
