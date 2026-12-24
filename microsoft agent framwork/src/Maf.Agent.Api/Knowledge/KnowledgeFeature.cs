@@ -44,7 +44,7 @@ public static class KnowledgeFeature
         services.AddScoped<IIngestionStage, ExtractTextStage>();
         services.AddScoped<IIngestionStage, ChunkStage>();
         services.AddScoped<IIngestionStage, EmbedStage>();
-        services.AddScoped<IIngestionStage, PersistDocumentStage>();
+        services.AddScoped<IIngestionStage, FinalizeDocumentStage>();
         services.AddScoped<IIngestionFailureObserver, KnowledgeIngestionFailureObserver>();
         services.AddScoped<IIngestionBacklogSource, KnowledgeBacklogSource>();
 

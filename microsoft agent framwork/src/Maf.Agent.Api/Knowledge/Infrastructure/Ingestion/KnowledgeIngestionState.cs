@@ -11,8 +11,8 @@ internal sealed record KnowledgeIngestionState(
 /// <summary>بخش‌های متنِ استخراج‌شده از سند.</summary>
 internal sealed record ExtractedSectionSet(IReadOnlyList<ExtractedSection> Sections);
 
-/// <summary>پیش‌نویسِ chunkهای تولیدشده.</summary>
-internal sealed record KnowledgeChunkDraftSet(IReadOnlyList<KnowledgeChunkDraft> Drafts);
-
-/// <summary>نتیجهٔ تولیدِ embedding برای chunkها.</summary>
-internal sealed record KnowledgeEmbeddingResult(KnowledgeEmbeddingBatch Batch);
+/// <summary>
+/// chunkهای ذخیره‌شدهٔ سند (با Id). مرحلهٔ Chunk یا آن‌ها را تازه می‌نویسد یا در skip
+/// از DB بازسازی می‌کند؛ مرحلهٔ Embed برای تولیدِ embedding به متن و Idشان نیاز دارد.
+/// </summary>
+internal sealed record PersistedChunkSet(IReadOnlyList<KnowledgeChunk> Chunks);

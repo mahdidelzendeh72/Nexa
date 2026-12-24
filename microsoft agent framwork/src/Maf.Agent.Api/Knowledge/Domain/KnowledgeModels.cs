@@ -100,8 +100,11 @@ public sealed class KnowledgeDocument
 
     public void StartProcessing(DateTimeOffset startedAt)
     {
+        // Failed هم مجاز است: یک اجرای ناتمام/شکست‌خورده دوباره صف می‌شود و مرحله‌ها
+        // به‌شکلِ idempotent از نقطهٔ قبلِ خطا ادامه می‌دهند.
         if (Status is not KnowledgeDocumentStatus.Pending and
-            not KnowledgeDocumentStatus.Processing)
+            not KnowledgeDocumentStatus.Processing and
+            not KnowledgeDocumentStatus.Failed)
         {
             throw new InvalidOperationException(
                 $"A document in '{Status}' state cannot start processing.");
@@ -174,6 +177,15 @@ public sealed class KnowledgeDocumentContent
 
     public Guid DocumentId { get; private set; }
     public byte[] Data { get; private set; } = [];
+
+    /// <summary>
+    /// بخش‌های متنِ استخراج‌شده به‌شکلِ فشرده (Brotli روی JSON). nullable است چون در
+    /// آپلود خالی می‌ماند و مرحلهٔ استخراج آن را پر می‌کند؛ در resume از همین خوانده
+    /// می‌شود تا دوباره از فایل استخراج نشود. برای خواندن/نوشتن از
+    /// <see cref="Infrastructure.Ingestion.ExtractedSectionCodec"/> استفاده کنید.
+    /// </summary>
+    public byte[]? ExtractedSections { get; private set; }
+
     public KnowledgeDocument Document { get; private set; } = null!;
 }
 

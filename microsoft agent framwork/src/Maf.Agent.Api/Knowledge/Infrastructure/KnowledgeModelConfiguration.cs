@@ -31,6 +31,7 @@ public static class KnowledgeModelConfiguration
             entity.ToTable("KnowledgeDocumentContents");
             entity.HasKey(content => content.DocumentId);
             entity.Property(content => content.Data).HasColumnType("bytea");
+            entity.Property(content => content.ExtractedSections).HasColumnType("bytea");
             entity
                 .HasOne(content => content.Document)
                 .WithOne(document => document.OriginalContent)

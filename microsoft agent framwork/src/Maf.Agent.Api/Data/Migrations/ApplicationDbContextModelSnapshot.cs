@@ -835,6 +835,9 @@ namespace Maf.Agent.Api.Data.Migrations
                         .IsRequired()
                         .HasColumnType("bytea");
 
+                    b.Property<byte[]>("ExtractedSections")
+                        .HasColumnType("bytea");
+
                     b.HasKey("DocumentId");
 
                     b.ToTable("KnowledgeDocumentContents", (string)null);

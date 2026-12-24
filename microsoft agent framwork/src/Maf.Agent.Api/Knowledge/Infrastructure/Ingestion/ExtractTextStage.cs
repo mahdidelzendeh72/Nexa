@@ -8,8 +8,10 @@ namespace Maf.Agent.Api.Knowledge.Infrastructure.Ingestion;
 
 /// <summary>
 /// مرحلهٔ اولِ Knowledge: سند را بارگذاری می‌کند، یک تلاشِ پردازش می‌سازد، سند را به
-/// حالتِ Processing می‌برد و متنِ فایلِ اصلی را به بخش‌ها استخراج می‌کند. اگر سند از
-/// قبل آماده (Ready) باشد یا وجود نداشته باشد، کاری نمی‌کند تا مرحله‌های گراف اجرا شوند.
+/// حالتِ Processing می‌برد و متنِ فایلِ اصلی را به بخش‌ها استخراج و فشرده ذخیره می‌کند.
+/// اگر بخش‌ها از قبل ذخیره شده باشند (resume)، به‌جای استخراجِ دوباره آن‌ها را از DB
+/// می‌خواند و skip می‌کند. اگر سند از قبل آماده (Ready) باشد یا وجود نداشته باشد، کاری
+/// نمی‌کند تا مرحله‌های گراف اجرا شوند.
 /// </summary>
 internal sealed class ExtractTextStage(
     ApplicationDbContext dbContext,
@@ -24,8 +26,9 @@ internal sealed class ExtractTextStage(
         IngestionContext context,
         CancellationToken cancellationToken)
     {
+        Guid documentId = context.DocumentId;
         KnowledgeDocument? document = await dbContext.KnowledgeDocuments
-            .SingleOrDefaultAsync(item => item.Id == context.DocumentId, cancellationToken);
+            .SingleOrDefaultAsync(item => item.Id == documentId, cancellationToken);
         if (document is null ||
             document.Status is KnowledgeDocumentStatus.Ready or
                 KnowledgeDocumentStatus.ReadyWithoutEmbedding)
@@ -34,17 +37,54 @@ internal sealed class ExtractTextStage(
         }
 
         int attemptNumber = await dbContext.KnowledgeProcessingAttempts
-            .Where(attempt => attempt.DocumentId == context.DocumentId)
+            .Where(attempt => attempt.DocumentId == documentId)
             .CountAsync(cancellationToken) + 1;
         DateTimeOffset startedAt = timeProvider.GetUtcNow();
         KnowledgeProcessingAttempt attempt =
-            KnowledgeProcessingAttempt.Start(context.DocumentId, attemptNumber, startedAt);
+            KnowledgeProcessingAttempt.Start(documentId, attemptNumber, startedAt);
         dbContext.KnowledgeProcessingAttempts.Add(attempt);
         document.StartProcessing(startedAt);
         await dbContext.SaveChangesAsync(cancellationToken);
 
+        context.Set(new KnowledgeIngestionState(document, attempt));
+
+        // آیا بخش‌ها از اجرای قبلی ذخیره شده‌اند؟ (فقط همین یک ستون خوانده می‌شود تا
+        // blobِ فایلِ اصلی بارگذاری نشود.)
+        byte[]? storedSections = await dbContext.KnowledgeDocumentContents
+            .Where(content => content.DocumentId == documentId)
+            .Select(content => content.ExtractedSections)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (storedSections is { Length: > 0 })
+        {
+            context.Set(new ExtractedSectionSet(
+                ExtractedSectionCodec.Decompress(storedSections)));
+            return IngestionStageOutcome.Skipped;
+        }
+
+        IReadOnlyList<ExtractedSection> sections = await ExtractSectionsAsync(
+            documentId,
+            cancellationToken);
+
+        byte[] compressed = ExtractedSectionCodec.Compress(sections);
+        await dbContext.KnowledgeDocumentContents
+            .Where(content => content.DocumentId == documentId)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(
+                    content => content.ExtractedSections,
+                    compressed),
+                cancellationToken);
+
+        context.Set(new ExtractedSectionSet(sections));
+        return IngestionStageOutcome.Worked;
+    }
+
+    private async Task<IReadOnlyList<ExtractedSection>> ExtractSectionsAsync(
+        Guid documentId,
+        CancellationToken cancellationToken)
+    {
         await using KnowledgeDocumentStream stored =
-            await storage.OpenReadAsync(context.DocumentId, cancellationToken)
+            await storage.OpenReadAsync(documentId, cancellationToken)
             ?? throw new InvalidOperationException("The original document is missing.");
         await using FileStream seekable =
             await CopyToSeekableTempFileAsync(stored.Content, cancellationToken);
@@ -54,12 +94,7 @@ internal sealed class ExtractTextStage(
             ?? throw new NotSupportedException(
                 $"The file type '{Path.GetExtension(stored.FileName)}' is not supported.");
 
-        IReadOnlyList<ExtractedSection> sections =
-            await extractor.ExtractAsync(seekable, cancellationToken);
-
-        context.Set(new KnowledgeIngestionState(document, attempt));
-        context.Set(new ExtractedSectionSet(sections));
-        return IngestionStageOutcome.Worked;
+        return await extractor.ExtractAsync(seekable, cancellationToken);
     }
 
     private static async Task<FileStream> CopyToSeekableTempFileAsync(

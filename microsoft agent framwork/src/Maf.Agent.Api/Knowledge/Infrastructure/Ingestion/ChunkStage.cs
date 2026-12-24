@@ -1,10 +1,15 @@
 using Maf.Agent.Api.Data;
 using Maf.Agent.Api.Ingestion.Application;
 using Maf.Agent.Api.Knowledge.Application;
+using Maf.Agent.Api.Knowledge.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Maf.Agent.Api.Knowledge.Infrastructure.Ingestion;
 
-/// <summary>بخش‌های استخراج‌شده را به chunkها می‌شکند.</summary>
+/// <summary>
+/// بخش‌های استخراج‌شده را به chunk می‌شکند و همان‌جا در DB می‌نویسد. اگر chunkهای سند
+/// از قبل موجود باشند (resume)، به‌جای تولیدِ دوباره آن‌ها را از DB بازسازی می‌کند.
+/// </summary>
 internal sealed class ChunkStage(
     ApplicationDbContext dbContext,
     IKnowledgeChunker chunker)
@@ -22,12 +27,24 @@ internal sealed class ChunkStage(
             return IngestionStageOutcome.Skipped;
         }
 
+        Guid documentId = context.DocumentId;
+        state.Attempt.BeginChunking();
+
+        bool chunksExist = await dbContext.KnowledgeChunks
+            .AnyAsync(chunk => chunk.DocumentId == documentId, cancellationToken);
+        if (chunksExist)
+        {
+            List<KnowledgeChunk> existing = await dbContext.KnowledgeChunks
+                .Where(chunk => chunk.DocumentId == documentId)
+                .OrderBy(chunk => chunk.Ordinal)
+                .ToListAsync(cancellationToken);
+            context.Set(new PersistedChunkSet(existing));
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return IngestionStageOutcome.Skipped;
+        }
+
         IReadOnlyList<ExtractedSection> sections =
             context.Require<ExtractedSectionSet>().Sections;
-
-        state.Attempt.BeginChunking();
-        await dbContext.SaveChangesAsync(cancellationToken);
-
         IReadOnlyList<KnowledgeChunkDraft> drafts = chunker.CreateChunks(sections);
         if (drafts.Count == 0)
         {
@@ -35,7 +52,21 @@ internal sealed class ChunkStage(
                 "No searchable text could be extracted from the document.");
         }
 
-        context.Set(new KnowledgeChunkDraftSet(drafts));
+        List<KnowledgeChunk> chunks = drafts
+            .Select(draft => KnowledgeChunk.Create(
+                documentId,
+                draft.Ordinal,
+                draft.Content,
+                draft.NormalizedContent,
+                draft.TokenEstimate,
+                draft.PageNumber,
+                draft.SheetName,
+                draft.Section))
+            .ToList();
+        dbContext.KnowledgeChunks.AddRange(chunks);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        context.Set(new PersistedChunkSet(chunks));
         return IngestionStageOutcome.Worked;
     }
 }
