@@ -1,4 +1,5 @@
 using Maf.Agent.Api.Ingestion.Application;
+using Maf.Agent.Api.Ingestion.Domain;
 
 namespace Maf.Agent.Api.Ingestion.Infrastructure;
 
@@ -32,6 +33,7 @@ public sealed class IngestionPipeline(
 
             Guid runId = await recorder.StartAsync(
                 documentId,
+                IngestionOperation.Ingest,
                 stageName,
                 stage.Order,
                 cancellationToken);

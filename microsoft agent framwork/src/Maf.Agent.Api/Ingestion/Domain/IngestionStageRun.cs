@@ -1,5 +1,15 @@
 namespace Maf.Agent.Api.Ingestion.Domain;
 
+/// <summary>نوعِ عملیاتی که مرحله‌ها در پایپلاین انجام می‌دهند.</summary>
+public enum IngestionOperation
+{
+    /// <summary>جریانِ «آپلود تا گراف».</summary>
+    Ingest,
+
+    /// <summary>جریانِ حذفِ سند (پاک‌سازیِ گراف + حذفِ منطقیِ سند).</summary>
+    Delete,
+}
+
 /// <summary>وضعیتِ اجرای یک مرحله برای یک سند.</summary>
 public enum IngestionStageStatus
 {
@@ -35,6 +45,7 @@ public sealed class IngestionStageRun
     private IngestionStageRun(
         Guid id,
         Guid documentId,
+        IngestionOperation operation,
         string stageName,
         int order,
         int attempt,
@@ -50,6 +61,7 @@ public sealed class IngestionStageRun
 
         Id = id;
         DocumentId = documentId;
+        Operation = operation;
         StageName = stageName.Length > MaxStageNameLength
             ? stageName[..MaxStageNameLength]
             : stageName;
@@ -61,6 +73,10 @@ public sealed class IngestionStageRun
 
     public Guid Id { get; private set; }
     public Guid DocumentId { get; private set; }
+
+    /// <summary>عملیاتی که این اجرا به آن تعلق دارد (ingest یا delete).</summary>
+    public IngestionOperation Operation { get; private set; }
+
     public string StageName { get; private set; } = null!;
     public int Order { get; private set; }
 
@@ -75,11 +91,12 @@ public sealed class IngestionStageRun
 
     public static IngestionStageRun Start(
         Guid documentId,
+        IngestionOperation operation,
         string stageName,
         int order,
         int attempt,
         DateTimeOffset startedAt) =>
-        new(Guid.NewGuid(), documentId, stageName, order, attempt, startedAt);
+        new(Guid.NewGuid(), documentId, operation, stageName, order, attempt, startedAt);
 
     /// <summary>مرحله را به‌عنوان تمام‌شده (یا رد‌شده) می‌بندد.</summary>
     public void Finish(bool skipped, DateTimeOffset completedAt)

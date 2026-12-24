@@ -13,6 +13,9 @@ public static class IngestionModelConfiguration
             entity.HasKey(run => run.Id);
             entity.Property(run => run.StageName)
                 .HasMaxLength(IngestionStageRun.MaxStageNameLength);
+            entity.Property(run => run.Operation)
+                .HasConversion<string>()
+                .HasMaxLength(32);
             entity.Property(run => run.Status)
                 .HasConversion<string>()
                 .HasMaxLength(32);

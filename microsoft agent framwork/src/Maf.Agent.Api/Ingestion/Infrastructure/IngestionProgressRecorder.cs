@@ -18,6 +18,7 @@ public sealed class IngestionProgressRecorder(
 {
     public async Task<Guid> StartAsync(
         Guid documentId,
+        IngestionOperation operation,
         string stageName,
         int order,
         CancellationToken cancellationToken)
@@ -28,11 +29,14 @@ public sealed class IngestionProgressRecorder(
 
         int attempt = await dbContext.IngestionStageRuns
             .CountAsync(
-                run => run.DocumentId == documentId && run.StageName == stageName,
+                run => run.DocumentId == documentId
+                    && run.Operation == operation
+                    && run.StageName == stageName,
                 cancellationToken) + 1;
 
         IngestionStageRun run = IngestionStageRun.Start(
             documentId,
+            operation,
             stageName,
             order,
             attempt,

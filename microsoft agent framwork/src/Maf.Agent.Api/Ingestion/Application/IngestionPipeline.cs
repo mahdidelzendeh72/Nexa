@@ -1,3 +1,5 @@
+using Maf.Agent.Api.Ingestion.Domain;
+
 namespace Maf.Agent.Api.Ingestion.Application;
 
 /// <summary>
@@ -70,6 +72,7 @@ public interface IIngestionProgressRecorder
     /// <summary>شروعِ یک مرحله را ثبت می‌کند و شناسهٔ رکوردِ ساخته‌شده را برمی‌گرداند.</summary>
     Task<Guid> StartAsync(
         Guid documentId,
+        IngestionOperation operation,
         string stageName,
         int order,
         CancellationToken cancellationToken);
