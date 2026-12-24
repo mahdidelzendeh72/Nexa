@@ -218,6 +218,7 @@ public sealed class GraphRagDomainTests
             sourceType: "file",
             sourceHash: "   ",
             snippet: null,
+            strength: 1d,
             Now));
     }
 

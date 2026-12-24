@@ -74,6 +74,7 @@ public sealed class GraphExtractionPersister(
                 SourceType,
                 sourceHash,
                 relationship.Description,
+                relationship.Strength,
                 now));
         }
     }

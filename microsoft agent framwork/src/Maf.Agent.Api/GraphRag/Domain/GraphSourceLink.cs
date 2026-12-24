@@ -29,6 +29,7 @@ public sealed class GraphSourceLink
         string sourceType,
         string sourceHash,
         string? snippet,
+        double strength,
         DateTimeOffset createdAt)
     {
         if (entityId == Guid.Empty)
@@ -65,6 +66,14 @@ public sealed class GraphSourceLink
                 nameof(sourceHash));
         }
 
+        if (double.IsNaN(strength) || double.IsInfinity(strength) || strength < 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(strength),
+                strength,
+                "A contributed strength must be a finite, non-negative number.");
+        }
+
         string? trimmedSnippet = string.IsNullOrWhiteSpace(snippet) ? null : snippet.Trim();
         if (trimmedSnippet is { Length: > MaxSnippetLength })
         {
@@ -78,6 +87,7 @@ public sealed class GraphSourceLink
         SourceType = sourceType.Trim().ToLowerInvariant();
         SourceHash = sourceHash.Trim();
         Snippet = trimmedSnippet;
+        Strength = strength;
         CreatedAt = createdAt;
     }
 
@@ -95,6 +105,13 @@ public sealed class GraphSourceLink
 
     /// <summary>متنِ شاهد برای نمایش در پاسخ (اختیاری).</summary>
     public string? Snippet { get; private set; }
+
+    /// <summary>
+    /// سهمِ همین شاهد به وزنِ یال (برای linkِ یال = strengthِ همان occurrence؛ برای
+    /// linkِ گره = 0). هنگامِ حذف/تغییرِ سند با این مقدار، سهمِ سند از وزنِ یال دقیق کم
+    /// می‌شود.
+    /// </summary>
+    public double Strength { get; private set; }
 
     public DateTimeOffset CreatedAt { get; private set; }
 
@@ -114,6 +131,7 @@ public sealed class GraphSourceLink
             sourceType,
             sourceHash,
             snippet,
+            0d,
             createdAt);
 
     public static GraphSourceLink ForEdge(
@@ -123,6 +141,7 @@ public sealed class GraphSourceLink
         string sourceType,
         string sourceHash,
         string? snippet,
+        double strength,
         DateTimeOffset createdAt) =>
         new(
             GraphEntityKind.Edge,
@@ -132,5 +151,6 @@ public sealed class GraphSourceLink
             sourceType,
             sourceHash,
             snippet,
+            strength,
             createdAt);
 }
