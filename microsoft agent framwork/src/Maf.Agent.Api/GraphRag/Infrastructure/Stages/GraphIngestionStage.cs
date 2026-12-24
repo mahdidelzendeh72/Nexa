@@ -38,35 +38,47 @@ internal sealed class GraphIngestionStage(
 
         GraphDocumentIngestion? ingestion = await dbContext.GraphDocumentIngestions
             .SingleOrDefaultAsync(item => item.DocumentId == documentId, cancellationToken);
+
+        List<GraphIngestionChunk> chunks = await dbContext.KnowledgeChunks
+            .AsNoTracking()
+            .Where(chunk => chunk.DocumentId == documentId)
+            .OrderBy(chunk => chunk.Ordinal)
+            .Select(chunk => new GraphIngestionChunk(
+                chunk.Id,
+                chunk.Ordinal,
+                chunk.Content,
+                chunk.NormalizedContent))
+            .ToListAsync(cancellationToken);
+
+        string contentHash = ComputeHash(chunks);
+
+        if (ingestion is { Status: GraphIngestionStatus.Completed })
+        {
+            if (string.Equals(ingestion.ContentHash, contentHash, StringComparison.Ordinal))
+            {
+                // محتوا تغییر نکرده؛ کارِ اضافه لازم نیست.
+                return;
+            }
+
+            // محتوا تغییر کرده؛ باز-استخراج نیازمندِ پاک‌سازیِ سهمِ قبلیِ سند است (۳b.۲).
+            logger.LogInformation(
+                "Graph content changed for document {DocumentId}; re-extraction is deferred to cleanup.",
+                documentId);
+            return;
+        }
+
         if (ingestion is null)
         {
             ingestion = GraphDocumentIngestion.Create(documentId, timeProvider.GetUtcNow());
             dbContext.GraphDocumentIngestions.Add(ingestion);
         }
-        else if (ingestion.Status == GraphIngestionStatus.Completed)
-        {
-            // باز-استخراج (تشخیصِ تغییر) در فازِ بعد انجام می‌شود.
-            return;
-        }
 
+        // شروع یا شروعِ دوباره (ترمیمِ اجرای نیمه‌تمامِ Processing/Failed).
         ingestion.StartProcessing(timeProvider.GetUtcNow());
         await dbContext.SaveChangesAsync(cancellationToken);
 
         try
         {
-            List<GraphIngestionChunk> chunks = await dbContext.KnowledgeChunks
-                .AsNoTracking()
-                .Where(chunk => chunk.DocumentId == documentId)
-                .OrderBy(chunk => chunk.Ordinal)
-                .Select(chunk => new GraphIngestionChunk(
-                    chunk.Id,
-                    chunk.Ordinal,
-                    chunk.Content,
-                    chunk.NormalizedContent))
-                .ToListAsync(cancellationToken);
-
-            string contentHash = ComputeHash(chunks);
-
             // استخراجِ هر chunk با LLM و ثبتِ گره/یال/منشأ از طریقِ persister. گره‌ها و یال‌ها
             // در همان DbContext ردیابی می‌شوند و در SaveChanges نهایی به‌صورت اتمی (کنارِ Outbox
             // و وضعیتِ ingestion) ذخیره می‌شوند.

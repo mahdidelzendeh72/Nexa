@@ -53,14 +53,13 @@ public sealed class GraphDocumentIngestion
     public static GraphDocumentIngestion Create(Guid documentId, DateTimeOffset createdAt) =>
         new(documentId, createdAt);
 
+    /// <summary>
+    /// استخراج را شروع (یا دوباره شروع) می‌کند. شروعِ دوباره از حالتِ <c>Processing</c> هم
+    /// مجاز است تا یک اجرای نیمه‌تمام (crash) قابلِ ترمیم باشد؛ چون داده‌های گراف تنها در
+    /// یک ذخیرهٔ اتمیِ پایانی commit می‌شوند، یک اجرای ناتمام هیچ داده‌ای جا نگذاشته است.
+    /// </summary>
     public void StartProcessing(DateTimeOffset startedAt)
     {
-        if (Status == GraphIngestionStatus.Processing)
-        {
-            throw new InvalidOperationException(
-                "A document that is already processing cannot start again.");
-        }
-
         Status = GraphIngestionStatus.Processing;
         StartedAt = startedAt;
         CompletedAt = null;
