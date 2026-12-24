@@ -30,7 +30,7 @@ internal sealed class GraphIngestionStage(
 {
     public int Order => IngestionStageOrder.GraphExtract;
 
-    public async Task ExecuteAsync(
+    public async Task<IngestionStageOutcome> ExecuteAsync(
         IngestionContext context,
         CancellationToken cancellationToken)
     {
@@ -57,14 +57,14 @@ internal sealed class GraphIngestionStage(
             if (string.Equals(ingestion.ContentHash, contentHash, StringComparison.Ordinal))
             {
                 // محتوا تغییر نکرده؛ کارِ اضافه لازم نیست.
-                return;
+                return IngestionStageOutcome.Skipped;
             }
 
             // محتوا تغییر کرده؛ باز-استخراج نیازمندِ پاک‌سازیِ سهمِ قبلیِ سند است (۳b.۲).
             logger.LogInformation(
                 "Graph content changed for document {DocumentId}; re-extraction is deferred to cleanup.",
                 documentId);
-            return;
+            return IngestionStageOutcome.Skipped;
         }
 
         if (ingestion is null)
@@ -134,6 +134,10 @@ internal sealed class GraphIngestionStage(
                 await dbContext.SaveChangesAsync(cancellationToken);
             }
         }
+
+        // مرحله کارِ استخراج را انجام داد (حتی اگر داخلش مهار شده باشد)؛ شکستِ گرافِ خودِ
+        // سند در GraphDocumentIngestion ثبت می‌شود، نه به‌عنوانِ شکستِ مرحله در pipeline.
+        return IngestionStageOutcome.Worked;
     }
 
     private static string ComputeHash(IReadOnlyList<GraphIngestionChunk> chunks)

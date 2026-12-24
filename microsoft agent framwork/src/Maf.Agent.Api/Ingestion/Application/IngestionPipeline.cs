@@ -39,13 +39,44 @@ public sealed class IngestionContext(Guid documentId)
             $"The ingestion stage state '{typeof(T).Name}' was expected but is missing.");
 }
 
+/// <summary>نتیجهٔ اجرای یک مرحله برای ثبت در audit.</summary>
+public enum IngestionStageOutcome
+{
+    /// <summary>مرحله کارِ واقعی انجام داد.</summary>
+    Worked,
+
+    /// <summary>مرحله no-op بود (کارش قبلاً انجام شده بود یا موضوعیت نداشت).</summary>
+    Skipped,
+}
+
 /// <summary>یک مرحله در pipelineِ واحدِ ingestion.</summary>
 public interface IIngestionStage
 {
     /// <summary>ترتیبِ اجرا؛ از <see cref="IngestionStageOrder"/> استفاده کنید.</summary>
     int Order { get; }
 
-    Task ExecuteAsync(IngestionContext context, CancellationToken cancellationToken);
+    Task<IngestionStageOutcome> ExecuteAsync(
+        IngestionContext context,
+        CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// پیشرفتِ هر مرحله را به‌صورتِ audit ثبت می‌کند تا معلوم شود هر سند تا کجا رفته است.
+/// پیاده‌سازی باید از یک <c>DbContext</c>ِ مستقل استفاده کند تا با تراکنش‌ها و
+/// <c>ChangeTracker.Clear</c>ی که مرحله‌ها می‌زنند تداخل نکند.
+/// </summary>
+public interface IIngestionProgressRecorder
+{
+    /// <summary>شروعِ یک مرحله را ثبت می‌کند و شناسهٔ رکوردِ ساخته‌شده را برمی‌گرداند.</summary>
+    Task<Guid> StartAsync(
+        Guid documentId,
+        string stageName,
+        int order,
+        CancellationToken cancellationToken);
+
+    Task FinishAsync(Guid runId, IngestionStageOutcome outcome, CancellationToken cancellationToken);
+
+    Task FailAsync(Guid runId, string error, CancellationToken cancellationToken);
 }
 
 /// <summary>pipelineِ واحد که مرحله‌ها را به‌ترتیبِ <see cref="IIngestionStage.Order"/> اجرا می‌کند.</summary>

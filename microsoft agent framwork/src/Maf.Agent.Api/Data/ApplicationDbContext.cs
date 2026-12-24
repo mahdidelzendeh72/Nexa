@@ -3,6 +3,8 @@ using Maf.Agent.Api.Chat.Infrastructure.History;
 using Maf.Agent.Api.GraphRag.Domain;
 using Maf.Agent.Api.GraphRag.Infrastructure;
 using Maf.Agent.Api.Identity.Domain;
+using Maf.Agent.Api.Ingestion.Domain;
+using Maf.Agent.Api.Ingestion.Infrastructure;
 using Maf.Agent.Api.Knowledge.Domain;
 using Maf.Agent.Api.Knowledge.Infrastructure;
 using Maf.Agent.Api.Mcp.Domain;
@@ -47,6 +49,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         Set<GraphDocumentIngestion>();
     public DbSet<GraphSyncOutboxEntry> GraphSyncOutbox => Set<GraphSyncOutboxEntry>();
 
+    public DbSet<IngestionStageRun> IngestionStageRuns => Set<IngestionStageRun>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -56,5 +60,6 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         builder.ConfigureChatHistory();
         builder.ConfigureChatTrace();
         builder.ConfigureGraphRagModel();
+        builder.ConfigureIngestionModel();
     }
 }

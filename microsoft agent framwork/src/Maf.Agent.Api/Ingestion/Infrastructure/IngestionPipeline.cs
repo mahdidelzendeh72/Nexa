@@ -8,6 +8,7 @@ namespace Maf.Agent.Api.Ingestion.Infrastructure;
 /// </summary>
 public sealed class IngestionPipeline(
     IEnumerable<IIngestionStage> stages,
+    IIngestionProgressRecorder recorder,
     ILogger<IngestionPipeline> logger)
     : IIngestionPipeline
 {
@@ -22,12 +23,29 @@ public sealed class IngestionPipeline(
         foreach (IIngestionStage stage in _stages)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            string stageName = stage.GetType().Name;
             logger.LogDebug(
                 "Ingestion stage {Stage} (order {Order}) running for document {DocumentId}.",
-                stage.GetType().Name,
+                stageName,
                 stage.Order,
                 documentId);
-            await stage.ExecuteAsync(context, cancellationToken);
+
+            Guid runId = await recorder.StartAsync(
+                documentId,
+                stageName,
+                stage.Order,
+                cancellationToken);
+            try
+            {
+                IngestionStageOutcome outcome =
+                    await stage.ExecuteAsync(context, cancellationToken);
+                await recorder.FinishAsync(runId, outcome, cancellationToken);
+            }
+            catch (Exception exception)
+            {
+                await recorder.FailAsync(runId, exception.Message, CancellationToken.None);
+                throw;
+            }
         }
 
         return context;

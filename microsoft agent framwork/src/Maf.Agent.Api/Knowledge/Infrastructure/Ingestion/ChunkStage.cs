@@ -12,14 +12,14 @@ internal sealed class ChunkStage(
 {
     public int Order => IngestionStageOrder.Chunk;
 
-    public async Task ExecuteAsync(
+    public async Task<IngestionStageOutcome> ExecuteAsync(
         IngestionContext context,
         CancellationToken cancellationToken)
     {
         KnowledgeIngestionState? state = context.Get<KnowledgeIngestionState>();
         if (state is null)
         {
-            return;
+            return IngestionStageOutcome.Skipped;
         }
 
         IReadOnlyList<ExtractedSection> sections =
@@ -36,5 +36,6 @@ internal sealed class ChunkStage(
         }
 
         context.Set(new KnowledgeChunkDraftSet(drafts));
+        return IngestionStageOutcome.Worked;
     }
 }

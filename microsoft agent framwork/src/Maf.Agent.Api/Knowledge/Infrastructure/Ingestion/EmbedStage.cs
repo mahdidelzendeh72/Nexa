@@ -14,14 +14,14 @@ internal sealed class EmbedStage(
 
     public int Order => IngestionStageOrder.Embed;
 
-    public async Task ExecuteAsync(
+    public async Task<IngestionStageOutcome> ExecuteAsync(
         IngestionContext context,
         CancellationToken cancellationToken)
     {
         KnowledgeIngestionState? state = context.Get<KnowledgeIngestionState>();
         if (state is null)
         {
-            return;
+            return IngestionStageOutcome.Skipped;
         }
 
         IReadOnlyList<KnowledgeChunkDraft> drafts =
@@ -33,6 +33,7 @@ internal sealed class EmbedStage(
         KnowledgeEmbeddingBatch batch =
             await GenerateEmbeddingsAsync(drafts, cancellationToken);
         context.Set(new KnowledgeEmbeddingResult(batch));
+        return IngestionStageOutcome.Worked;
     }
 
     private async Task<KnowledgeEmbeddingBatch> GenerateEmbeddingsAsync(

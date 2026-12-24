@@ -14,6 +14,7 @@ public static class IngestionFeature
     {
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<IIngestionQueue, IngestionQueue>();
+        services.AddSingleton<IIngestionProgressRecorder, IngestionProgressRecorder>();
         services.AddScoped<IIngestionPipeline, IngestionPipeline>();
         services.AddHostedService<DocumentIngestionWorker>();
         return services;

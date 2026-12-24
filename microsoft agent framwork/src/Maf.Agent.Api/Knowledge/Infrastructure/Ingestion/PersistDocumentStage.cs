@@ -17,14 +17,14 @@ internal sealed class PersistDocumentStage(
 {
     public int Order => IngestionStageOrder.PersistDocument;
 
-    public async Task ExecuteAsync(
+    public async Task<IngestionStageOutcome> ExecuteAsync(
         IngestionContext context,
         CancellationToken cancellationToken)
     {
         KnowledgeIngestionState? state = context.Get<KnowledgeIngestionState>();
         if (state is null)
         {
-            return;
+            return IngestionStageOutcome.Skipped;
         }
 
         Guid documentId = context.DocumentId;
@@ -76,5 +76,6 @@ internal sealed class PersistDocumentStage(
         state.Attempt.Complete(completedAt);
         await dbContext.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        return IngestionStageOutcome.Worked;
     }
 }

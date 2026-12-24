@@ -20,7 +20,7 @@ internal sealed class ExtractTextStage(
 {
     public int Order => IngestionStageOrder.ExtractText;
 
-    public async Task ExecuteAsync(
+    public async Task<IngestionStageOutcome> ExecuteAsync(
         IngestionContext context,
         CancellationToken cancellationToken)
     {
@@ -30,7 +30,7 @@ internal sealed class ExtractTextStage(
             document.Status is KnowledgeDocumentStatus.Ready or
                 KnowledgeDocumentStatus.ReadyWithoutEmbedding)
         {
-            return;
+            return IngestionStageOutcome.Skipped;
         }
 
         int attemptNumber = await dbContext.KnowledgeProcessingAttempts
@@ -59,6 +59,7 @@ internal sealed class ExtractTextStage(
 
         context.Set(new KnowledgeIngestionState(document, attempt));
         context.Set(new ExtractedSectionSet(sections));
+        return IngestionStageOutcome.Worked;
     }
 
     private static async Task<FileStream> CopyToSeekableTempFileAsync(
