@@ -238,12 +238,21 @@ public static class KnowledgeEndpoints
     private static async Task<IResult> DeleteAsync(
         Guid documentId,
         ApplicationDbContext dbContext,
+        IDocumentDeletionPipeline pipeline,
         CancellationToken cancellationToken)
     {
-        int deleted = await dbContext.KnowledgeDocuments
-            .Where(document => document.Id == documentId)
-            .ExecuteDeleteAsync(cancellationToken);
-        return deleted == 0 ? Results.NotFound() : Results.NoContent();
+        bool exists = await dbContext.KnowledgeDocuments
+            .IgnoreQueryFilters()
+            .AnyAsync(document => document.Id == documentId, cancellationToken);
+        if (!exists)
+        {
+            return Results.NotFound();
+        }
+
+        // حذفِ منطقیِ مرحله‌ای: اول سهمِ سند از گراف پاک می‌شود، سپس سند به‌صورتِ منطقی
+        // حذف می‌شود. inline اجرا می‌شود (نه از صفِ پس‌زمینه) و هر مرحله در audit ثبت می‌شود.
+        await pipeline.RunAsync(documentId, cancellationToken);
+        return Results.NoContent();
     }
 
     private static async Task<IResult> SearchAsync(

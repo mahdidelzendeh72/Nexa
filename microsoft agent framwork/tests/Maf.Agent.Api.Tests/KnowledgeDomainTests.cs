@@ -53,6 +53,40 @@ public sealed class KnowledgeDomainTests
         Assert.Equal(KnowledgeProcessingStage.Completed, attempt.Stage);
     }
 
+    [Fact]
+    public void Document_marks_itself_deleted_idempotently()
+    {
+        DateTimeOffset createdAt = DateTimeOffset.UtcNow;
+        KnowledgeDocument document = CreateDocument(createdAt);
+
+        Assert.False(document.IsDeleted);
+
+        DateTimeOffset deletedAt = createdAt.AddMinutes(5);
+        document.MarkDeleted(deletedAt);
+
+        Assert.True(document.IsDeleted);
+        Assert.Equal(deletedAt, document.DeletedAt);
+
+        // حذفِ دوباره نباید زمان را عوض کند.
+        document.MarkDeleted(createdAt.AddMinutes(9));
+        Assert.Equal(deletedAt, document.DeletedAt);
+    }
+
+    [Fact]
+    public void Restore_clears_deletion_and_refreshes_file_metadata()
+    {
+        DateTimeOffset createdAt = DateTimeOffset.UtcNow;
+        KnowledgeDocument document = CreateDocument(createdAt);
+        document.MarkDeleted(createdAt.AddMinutes(1));
+
+        document.Restore("renamed.pdf", "application/pdf");
+
+        Assert.False(document.IsDeleted);
+        Assert.Null(document.DeletedAt);
+        Assert.Equal("renamed.pdf", document.FileName);
+        Assert.Equal("application/pdf", document.ContentType);
+    }
+
     private static KnowledgeDocument CreateDocument(DateTimeOffset createdAt) =>
         KnowledgeDocument.Create(
             Guid.NewGuid(),

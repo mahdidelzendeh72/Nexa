@@ -102,6 +102,9 @@ public static class GraphRagFeature
         services.AddScoped<IIngestionStage, GraphIngestionStage>();
         services.AddScoped<IIngestionBacklogSource, GraphBacklogSource>();
 
+        // مرحلهٔ گراف در pipelineِ حذف (اول اجرا می‌شود).
+        services.AddScoped<IDocumentDeletionStage, GraphDocumentDeletionStage>();
+
         services.AddScoped<IGraphProjectionWriter, Neo4jGraphProjectionWriter>();
         services.AddHostedService<Neo4jGraphSchemaInitializer>();
         services.AddHostedService<GraphSyncWorker>();

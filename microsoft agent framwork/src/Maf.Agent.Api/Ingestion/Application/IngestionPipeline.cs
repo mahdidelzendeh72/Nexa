@@ -18,6 +18,16 @@ public static class IngestionStageOrder
 }
 
 /// <summary>
+/// ترتیبِ اجرای مرحله‌ها در pipelineِ حذفِ سند. اول سهمِ سند از گراف پاک می‌شود و سپس
+/// سندِ Knowledge به‌صورتِ منطقی حذف می‌شود.
+/// </summary>
+public static class DeletionStageOrder
+{
+    public const int GraphCleanup = 100;
+    public const int KnowledgeSoftDelete = 200;
+}
+
+/// <summary>
 /// حالتِ مشترکی که بین مرحله‌ها جریان دارد. برای اینکه به دامنهٔ هیچ فیچری وابسته
 /// نباشد، داده‌های میانیِ هر مرحله در یک «کیفِ typed» نگه‌داری می‌شوند؛ هر مرحله
 /// مقدارِ موردنیازش را با نوع می‌گذارد/برمی‌دارد.

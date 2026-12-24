@@ -48,6 +48,9 @@ public static class KnowledgeFeature
         services.AddScoped<IIngestionFailureObserver, KnowledgeIngestionFailureObserver>();
         services.AddScoped<IIngestionBacklogSource, KnowledgeBacklogSource>();
 
+        // مرحلهٔ Knowledge در pipelineِ حذف (بعد از پاک‌سازیِ گراف).
+        services.AddScoped<IDocumentDeletionStage, KnowledgeSoftDeleteStage>();
+
         services.AddHttpClient<OllamaEmbeddingGenerator>((provider, client) =>
         {
             KnowledgeEmbeddingOptions options = provider
