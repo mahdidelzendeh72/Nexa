@@ -51,8 +51,12 @@ public enum IngestionStageOutcome
     Skipped,
 }
 
-/// <summary>یک مرحله در pipelineِ واحدِ ingestion.</summary>
-public interface IIngestionStage
+/// <summary>
+/// یک مرحله در یک pipelineِ مرحله‌ای (ingest یا delete). مرحله‌ها به‌ترتیبِ
+/// <see cref="Order"/> اجرا می‌شوند و حالتِ مشترک را از <see cref="IngestionContext"/>
+/// می‌خوانند/می‌نویسند.
+/// </summary>
+public interface IPipelineStage
 {
     /// <summary>ترتیبِ اجرا؛ از <see cref="IngestionStageOrder"/> استفاده کنید.</summary>
     int Order { get; }
@@ -61,6 +65,12 @@ public interface IIngestionStage
         IngestionContext context,
         CancellationToken cancellationToken);
 }
+
+/// <summary>یک مرحله در pipelineِ «آپلود تا گراف».</summary>
+public interface IIngestionStage : IPipelineStage;
+
+/// <summary>یک مرحله در pipelineِ حذفِ سند.</summary>
+public interface IDocumentDeletionStage : IPipelineStage;
 
 /// <summary>
 /// پیشرفتِ هر مرحله را به‌صورتِ audit ثبت می‌کند تا معلوم شود هر سند تا کجا رفته است.
@@ -82,8 +92,14 @@ public interface IIngestionProgressRecorder
     Task FailAsync(Guid runId, string error, CancellationToken cancellationToken);
 }
 
-/// <summary>pipelineِ واحد که مرحله‌ها را به‌ترتیبِ <see cref="IIngestionStage.Order"/> اجرا می‌کند.</summary>
+/// <summary>pipelineِ واحد که مرحله‌های <see cref="IIngestionStage"/> را به‌ترتیبِ Order اجرا می‌کند.</summary>
 public interface IIngestionPipeline
+{
+    Task<IngestionContext> RunAsync(Guid documentId, CancellationToken cancellationToken);
+}
+
+/// <summary>pipelineِ حذف که مرحله‌های <see cref="IDocumentDeletionStage"/> را به‌ترتیبِ Order اجرا می‌کند.</summary>
+public interface IDocumentDeletionPipeline
 {
     Task<IngestionContext> RunAsync(Guid documentId, CancellationToken cancellationToken);
 }
