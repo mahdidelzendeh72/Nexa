@@ -19,13 +19,20 @@ public sealed class GraphRagChatClientProvider : IDisposable
     public GraphRagChatClientProvider(IOptions<GraphRagExtractionOptions> options)
     {
         GraphRagExtractionOptions value = options.Value;
-        if (!value.Provider.Equals("Ollama", StringComparison.OrdinalIgnoreCase))
+        ModelProviderKind? kind = value.Provider.Trim().ToLowerInvariant() switch
+        {
+            "ollama" => ModelProviderKind.Ollama,
+            "openai" => ModelProviderKind.OpenAI,
+            "openaicompatible" => ModelProviderKind.OpenAICompatible,
+            _ => null, // None یا هر مقدارِ ناشناخته → استخراج غیرفعال.
+        };
+        if (kind is null)
         {
             return;
         }
 
         Client = ProviderChatClient.Create(new ChatConnection(
-            ModelProviderKind.Ollama,
+            kind.Value,
             ModelProtocol.ChatCompletions,
             value.Model,
             new Uri(value.Endpoint),

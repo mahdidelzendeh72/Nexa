@@ -79,6 +79,10 @@ public static class GraphRagFeature
             .Validate(
                 extraction => !string.IsNullOrWhiteSpace(extraction.Model),
                 "GraphRag:Extraction:Model is required.")
+            .Validate(
+                extraction => !RequiresApiKey(extraction.Provider) ||
+                    !string.IsNullOrWhiteSpace(extraction.ApiKey),
+                "GraphRag:Extraction:ApiKey is required when Provider is an OpenAI provider.")
             .ValidateOnStart();
 
         services.TryAddSingleton(TimeProvider.System);
@@ -107,4 +111,7 @@ public static class GraphRagFeature
     public static IEndpointRouteBuilder MapGraphRagFeature(
         this IEndpointRouteBuilder endpoints) =>
         endpoints.MapGraphRagEndpoints();
+
+    private static bool RequiresApiKey(string provider) =>
+        provider.Trim().ToLowerInvariant() is "openai" or "openaicompatible";
 }
