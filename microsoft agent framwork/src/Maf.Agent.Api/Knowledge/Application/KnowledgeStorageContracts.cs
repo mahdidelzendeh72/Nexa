@@ -7,7 +7,26 @@ public sealed record KnowledgeUpload(
     string CreatedByUserId,
     Stream Content);
 
-public sealed record KnowledgeUploadResult(Guid DocumentId, bool AlreadyExisted);
+public enum KnowledgeUploadOutcome
+{
+    /// <summary>سندِ تازه ایجاد شد.</summary>
+    Created,
+
+    /// <summary>سندی با همین هش از قبل وجود دارد و حذف‌نشده است؛ کاری انجام نشد.</summary>
+    AlreadyExists,
+
+    /// <summary>سندِ حذف‌شده با همین هش از حالتِ حذف خارج و دوباره صف شد.</summary>
+    Restored,
+}
+
+public sealed record KnowledgeUploadResult(Guid DocumentId, KnowledgeUploadOutcome Outcome)
+{
+    public bool AlreadyExisted => Outcome == KnowledgeUploadOutcome.AlreadyExists;
+
+    /// <summary>وقتی سند باید به صفِ پردازش برود (ایجادِ تازه یا بازگردانی).</summary>
+    public bool ShouldProcess =>
+        Outcome is KnowledgeUploadOutcome.Created or KnowledgeUploadOutcome.Restored;
+}
 
 public sealed class KnowledgeDocumentStream(
     Guid documentId,

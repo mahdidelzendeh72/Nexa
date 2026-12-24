@@ -129,24 +129,34 @@ public static class KnowledgeEndpoints
                 stream),
             cancellationToken);
 
-        if (!result.AlreadyExisted)
+        if (result.ShouldProcess)
         {
             await queue.EnqueueAsync(result.DocumentId, cancellationToken);
         }
 
-        return result.AlreadyExisted
-            ? Results.Ok(new
-            {
-                documentId = result.DocumentId,
-                alreadyExisted = true,
-            })
-            : Results.Created(
+        return result.Outcome switch
+        {
+            KnowledgeUploadOutcome.Created => Results.Created(
                 $"/api/knowledge/documents/{result.DocumentId}",
                 new
                 {
                     documentId = result.DocumentId,
                     alreadyExisted = false,
-                });
+                    restored = false,
+                }),
+            KnowledgeUploadOutcome.Restored => Results.Ok(new
+            {
+                documentId = result.DocumentId,
+                alreadyExisted = false,
+                restored = true,
+            }),
+            _ => Results.Ok(new
+            {
+                documentId = result.DocumentId,
+                alreadyExisted = true,
+                restored = false,
+            }),
+        };
     }
 
     private static async Task<IResult> ListAsync(

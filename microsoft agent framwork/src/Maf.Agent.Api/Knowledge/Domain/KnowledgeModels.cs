@@ -179,12 +179,18 @@ public sealed class KnowledgeDocument
     }
 
     /// <summary>
-    /// سند را از حالتِ حذفِ منطقی خارج می‌کند؛ هنگامِ بارگذاریِ مجددِ همان محتوا
-    /// (هشِ یکسان) استفاده می‌شود.
+    /// سند را از حالتِ حذفِ منطقی خارج می‌کند و متادیتای فایل را با آخرین
+    /// بارگذاری تازه می‌کند؛ هنگامِ بارگذاریِ مجددِ همان محتوا (هشِ یکسان) استفاده
+    /// می‌شود. محتوا و هش عوض نمی‌شوند چون بایت‌ها یکسان‌اند.
     /// </summary>
-    public void Restore()
+    public void Restore(string fileName, string contentType)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(contentType);
+
         DeletedAt = null;
+        FileName = fileName;
+        ContentType = contentType;
     }
 
     private void EnsureProcessing()

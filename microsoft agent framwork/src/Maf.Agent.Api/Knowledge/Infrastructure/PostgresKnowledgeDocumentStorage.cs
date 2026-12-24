@@ -25,10 +25,10 @@ public sealed class PostgresKnowledgeDocumentStorage(
         string sha256 = await ComputeSha256Async(prepared.Stream, cancellationToken);
         prepared.Stream.Position = 0;
 
-        Guid? existingId = await FindByHashAsync(sha256, cancellationToken);
-        if (existingId is not null)
+        KnowledgeDocument? existing = await FindByHashAsync(sha256, cancellationToken);
+        if (existing is not null)
         {
-            return new KnowledgeUploadResult(existingId.Value, true);
+            return await HandleExistingAsync(existing, upload, cancellationToken);
         }
 
         KnowledgeDocument document = KnowledgeDocument.Create(
@@ -56,11 +56,11 @@ public sealed class PostgresKnowledgeDocumentStorage(
             await transaction.RollbackAsync(cancellationToken);
             await transaction.DisposeAsync();
             dbContext.ChangeTracker.Clear();
-            Guid duplicateId = await FindByHashAsync(sha256, cancellationToken)
+            KnowledgeDocument duplicate = await FindByHashAsync(sha256, cancellationToken)
                 ?? throw new InvalidOperationException(
                     "A duplicate document was detected but its record could not be loaded.",
                     exception);
-            return new KnowledgeUploadResult(duplicateId, true);
+            return await HandleExistingAsync(duplicate, upload, cancellationToken);
         }
 
         NpgsqlConnection connection =
@@ -86,7 +86,29 @@ public sealed class PostgresKnowledgeDocumentStorage(
         await insertContent.ExecuteNonQueryAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
-        return new KnowledgeUploadResult(document.Id, false);
+        return new KnowledgeUploadResult(document.Id, KnowledgeUploadOutcome.Created);
+    }
+
+    private async Task<KnowledgeUploadResult> HandleExistingAsync(
+        KnowledgeDocument existing,
+        KnowledgeUpload upload,
+        CancellationToken cancellationToken)
+    {
+        if (!existing.IsDeleted)
+        {
+            return new KnowledgeUploadResult(
+                existing.Id,
+                KnowledgeUploadOutcome.AlreadyExists);
+        }
+
+        // بایت‌ها به‌خاطرِ یکسان‌بودنِ هش تغییری نمی‌کنند؛ فقط متادیتای فایل را با
+        // آخرین بارگذاری تازه می‌کنیم، سند را از حذف خارج و دوباره صف می‌کنیم. در
+        // پایپلاین مرحله‌های knowledge چون داده دست‌نخورده است skip می‌شوند و فقط
+        // گراف دوباره استخراج می‌شود.
+        existing.Restore(upload.FileName, upload.ContentType);
+        existing.ScheduleRetry();
+        await dbContext.SaveChangesAsync(cancellationToken);
+        return new KnowledgeUploadResult(existing.Id, KnowledgeUploadOutcome.Restored);
     }
 
     public async Task<KnowledgeDocumentStream?> OpenReadAsync(
@@ -144,14 +166,16 @@ public sealed class PostgresKnowledgeDocumentStorage(
             owner);
     }
 
-    private async Task<Guid?> FindByHashAsync(
+    // فیلترِ سراسریِ حذفِ منطقی را دور می‌زنیم تا سندِ حذف‌شده با همین هش هم پیدا
+    // شود؛ موجودیت tracked برمی‌گردد تا در صورتِ حذف‌بودن بتوان آن را بازگرداند.
+    private async Task<KnowledgeDocument?> FindByHashAsync(
         string sha256,
         CancellationToken cancellationToken) =>
         await dbContext.KnowledgeDocuments
-            .AsNoTracking()
-            .Where(document => document.Sha256 == sha256)
-            .Select(document => (Guid?)document.Id)
-            .SingleOrDefaultAsync(cancellationToken);
+            .IgnoreQueryFilters()
+            .SingleOrDefaultAsync(
+                document => document.Sha256 == sha256,
+                cancellationToken);
 
     private static async Task<string> ComputeSha256Async(
         Stream stream,
