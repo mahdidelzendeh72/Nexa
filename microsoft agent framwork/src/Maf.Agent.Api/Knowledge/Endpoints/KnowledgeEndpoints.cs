@@ -155,6 +155,7 @@ public static class KnowledgeEndpoints
     {
         KnowledgeDocument[] documents = await dbContext.KnowledgeDocuments
             .AsNoTracking()
+            .IgnoreQueryFilters()
             .OrderByDescending(document => document.CreatedAt)
             .ToArrayAsync(cancellationToken);
         return Results.Ok(documents.Select(ToDto));
@@ -167,6 +168,7 @@ public static class KnowledgeEndpoints
     {
         KnowledgeDocument? document = await dbContext.KnowledgeDocuments
             .AsNoTracking()
+            .IgnoreQueryFilters()
             .SingleOrDefaultAsync(item => item.Id == documentId, cancellationToken);
         return document is null
             ? Results.NotFound()
@@ -283,18 +285,21 @@ public static class KnowledgeEndpoints
         });
     }
 
+    private const string DeletedStatus = "Deleted";
+
     private static KnowledgeDocumentDto ToDto(KnowledgeDocument document) =>
         new(
             document.Id,
             document.FileName,
             document.ContentType,
             document.Size,
-            document.Status.ToString(),
+            document.IsDeleted ? DeletedStatus : document.Status.ToString(),
             document.CreatedAt,
             document.CompletedAt,
             document.Error,
             document.ChunkCount,
-            document.EmbeddingModel);
+            document.EmbeddingModel,
+            document.DeletedAt);
 
     private static async Task<bool> HasExpectedSignatureAsync(
         string extension,
@@ -330,5 +335,6 @@ public static class KnowledgeEndpoints
         DateTimeOffset? CompletedAt,
         string? Error,
         int ChunkCount,
-        string? EmbeddingModel);
+        string? EmbeddingModel,
+        DateTimeOffset? DeletedAt);
 }
