@@ -222,6 +222,10 @@ public sealed class GraphExtractionPersisterTests
         {
         }
 
+        public void ProjectNodeDeletion(GraphNode node)
+        {
+        }
+
         public void RemoveEdge(GraphEdge edge)
         {
         }

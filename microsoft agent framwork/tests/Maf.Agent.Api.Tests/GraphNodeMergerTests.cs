@@ -23,8 +23,24 @@ public sealed class GraphNodeMergerTests
         Assert.True(duplicate.IsMerged);
         Assert.Equal(canonical.Id, duplicate.MergedIntoId);
         Assert.Contains(canonical, repository.UpdatedNodes);
-        Assert.Contains(duplicate, repository.UpdatedNodes);
         Assert.Equal(1, repository.SaveCount);
+    }
+
+    [Fact]
+    public async Task Keeps_the_duplicate_in_postgres_but_removes_it_from_the_projection()
+    {
+        FakeRepository repository = new();
+        GraphNode canonical = Node("United States", "place");
+        GraphNode duplicate = Node("USA", "place");
+        repository.Seed(canonical, duplicate);
+
+        await Merger(repository).MergeAsync(canonical.Id, duplicate.Id, CancellationToken.None);
+
+        // tombstone در Postgres می‌ماند ...
+        Assert.Contains(duplicate, repository.Nodes);
+        // ... ولی از projectionِ Neo4j حذف می‌شود و Upsertِ مجدد نمی‌خورد.
+        Assert.Contains(duplicate, repository.ProjectionDeletedNodes);
+        Assert.DoesNotContain(duplicate, repository.UpdatedNodes);
     }
 
     [Fact]
@@ -138,6 +154,7 @@ public sealed class GraphNodeMergerTests
         public List<GraphEdge> Edges { get; } = [];
         public List<GraphSourceLink> Links { get; } = [];
         public List<GraphNode> UpdatedNodes { get; } = [];
+        public List<GraphNode> ProjectionDeletedNodes { get; } = [];
         public List<GraphEdge> UpdatedEdges { get; } = [];
         public List<GraphEdge> RemovedEdges { get; } = [];
         public int SaveCount { get; private set; }
@@ -186,6 +203,8 @@ public sealed class GraphNodeMergerTests
                     edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)]);
 
         public void UpdateNode(GraphNode node) => UpdatedNodes.Add(node);
+
+        public void ProjectNodeDeletion(GraphNode node) => ProjectionDeletedNodes.Add(node);
 
         public void UpdateEdge(GraphEdge edge) => UpdatedEdges.Add(edge);
 

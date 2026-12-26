@@ -37,6 +37,14 @@ public interface IGraphWriteRepository
 
     void RemoveNode(GraphNode node);
 
+    /// <summary>
+    /// حذفِ گره را فقط در projectionِ Neo4j صف می‌کند (DETACH DELETE) و رکوردِ Postgres را
+    /// نگه می‌دارد. برای گرهِ merged است که در منبعِ حقیقت به‌شکلِ tombstone (با
+    /// <see cref="GraphNode.MergedIntoId"/>) می‌ماند ولی نباید در read model دیده شود؛
+    /// DETACH DELETE رابطه‌های یتیمِ قدیمیِ متصل به آن گره را هم در Neo4j پاک می‌کند.
+    /// </summary>
+    void ProjectNodeDeletion(GraphNode node);
+
     void AddEdge(GraphEdge edge);
 
     void UpdateEdge(GraphEdge edge);

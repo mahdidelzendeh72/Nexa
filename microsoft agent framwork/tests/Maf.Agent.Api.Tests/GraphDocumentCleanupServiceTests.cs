@@ -181,6 +181,10 @@ public sealed class GraphDocumentCleanupServiceTests
         {
         }
 
+        public void ProjectNodeDeletion(GraphNode node)
+        {
+        }
+
         public void AddNode(GraphNode node) => Nodes.Add(node);
 
         public void AddEdge(GraphEdge edge) => Edges.Add(edge);

@@ -56,10 +56,13 @@ public sealed class GraphNodeMerger(
             await RepointEdgeAsync(edge, canonicalId, duplicateId, now, cancellationToken);
         }
 
-        // ۴. تکراری را به‌عنوان merged نشانه بزن و تغییرات را برای سینک صف کن.
+        // ۴. تکراری را به‌عنوان merged نشانه بزن. در Postgres به‌شکلِ tombstone می‌ماند،
+        // ولی از read modelِ Neo4j حذف می‌شود (DETACH DELETE رابطه‌های یتیمِ قدیمی را هم پاک
+        // می‌کند). چون این مرحله پس از repointِ یال‌ها صف می‌شود، یال‌های منتقل‌شده روی
+        // گرهِ متعارف از قبل ساخته شده‌اند و سالم می‌مانند.
         duplicate.MergeInto(canonical, now);
         repository.UpdateNode(canonical);
-        repository.UpdateNode(duplicate);
+        repository.ProjectNodeDeletion(duplicate);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }

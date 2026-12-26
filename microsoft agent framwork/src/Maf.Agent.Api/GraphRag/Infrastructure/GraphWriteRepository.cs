@@ -86,6 +86,18 @@ public sealed class GraphWriteRepository(
             GraphSyncPayloadSerializer.Serialize(node));
     }
 
+    public void ProjectNodeDeletion(GraphNode node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        // رکوردِ Postgres دست‌نخورده می‌ماند (tombstone)؛ فقط Neo4j را حذف می‌کنیم.
+        Enqueue(
+            GraphEntityKind.Node,
+            node.Id,
+            GraphSyncOperation.Delete,
+            node.Version,
+            GraphSyncPayloadSerializer.Serialize(node));
+    }
+
     public void AddEdge(GraphEdge edge)
     {
         ArgumentNullException.ThrowIfNull(edge);
