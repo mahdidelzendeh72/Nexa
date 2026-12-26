@@ -98,6 +98,9 @@ public static class GraphRagFeature
             provider.GetRequiredService<IOptions<GraphRagExtractionOptions>>(),
             provider.GetRequiredService<ILogger<StructuredGraphEntityExtractor>>()));
         services.AddScoped<IGraphExtractionPersister, GraphExtractionPersister>();
+        services.AddScoped<IGraphDuplicateAdjudicator>(provider => new LlmGraphDuplicateAdjudicator(
+            provider.GetRequiredService<GraphRagChatClientProvider>().Client,
+            provider.GetRequiredService<ILogger<LlmGraphDuplicateAdjudicator>>()));
 
         // مرحلهٔ گراف در pipelineِ واحدِ ingestion (بعد از مرحله‌های Knowledge).
         services.AddScoped<IIngestionStage, GraphIngestionStage>();
