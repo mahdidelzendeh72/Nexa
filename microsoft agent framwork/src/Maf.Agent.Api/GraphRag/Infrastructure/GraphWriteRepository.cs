@@ -169,6 +169,21 @@ public sealed class GraphWriteRepository(
             .Where(link => link.DocumentId == documentId)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<GraphSourceLink>> GetSourceLinksByEntityAsync(
+        GraphEntityKind entityKind,
+        Guid entityId,
+        CancellationToken cancellationToken) =>
+        await dbContext.GraphSourceLinks
+            .Where(link => link.EntityKind == entityKind && link.EntityId == entityId)
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<GraphEdge>> GetIncidentEdgesAsync(
+        Guid nodeId,
+        CancellationToken cancellationToken) =>
+        await dbContext.GraphEdges
+            .Where(edge => edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)
+            .ToListAsync(cancellationToken);
+
     public Task<int> CountOtherDocumentSourceLinksAsync(
         GraphEntityKind entityKind,
         Guid entityId,

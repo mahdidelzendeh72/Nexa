@@ -134,6 +134,21 @@ public sealed class GraphSourceLink
             0d,
             createdAt);
 
+    /// <summary>
+    /// این شاهد را به یک موجودیتِ دیگرِ هم‌نوع منتقل می‌کند؛ در جریانِ dedup وقتی گره/یالِ
+    /// تکراری در متعارف (canonical) ادغام می‌شود استفاده می‌شود تا provenance حفظ شود و
+    /// فقط موجودیتِ مقصدش عوض شود.
+    /// </summary>
+    public void ReassignEntity(Guid entityId)
+    {
+        if (entityId == Guid.Empty)
+        {
+            throw new ArgumentException("An entity identifier is required.", nameof(entityId));
+        }
+
+        EntityId = entityId;
+    }
+
     public static GraphSourceLink ForEdge(
         Guid edgeId,
         Guid documentId,

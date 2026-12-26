@@ -60,6 +60,17 @@ public interface IGraphWriteRepository
         Guid documentId,
         CancellationToken cancellationToken);
 
+    /// <summary>provenanceهای یک موجودیت (گره/یال) را می‌آورد (برای انتقال در dedup).</summary>
+    Task<IReadOnlyList<GraphSourceLink>> GetSourceLinksByEntityAsync(
+        GraphEntityKind entityKind,
+        Guid entityId,
+        CancellationToken cancellationToken);
+
+    /// <summary>همهٔ یال‌هایی که یک سرِ آن‌ها این گره است (برای repoint در dedup).</summary>
+    Task<IReadOnlyList<GraphEdge>> GetIncidentEdgesAsync(
+        Guid nodeId,
+        CancellationToken cancellationToken);
+
     /// <summary>
     /// شمارِ provenanceهای یک موجودیت (گره/یال) که از سندی غیر از سندِ داده‌شده آمده‌اند؛
     /// اگر صفر باشد یعنی آن موجودیت فقط به همین سند وابسته است و یتیم می‌شود.
@@ -93,4 +104,16 @@ public interface IGraphUnitOfWork
 public interface IGraphDocumentCleaner
 {
     Task CleanupAsync(Guid documentId, CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// یک گرهِ تکراری را در یک گرهِ متعارف (canonical) ادغام می‌کند: aliasها و confidence را
+/// جذب می‌کند، یال‌های متصل به تکراری را به متعارف repoint و یال‌های هم‌کلید را ادغام
+/// (جمعِ وزن) می‌کند، provenance را منتقل و گرهِ تکراری را به‌عنوان merged نشانه‌گذاری
+/// می‌کند (به‌شکلِ tombstone با <see cref="GraphNode.MergedIntoId"/> می‌ماند). همهٔ
+/// تغییراتِ گره/یال به Neo4j سینک می‌شوند.
+/// </summary>
+public interface IGraphNodeMerger
+{
+    Task MergeAsync(Guid canonicalId, Guid duplicateId, CancellationToken cancellationToken);
 }

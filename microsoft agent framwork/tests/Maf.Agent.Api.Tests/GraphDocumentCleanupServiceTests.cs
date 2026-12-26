@@ -144,6 +144,21 @@ public sealed class GraphDocumentCleanupServiceTests
                 link.EntityId == entityId &&
                 link.DocumentId != documentId));
 
+        public Task<IReadOnlyList<GraphSourceLink>> GetSourceLinksByEntityAsync(
+            GraphEntityKind entityKind,
+            Guid entityId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphSourceLink>>(
+                [.. Links.Where(link =>
+                    link.EntityKind == entityKind && link.EntityId == entityId)]);
+
+        public Task<IReadOnlyList<GraphEdge>> GetIncidentEdgesAsync(
+            Guid nodeId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphEdge>>(
+                [.. Edges.Where(edge =>
+                    edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)]);
+
         public void RemoveNode(GraphNode node)
         {
             RemovedNodes.Add(node);
