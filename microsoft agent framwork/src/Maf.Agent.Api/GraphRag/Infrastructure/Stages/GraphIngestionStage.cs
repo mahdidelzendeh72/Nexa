@@ -16,6 +16,12 @@ internal sealed record GraphIngestionChunk(
     string NormalizedContent);
 
 /// <summary>
+/// نشانگرِ context: وقتی مرحلهٔ گراف در این اجرا واقعاً (باز)استخراج کرد ست می‌شود تا
+/// مرحلهٔ dedup بداند کارِ تازه‌ای انجام شده و بیهوده LLM صدا نزند.
+/// </summary>
+internal sealed record GraphExtractionPerformed;
+
+/// <summary>
 /// مرحلهٔ گراف در pipelineِ واحد: وضعیتِ <see cref="GraphDocumentIngestion"/> را مدیریت
 /// می‌کند، chunkها را می‌خواند و (در قدم‌های بعد) موجودیت/رابطه استخراج و ذخیره می‌کند.
 /// شکستِ گراف را خودش مهار و علامت می‌زند تا آماده‌بودنِ سند (Ready) خراب نشود.
@@ -140,6 +146,8 @@ internal sealed class GraphIngestionStage(
 
         // مرحله کارِ استخراج را انجام داد (حتی اگر داخلش مهار شده باشد)؛ شکستِ گرافِ خودِ
         // سند در GraphDocumentIngestion ثبت می‌شود، نه به‌عنوانِ شکستِ مرحله در pipeline.
+        // نشانه بگذار تا مرحلهٔ dedup فقط وقتی اجرا شود که استخراجِ تازه‌ای رخ داده باشد.
+        context.Set(new GraphExtractionPerformed());
         return IngestionStageOutcome.Worked;
     }
 

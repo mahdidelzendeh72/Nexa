@@ -116,6 +116,8 @@ public static class GraphRagFeature
 
         // مرحلهٔ گراف در pipelineِ واحدِ ingestion (بعد از مرحله‌های Knowledge).
         services.AddScoped<IIngestionStage, GraphIngestionStage>();
+        // مرحلهٔ dedup بعد از استخراجِ گراف.
+        services.AddScoped<IIngestionStage, GraphDedupStage>();
         services.AddScoped<IIngestionBacklogSource, GraphBacklogSource>();
 
         // مرحلهٔ گراف در pipelineِ حذف (اول اجرا می‌شود).
