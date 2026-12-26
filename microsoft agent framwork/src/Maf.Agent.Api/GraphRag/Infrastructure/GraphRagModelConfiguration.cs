@@ -25,6 +25,11 @@ public static class GraphRagModelConfiguration
                 .UsePropertyAccessMode(PropertyAccessMode.Field);
             entity.HasIndex(node => node.Type);
             entity.HasIndex(node => node.MergedIntoId);
+            // indexِ trigram برای کاندیدیابیِ dedup با شباهتِ pg_trgm روی برچسب.
+            entity
+                .HasIndex(node => node.Label)
+                .HasMethod("GIN")
+                .HasOperators("gin_trgm_ops");
         });
 
         builder.Entity<GraphEdge>(entity =>

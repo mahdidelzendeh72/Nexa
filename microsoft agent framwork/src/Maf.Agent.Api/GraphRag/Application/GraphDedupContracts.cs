@@ -14,3 +14,15 @@ public interface IGraphDuplicateAdjudicator
         GraphNode right,
         CancellationToken cancellationToken);
 }
+
+/// <summary>
+/// کاندیدهای ادغام را برای یک گره می‌یابد: گره‌های هم‌نوعِ غیرِادغام‌شده‌ای که برچسبشان
+/// از نظرِ شباهتِ trigram بالای آستانه است. خودِ گره در نتیجه نمی‌آید. این لایه فقط
+/// کاندیدِ ارزان تولید می‌کند؛ تصمیمِ نهایی با <see cref="IGraphDuplicateAdjudicator"/> است.
+/// </summary>
+public interface IGraphDuplicateCandidateSource
+{
+    Task<IReadOnlyList<GraphNode>> FindCandidatesAsync(
+        GraphNode node,
+        CancellationToken cancellationToken);
+}

@@ -476,6 +476,11 @@ namespace Maf.Agent.Api.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Label");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Label"), "GIN");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Label"), new[] { "gin_trgm_ops" });
+
                     b.HasIndex("MergedIntoId");
 
                     b.HasIndex("Type");

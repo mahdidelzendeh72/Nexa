@@ -85,11 +85,23 @@ public static class GraphRagFeature
                 "GraphRag:Extraction:ApiKey is required when Provider is an OpenAI provider.")
             .ValidateOnStart();
 
+        services
+            .AddOptions<GraphDedupOptions>()
+            .Bind(configuration.GetSection(GraphDedupOptions.SectionName))
+            .Validate(
+                dedup => dedup.SimilarityThreshold is >= 0 and <= 1,
+                "GraphRag:Dedup:SimilarityThreshold must be between 0 and 1.")
+            .Validate(
+                dedup => dedup.MaxCandidatesPerNode > 0,
+                "GraphRag:Dedup:MaxCandidatesPerNode must be positive.")
+            .ValidateOnStart();
+
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
         services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
         services.AddScoped<IGraphDocumentCleaner, GraphDocumentCleanupService>();
         services.AddScoped<IGraphNodeMerger, GraphNodeMerger>();
+        services.AddScoped<IGraphDuplicateCandidateSource, TrigramGraphDuplicateCandidateSource>();
 
         // استخراجگرِ گراف: clientِ اختصاصی singleton، خودِ استخراجگر scoped.
         services.AddSingleton<GraphRagChatClientProvider>();
