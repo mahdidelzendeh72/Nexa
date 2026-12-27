@@ -32,3 +32,28 @@ public interface ICommunityDetector
 {
     IReadOnlyList<IReadOnlyList<Guid>> Detect(CommunityDetectionGraph graph);
 }
+
+/// <summary>
+/// نتیجهٔ تطبیقِ خوشه‌های نو با جامعه‌های موجود. <see cref="ReportTargets"/> شناسهٔ
+/// جامعه‌هایی است که باید report (دوباره) ساخته شود (نو، یا churnِ اعضا از آستانه بیشتر)؛
+/// بقیهٔ شمارنده‌ها برای لاگ/رصد هستند.
+/// </summary>
+public sealed record GraphCommunityReconciliationResult(
+    IReadOnlyList<Guid> ReportTargets,
+    int Created,
+    int Updated,
+    int Removed,
+    int Unchanged);
+
+/// <summary>
+/// خوشه‌های خامِ حاصل از <see cref="ICommunityDetector"/> را با جامعه‌های موجود تطبیق
+/// می‌دهد و با حفظِ شناسهٔ پایدار (تطبیق بر اساسِ هم‌پوشانیِ اعضا) آن‌ها را ذخیره می‌کند:
+/// خوشهٔ منطبق همان شناسه را نگه می‌دارد، خوشهٔ بی‌منطبق جامعهٔ جدید می‌شود و جامعهٔ
+/// بی‌منطبق حذف می‌شود. <c>SaveChanges</c> را خودش صدا می‌زند.
+/// </summary>
+public interface IGraphCommunityReconciler
+{
+    Task<GraphCommunityReconciliationResult> ReconcileAsync(
+        IReadOnlyList<IReadOnlyList<Guid>> clusters,
+        CancellationToken cancellationToken);
+}

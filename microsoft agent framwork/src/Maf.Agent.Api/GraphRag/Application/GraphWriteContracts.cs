@@ -18,6 +18,9 @@ public interface IGraphWriteRepository
 
     Task<GraphCommunity?> FindCommunityAsync(Guid id, CancellationToken cancellationToken);
 
+    /// <summary>همهٔ جامعه‌ها را tracked می‌آورد (برای تطبیق در reconciliation).</summary>
+    Task<IReadOnlyList<GraphCommunity>> GetCommunitiesAsync(CancellationToken cancellationToken);
+
     /// <summary>گره را با کلیدِ طبیعی (Label به‌صورتِ case-insensitive + Type) می‌یابد.</summary>
     Task<GraphNode?> FindNodeByNaturalKeyAsync(
         string label,

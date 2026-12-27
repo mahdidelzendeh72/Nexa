@@ -252,6 +252,10 @@ public sealed class GraphExtractionPersisterTests
             CancellationToken cancellationToken) =>
             Task.FromResult<GraphCommunity?>(null);
 
+        public Task<IReadOnlyList<GraphCommunity>> GetCommunitiesAsync(
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphCommunity>>([]);
+
         public void AddCommunity(GraphCommunity community)
         {
         }

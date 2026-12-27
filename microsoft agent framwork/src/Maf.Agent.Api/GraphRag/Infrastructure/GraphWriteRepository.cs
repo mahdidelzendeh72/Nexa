@@ -29,6 +29,10 @@ public sealed class GraphWriteRepository(
             community => community.Id == id,
             cancellationToken);
 
+    public async Task<IReadOnlyList<GraphCommunity>> GetCommunitiesAsync(
+        CancellationToken cancellationToken) =>
+        await dbContext.GraphCommunities.ToListAsync(cancellationToken);
+
     public async Task<GraphNode?> FindNodeByNaturalKeyAsync(
         string label,
         NodeType type,
