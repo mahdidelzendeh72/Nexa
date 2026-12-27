@@ -15,6 +15,7 @@ public static class IngestionStageOrder
     public const int GraphExtract = 500;
     public const int GraphResolve = 600;
     public const int GraphPersist = 700;
+    public const int GraphCommunity = 800;
 }
 
 /// <summary>

@@ -1,6 +1,7 @@
 using Maf.Agent.Api.GraphRag.Application;
 using Maf.Agent.Api.GraphRag.Endpoints;
 using Maf.Agent.Api.GraphRag.Infrastructure;
+using Maf.Agent.Api.GraphRag.Infrastructure.Communities;
 using Maf.Agent.Api.GraphRag.Infrastructure.Stages;
 using Maf.Agent.Api.Ingestion.Application;
 using Maf.Agent.Api.Knowledge.Application;
@@ -96,6 +97,20 @@ public static class GraphRagFeature
                 "GraphRag:Dedup:MaxCandidatesPerNode must be positive.")
             .ValidateOnStart();
 
+        services
+            .AddOptions<GraphCommunityOptions>()
+            .Bind(configuration.GetSection(GraphCommunityOptions.SectionName))
+            .Validate(
+                community => community.MatchThreshold is >= 0 and <= 1,
+                "GraphRag:Community:MatchThreshold must be between 0 and 1.")
+            .Validate(
+                community => community.ReportChurnThreshold is >= 0 and <= 1,
+                "GraphRag:Community:ReportChurnThreshold must be between 0 and 1.")
+            .Validate(
+                community => community.MinCommunitySize >= 1,
+                "GraphRag:Community:MinCommunitySize must be at least 1.")
+            .ValidateOnStart();
+
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IGraphWriteRepository, GraphWriteRepository>();
         services.AddScoped<IGraphUnitOfWork, GraphUnitOfWork>();
@@ -114,10 +129,29 @@ public static class GraphRagFeature
             provider.GetRequiredService<GraphRagChatClientProvider>().Client,
             provider.GetRequiredService<ILogger<LlmGraphDuplicateAdjudicator>>()));
 
+        // تشخیصِ جامعه: الگوریتم بر اساسِ options انتخاب می‌شود (پیش‌فرض Leiden).
+        services.AddSingleton<LeidenCommunityDetector>();
+        services.AddSingleton<LouvainCommunityDetector>();
+        services.AddSingleton<ICommunityDetector>(provider =>
+            provider.GetRequiredService<IOptions<GraphCommunityOptions>>().Value.Algorithm
+                    == CommunityAlgorithm.Louvain
+                ? provider.GetRequiredService<LouvainCommunityDetector>()
+                : provider.GetRequiredService<LeidenCommunityDetector>());
+        services.AddScoped<IGraphCommunityReconciler, GraphCommunityReconciler>();
+        services.AddScoped<IGraphCommunityReportGenerator>(provider =>
+            new LlmGraphCommunityReportGenerator(
+                provider.GetRequiredService<GraphRagChatClientProvider>().Client,
+                provider.GetRequiredService<TimeProvider>(),
+                provider.GetRequiredService<IOptions<GraphCommunityOptions>>(),
+                provider.GetRequiredService<ILogger<LlmGraphCommunityReportGenerator>>()));
+        services.AddScoped<IGraphCommunityReportService, GraphCommunityReportService>();
+
         // مرحلهٔ گراف در pipelineِ واحدِ ingestion (بعد از مرحله‌های Knowledge).
         services.AddScoped<IIngestionStage, GraphIngestionStage>();
         // مرحلهٔ dedup بعد از استخراجِ گراف.
         services.AddScoped<IIngestionStage, GraphDedupStage>();
+        // مرحلهٔ تشخیصِ جامعه بعد از dedup.
+        services.AddScoped<IIngestionStage, GraphCommunityStage>();
         services.AddScoped<IIngestionBacklogSource, GraphBacklogSource>();
 
         // مرحلهٔ گراف در pipelineِ حذف (اول اجرا می‌شود).
