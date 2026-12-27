@@ -208,6 +208,17 @@ public sealed class GraphExtractionPersisterTests
                 [.. AddedEdges.Where(edge =>
                     edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)]);
 
+        public Task<int> CountNodesMergedIntoAsync(
+            Guid canonicalId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult(_store.Count(node => node.MergedIntoId == canonicalId));
+
+        public Task<IReadOnlyList<GraphNode>> GetNodesMergedIntoAsync(
+            Guid canonicalId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphNode>>(
+                [.. _store.Where(node => node.MergedIntoId == canonicalId)]);
+
         public void RemoveSourceLink(GraphSourceLink link) => SourceLinks.Remove(link);
 
         public void UpdateEdge(GraphEdge edge)

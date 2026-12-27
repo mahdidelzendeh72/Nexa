@@ -29,15 +29,28 @@ public sealed class GraphWriteRepository(
             community => community.Id == id,
             cancellationToken);
 
-    public Task<GraphNode?> FindNodeByNaturalKeyAsync(
+    public async Task<GraphNode?> FindNodeByNaturalKeyAsync(
         string label,
         NodeType type,
         CancellationToken cancellationToken)
     {
         string normalizedLabel = label.Trim().ToLower();
-        return dbContext.GraphNodes.FirstOrDefaultAsync(
-            node => node.Type == type && node.Label.ToLower() == normalizedLabel,
+        GraphNode? node = await dbContext.GraphNodes.FirstOrDefaultAsync(
+            candidate => candidate.Type == type && candidate.Label.ToLower() == normalizedLabel,
             cancellationToken);
+
+        // اگر گرهِ یافته‌شده یک tombstoneِ merged است، یک پرش به canonicalش می‌زنیم و همان
+        // را برمی‌گردانیم. چون ادغام همیشه تک‌سطحی نگه داشته می‌شود (در GraphNodeMerger)،
+        // canonical هیچ‌وقت خودش merged نیست و بیش از یک پرش لازم نمی‌شود. این‌طور
+        // استخراجِ مجدد به‌جای چسبیدن به tombstone مستقیم به گرهِ اصلی وصل می‌شود.
+        if (node is { MergedIntoId: Guid canonicalId })
+        {
+            node = await dbContext.GraphNodes.FirstOrDefaultAsync(
+                candidate => candidate.Id == canonicalId,
+                cancellationToken);
+        }
+
+        return node;
     }
 
     public Task<GraphEdge?> FindEdgeByEndpointsAsync(
@@ -194,6 +207,20 @@ public sealed class GraphWriteRepository(
         CancellationToken cancellationToken) =>
         await dbContext.GraphEdges
             .Where(edge => edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)
+            .ToListAsync(cancellationToken);
+
+    public Task<int> CountNodesMergedIntoAsync(
+        Guid canonicalId,
+        CancellationToken cancellationToken) =>
+        dbContext.GraphNodes.CountAsync(
+            node => node.MergedIntoId == canonicalId,
+            cancellationToken);
+
+    public async Task<IReadOnlyList<GraphNode>> GetNodesMergedIntoAsync(
+        Guid canonicalId,
+        CancellationToken cancellationToken) =>
+        await dbContext.GraphNodes
+            .Where(node => node.MergedIntoId == canonicalId)
             .ToListAsync(cancellationToken);
 
     public Task<int> CountOtherDocumentSourceLinksAsync(

@@ -80,6 +80,22 @@ public interface IGraphWriteRepository
         CancellationToken cancellationToken);
 
     /// <summary>
+    /// شمارِ گره‌هایی که از قبل در این گره ادغام شده‌اند (یعنی این گره چقدر «canonicalِ
+    /// جاافتاده» است). در انتخابِ canonical استفاده می‌شود تا گرهِ جاافتاده به‌جای تبدیل
+    /// به tombstone، همان canonical بماند.
+    /// </summary>
+    Task<int> CountNodesMergedIntoAsync(Guid canonicalId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// گره‌های tombstoneی که <see cref="GraphNode.MergedIntoId"/>شان این گره است را می‌آورد.
+    /// هنگامِ ادغامِ یک canonicalِ جاافتاده در گرهِ دیگر، این‌ها را به canonicalِ نهایی
+    /// redirect می‌کنیم تا عمقِ زنجیرهٔ ادغام همیشه یک بماند. ردیف‌ها tracked برمی‌گردند.
+    /// </summary>
+    Task<IReadOnlyList<GraphNode>> GetNodesMergedIntoAsync(
+        Guid canonicalId,
+        CancellationToken cancellationToken);
+
+    /// <summary>
     /// شمارِ provenanceهای یک موجودیت (گره/یال) که از سندی غیر از سندِ داده‌شده آمده‌اند؛
     /// اگر صفر باشد یعنی آن موجودیت فقط به همین سند وابسته است و یتیم می‌شود.
     /// </summary>

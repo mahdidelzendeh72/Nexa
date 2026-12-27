@@ -159,6 +159,17 @@ public sealed class GraphDocumentCleanupServiceTests
                 [.. Edges.Where(edge =>
                     edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)]);
 
+        public Task<int> CountNodesMergedIntoAsync(
+            Guid canonicalId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult(Nodes.Count(node => node.MergedIntoId == canonicalId));
+
+        public Task<IReadOnlyList<GraphNode>> GetNodesMergedIntoAsync(
+            Guid canonicalId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphNode>>(
+                [.. Nodes.Where(node => node.MergedIntoId == canonicalId)]);
+
         public void RemoveNode(GraphNode node)
         {
             RemovedNodes.Add(node);

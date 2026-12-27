@@ -92,13 +92,19 @@ internal sealed class GraphDedupStage(
                 continue;
             }
 
+            int nodeDependents =
+                await repository.CountNodesMergedIntoAsync(node.Id, cancellationToken);
+            int candidateDependents =
+                await repository.CountNodesMergedIntoAsync(candidate.Id, cancellationToken);
             int nodeProvenance = await CountNodeProvenanceAsync(node.Id, cancellationToken);
             int candidateProvenance =
                 await CountNodeProvenanceAsync(candidate.Id, cancellationToken);
             (GraphNode canonical, GraphNode duplicate) = GraphCanonicalSelector.Select(
                 node,
+                nodeDependents,
                 nodeProvenance,
                 candidate,
+                candidateDependents,
                 candidateProvenance);
 
             await merger.MergeAsync(canonical.Id, duplicate.Id, cancellationToken);

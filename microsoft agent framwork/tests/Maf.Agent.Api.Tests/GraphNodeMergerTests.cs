@@ -132,6 +132,27 @@ public sealed class GraphNodeMergerTests
         Assert.Equal(0, repository.SaveCount);
     }
 
+    [Fact]
+    public async Task Flattens_the_chain_so_merge_depth_stays_one()
+    {
+        // B قبلاً در A ادغام شده (A یک canonicalِ جاافتاده است). حالا A خودش در C ادغام
+        // می‌شود؛ باید B مستقیم به C redirect شود تا B→A→C (عمق ۲) رخ ندهد.
+        FakeRepository repository = new();
+        GraphNode canonical = Node("United States", "place");
+        GraphNode established = Node("US", "place");
+        GraphNode dependent = Node("U.S.A.", "place");
+        dependent.MergeInto(established, Now);
+        repository.Seed(canonical, established, dependent);
+
+        await Merger(repository).MergeAsync(canonical.Id, established.Id, CancellationToken.None);
+
+        Assert.Equal(canonical.Id, established.MergedIntoId);
+        Assert.Equal(canonical.Id, dependent.MergedIntoId);
+        // گرهِ redirect‌شده نباید دوباره در projectionِ Neo4j یا outboxِ گره ظاهر شود.
+        Assert.DoesNotContain(dependent, repository.UpdatedNodes);
+        Assert.DoesNotContain(dependent, repository.ProjectionDeletedNodes);
+    }
+
     private static GraphNodeMerger Merger(FakeRepository repository) =>
         new(repository, repository, TimeProvider.System);
 
@@ -201,6 +222,17 @@ public sealed class GraphNodeMergerTests
             Task.FromResult<IReadOnlyList<GraphEdge>>(
                 [.. Edges.Where(edge =>
                     edge.SourceNodeId == nodeId || edge.TargetNodeId == nodeId)]);
+
+        public Task<int> CountNodesMergedIntoAsync(
+            Guid canonicalId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult(Nodes.Count(node => node.MergedIntoId == canonicalId));
+
+        public Task<IReadOnlyList<GraphNode>> GetNodesMergedIntoAsync(
+            Guid canonicalId,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<GraphNode>>(
+                [.. Nodes.Where(node => node.MergedIntoId == canonicalId)]);
 
         public void UpdateNode(GraphNode node) => UpdatedNodes.Add(node);
 

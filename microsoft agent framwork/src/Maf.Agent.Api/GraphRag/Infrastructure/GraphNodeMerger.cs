@@ -61,6 +61,19 @@ public sealed class GraphNodeMerger(
         // می‌کند). چون این مرحله پس از repointِ یال‌ها صف می‌شود، یال‌های منتقل‌شده روی
         // گرهِ متعارف از قبل ساخته شده‌اند و سالم می‌مانند.
         duplicate.MergeInto(canonical, now);
+
+        // ۵. تخت‌کردنِ زنجیره: اگر خودِ تکراری قبلاً canonicalِ چند گرهِ دیگر بوده، آن
+        // tombstoneها را مستقیم به canonicalِ نهایی redirect کن تا عمقِ ادغام همیشه یک
+        // بماند (B→A و حالا A→C ⇒ B مستقیم به C). این گره‌ها از قبل از Neo4j حذف شده‌اند،
+        // پس فقط Postgres را آپدیت می‌کنیم: صرفاً mutate روی موجودیتِ tracked بدونِ
+        // UpdateNode/outbox تا دوباره در read model ظاهر نشوند.
+        IReadOnlyList<GraphNode> dependents =
+            await repository.GetNodesMergedIntoAsync(duplicateId, cancellationToken);
+        foreach (GraphNode dependent in dependents)
+        {
+            dependent.RedirectMergeTarget(canonical, now);
+        }
+
         repository.UpdateNode(canonical);
         repository.ProjectNodeDeletion(duplicate);
 

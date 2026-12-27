@@ -143,6 +143,36 @@ public sealed class GraphNode
         Touch(occurredAt);
     }
 
+    /// <summary>
+    /// هدفِ ادغامِ این tombstone را به یک گرهِ متعارفِ جدید تغییر می‌دهد. وقتی
+    /// canonicalِ قبلیِ این گره خودش در گرهِ دیگری ادغام می‌شود استفاده می‌شود تا عمقِ
+    /// زنجیرهٔ ادغام همیشه یک بماند (B→A و بعد A→C ⇒ B مستقیم به C). فقط روی گرهی که
+    /// از قبل merged است معنا دارد.
+    /// </summary>
+    public void RedirectMergeTarget(GraphNode newCanonical, DateTimeOffset occurredAt)
+    {
+        ArgumentNullException.ThrowIfNull(newCanonical);
+        if (!IsMerged)
+        {
+            throw new InvalidOperationException(
+                "Only an already-merged node can be redirected to a new canonical.");
+        }
+
+        if (newCanonical.Id == Id)
+        {
+            throw new InvalidOperationException("A node cannot be merged into itself.");
+        }
+
+        if (newCanonical.IsMerged)
+        {
+            throw new InvalidOperationException(
+                "A node cannot be redirected onto a merged node; the target must be canonical.");
+        }
+
+        MergedIntoId = newCanonical.Id;
+        Touch(occurredAt);
+    }
+
     private IEnumerable<string> AliasCandidates()
     {
         yield return Label;
