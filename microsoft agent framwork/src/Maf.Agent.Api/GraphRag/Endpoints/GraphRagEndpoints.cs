@@ -17,7 +17,7 @@ public static class GraphRagEndpoints
             .MapGroup("/api/graph")
             .WithTags("GraphRag");
 
-        group.MapGet("/", GetGraphAsync)
+        group.MapGet("", GetGraphAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/nodes/{nodeId:guid}", GetNodeAsync)
             .RequireAuthorization(GraphRagPolicies.Read);

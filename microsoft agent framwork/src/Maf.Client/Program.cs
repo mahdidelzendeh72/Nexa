@@ -27,6 +27,7 @@ builder.Services.AddScoped<AuthenticationStateProvider>(
     services => services.GetRequiredService<TokenAuthenticationStateProvider>());
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<KnowledgeApiClient>();
+builder.Services.AddScoped<Maf.Client.Graph.GraphApiClient>();
 builder.Services.AddScoped<McpApiClient>();
 builder.Services.AddScoped<ModelProviderApiClient>();
 builder.Services.AddScoped<AccountApiClient>();
