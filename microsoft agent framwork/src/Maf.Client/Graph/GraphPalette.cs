@@ -30,4 +30,15 @@ public static class GraphPalette
 
         return Colors[(int)(hash % (uint)Colors.Length)];
     }
+
+    /// <summary>
+    /// رنگِ مجزا برای یک اندیس بر اساسِ «زاویهٔ طلایی» تا موجودیت‌های پرتعداد
+    /// (مثل جامعه‌ها که بیش از تعدادِ پالت هستند) رنگِ یکتا و همسایه‌های متمایز بگیرند.
+    /// </summary>
+    public static string DistinctColor(int index)
+    {
+        double hue = index * 137.508 % 360.0;
+        int lightness = index % 2 == 0 ? 55 : 45;
+        return FormattableString.Invariant($"hsl({hue:0.##}, 62%, {lightness}%)");
+    }
 }

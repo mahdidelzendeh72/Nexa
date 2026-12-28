@@ -8,10 +8,6 @@
 
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h1 class="h4 mb-0">گراف دانش</h1>
-    @if (_snapshot is not null)
-    {
-        <small class="text-muted">@_snapshot.Nodes.Count گره · @_snapshot.Edges.Count یال · @_snapshot.Communities.Count جامعه</small>
-    }
 </div>
 
 @if (_loading)
@@ -29,10 +25,10 @@ else if (_snapshot is not null && _snapshot.Nodes.Count == 0)
 else
 {
     <div class="d-flex gap-2" style="height: calc(100vh - 150px); min-height: 440px;">
-        <div class="card" style="width: 280px; flex: 0 0 280px; overflow:auto;">
+        <div class="card" style="width: 260px; flex: 0 0 260px; overflow:auto;">
             <div class="card-body">
                 <div class="mb-3">
-                    <div class="text-muted small mb-1">نوعِ نمایش (رنگ‌بندی)</div>
+                    <div class="text-muted small mb-1">رنگ‌بندی</div>
                     <div class="form-check">
                         <input class="form-check-input" type="radio" id="mode-comm" checked="@(_colorMode == "community")" @onchange="@(() => SetColorModeAsync("community"))" />
                         <label class="form-check-label" for="mode-comm">بر اساسِ جامعه</label>
@@ -43,20 +39,12 @@ else
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <div class="text-muted small mb-1">چیدمان (layout)</div>
-                    <select class="form-select form-select-sm" @onchange="SetLayoutAsync">
-                        <option value="cose">cose (نیرو-محور)</option>
-                        <option value="concentric">concentric</option>
-                        <option value="breadthfirst">breadthfirst</option>
-                        <option value="circle">circle</option>
-                        <option value="grid">grid</option>
-                    </select>
-                    <button class="btn btn-sm btn-outline-secondary mt-2 w-100" @onclick="FitAsync">متناسب‌سازی نما</button>
-                </div>
-
                 <div>
                     <div class="text-muted small mb-1">راهنما</div>
+                    <div class="small my-1 d-flex align-items-center gap-1 border-bottom pb-1 mb-1">
+                        <input type="checkbox" checked="@AllActive" @onchange="@(e => ToggleAllAsync((bool)e.Value!))" />
+                        <span class="fw-bold">همه</span>
+                    </div>
                     @if (_colorMode == "community")
                     {
                         @if (_namedCommunities.Count == 0)
@@ -65,35 +53,177 @@ else
                         }
                         else
                         {
-                            @foreach ((string title, string color) in _namedCommunities)
+                            @foreach ((Guid id, string title, string color, int count) in _namedCommunities)
                             {
-                                <div class="small my-1"><span class="legend-dot" style="background:@color"></span>@title</div>
+                                string key = id.ToString();
+                                <div class="small my-1 d-flex align-items-center gap-1">
+                                    <input type="checkbox" checked="@_activeKeys.Contains(key)"
+                                           @onchange="@(e => ToggleGroupAsync(key, (bool)e.Value!))" />
+                                    <span class="legend-dot" style="background:@color"></span>
+                                    <span class="legend-row legend-name flex-grow-1" title="@title" @onclick="@(() => OpenCommunityAsync(id))">@title</span>
+                                    <span class="legend-count">@count</span>
+                                </div>
                             }
                         }
                     }
                     else
                     {
-                        @foreach ((string type, string color) in _types)
+                        @foreach ((string type, string color, int count) in _types)
                         {
-                            <div class="small my-1"><span class="legend-dot" style="background:@color"></span>@type</div>
+                            <div class="small my-1 d-flex align-items-center gap-1">
+                                <input type="checkbox" checked="@_activeKeys.Contains(type)"
+                                       @onchange="@(e => ToggleGroupAsync(type, (bool)e.Value!))" />
+                                <span class="legend-dot" style="background:@color"></span>
+                                <span class="legend-row legend-name flex-grow-1" title="@type" @onclick="@(() => OpenType(type))">@type</span>
+                                <span class="legend-count">@count</span>
+                            </div>
                         }
                     }
                 </div>
             </div>
         </div>
 
-        <div class="card flex-grow-1">
+        <div class="card flex-grow-1 graph-wrap">
+            <div class="graph-overlay">
+                <div class="graph-settings">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="#607" aria-hidden="true">
+                        <circle cx="4" cy="4" r="2" fill="#4e79a7" /><circle cx="12" cy="5" r="2" fill="#59a14f" /><circle cx="7" cy="12" r="2" fill="#e15759" />
+                    </svg>
+                    <select class="form-select form-select-sm" @onchange="SetLayoutAsync" title="چیدمان">
+                        <option value="cose">cose (نیرو-محور)</option>
+                        <option value="concentric">concentric</option>
+                        <option value="breadthfirst">breadthfirst</option>
+                        <option value="circle">circle</option>
+                        <option value="grid">grid</option>
+                    </select>
+                    <button class="btn btn-sm btn-light border d-flex align-items-center" @onclick="FitAsync" title="متناسب‌سازی نما">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="graph-summary">
+                    @_snapshot!.Nodes.Count گره · @_snapshot.Edges.Count یال · @_snapshot.Communities.Count جامعه
+                </div>
+            </div>
             <div id="graph-canvas" style="width:100%; height:100%;"></div>
         </div>
+
+        @if (_selectedKind != SelectionKind.None)
+        {
+            <div class="card" style="width: 310px; flex: 0 0 310px; overflow:auto;">
+                <div class="card-header d-flex justify-content-between align-items-center py-2">
+                    <strong class="small">جزئیات</strong>
+                    <button type="button" class="btn-close btn-sm" @onclick="CloseDetail"></button>
+                </div>
+                <div class="card-body">
+                    @if (_detailLoading)
+                    {
+                        <p class="small text-muted">در حال دریافت...</p>
+                    }
+                    else if (_selectedKind == SelectionKind.Node && _nodeDetail is not null)
+                    {
+                        <div class="h6 mb-1">@_nodeDetail.Label</div>
+                        <div class="mb-2">
+                            <span class="badge bg-secondary">@_nodeDetail.Type</span>
+                            <span class="badge bg-light text-dark">@_nodeDetail.Confidence</span>
+                        </div>
+                        @if (_selectedNodeCommunity is Guid community)
+                        {
+                            <button class="btn btn-sm btn-outline-primary mb-2" @onclick="@(() => OpenCommunityAsync(community))">گزارشِ جامعه</button>
+                        }
+                        @if (_nodeDetail.Aliases.Count > 0)
+                        {
+                            <div class="small text-muted mt-1">نام‌های دیگر</div>
+                            <div class="mb-2">
+                                @foreach (string alias in _nodeDetail.Aliases)
+                                {
+                                    <span class="chip">@alias</span>
+                                }
+                            </div>
+                        }
+                        <div class="small text-muted">شاهدها (از این متن‌ها استنتاج شد)</div>
+                        @RenderEvidence(_nodeDetail.Evidence)
+                    }
+                    else if (_selectedKind == SelectionKind.Edge && _edgeDetail is not null)
+                    {
+                        <div id="edge-mini" class="edge-mini mb-2"></div>
+                        <div class="mb-2">
+                            <span class="badge bg-secondary">@_edgeDetail.Type</span>
+                            <span class="badge bg-light text-dark">وزن @_edgeDetail.Weight.ToString("0.##")</span>
+                            <span class="badge bg-light text-dark">@_edgeDetail.Confidence</span>
+                        </div>
+                        <div class="small text-muted">شاهدها</div>
+                        @RenderEvidence(_edgeDetail.Evidence)
+                    }
+                    else if (_selectedKind == SelectionKind.Community && _communityDetail is not null)
+                    {
+                        <div class="h6 mb-1">@(_communityDetail.Title ?? "جامعهٔ بدونِ عنوان")</div>
+                        @if (!string.IsNullOrWhiteSpace(_communityDetail.Summary))
+                        {
+                            <p class="small">@_communityDetail.Summary</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(_communityDetail.Model))
+                        {
+                            <div class="small text-muted mb-2">مدل: @_communityDetail.Model · توکن: @_communityDetail.TokenUsage</div>
+                        }
+                        <div class="small text-muted">اعضا (@_communityDetail.Members.Count گره)</div>
+                        <div>
+                            @foreach (GraphCommunityMemberView member in _communityDetail.Members)
+                            {
+                                <span class="chip">@member.Label</span>
+                            }
+                        </div>
+                    }
+                    else if (_selectedKind == SelectionKind.Type && _selectedType is not null)
+                    {
+                        <div class="h6 mb-1">نوعِ گره</div>
+                        <div class="mb-2">
+                            <span class="badge bg-secondary">@_selectedType</span>
+                            <span class="badge bg-light text-dark">@_typeNodes.Count گره</span>
+                        </div>
+                        <div class="small text-muted">گره‌های این نوع</div>
+                        <div>
+                            @foreach (GraphNodeView node in _typeNodes)
+                            {
+                                <span class="chip chip-link" @onclick="@(() => OnNodeTapped(node.Id.ToString()))">@node.Label</span>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="small text-danger">موردی برای نمایش یافت نشد.</p>
+                    }
+                </div>
+            </div>
+        }
     </div>
 }
 
 <style>
-    .legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:6px; vertical-align:middle; }
+    .legend-dot { flex:0 0 10px; width:10px; height:10px; border-radius:50%; }
+    .legend-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .legend-count { flex:0 0 auto; color:#8a97b0; font-variant-numeric:tabular-nums; }
+    .legend-row { cursor:pointer; }
+    .legend-row:hover { text-decoration: underline; }
+    .chip { display:inline-block; background:#eef1f5; border:1px solid #dde2e8; border-radius:8px; padding:0 6px; margin:2px 2px 0 0; font-size:11px; }
+    .evidence { background:#f6f8fa; border:1px solid #eceff3; border-radius:5px; padding:5px 7px; margin:4px 0; font-size:11px; }
+    .evidence .src { color:#2f6df0; font-size:10px; }
+    .graph-wrap { position:relative; }
+    .graph-overlay { position:absolute; top:8px; inset-inline-start:8px; z-index:10; display:flex; gap:6px; align-items:center; }
+    .graph-settings { display:flex; gap:6px; align-items:center; background:rgba(255,255,255,.9); border:1px solid #e0e4e9; border-radius:6px; padding:5px 7px; }
+    .graph-settings .form-select { width:auto; }
+    .graph-summary { direction:rtl; background:rgba(255,255,255,.9); border:1px solid #e0e4e9; border-radius:6px; padding:5px 8px; font-size:11px; color:#6a7382; white-space:nowrap; }
+    .chip-link { cursor:pointer; }
+    .chip-link:hover { background:#e7eefc; }
+    .edge-mini { height:200px; border:1px solid #eceff3; border-radius:6px; background:#fbfcfd; }
 </style>
 
 @code {
     private const string CanvasId = "graph-canvas";
+    private const string EdgeMiniId = "edge-mini";
+
+    private enum SelectionKind { None, Node, Edge, Community, Type }
 
     private GraphSnapshot? _snapshot;
     private bool _loading = true;
@@ -102,8 +232,24 @@ else
     private string _layout = "cose";
     private bool _rendered;
 
-    private List<(string Title, string Color)> _namedCommunities = [];
-    private List<(string Type, string Color)> _types = [];
+    private List<(Guid Id, string Title, string Color, int Count)> _namedCommunities = [];
+    private List<(string Type, string Color, int Count)> _types = [];
+    private Dictionary<Guid, Guid> _nodeCommunity = [];
+    private Dictionary<Guid, GraphNodeView> _nodeById = [];
+    private Dictionary<Guid, string> _communityColors = [];
+    private HashSet<string> _activeKeys = [];
+
+    private SelectionKind _selectedKind = SelectionKind.None;
+    private bool _detailLoading;
+    private bool _miniPending;
+    private GraphNodeDetailView? _nodeDetail;
+    private GraphEdgeDetailView? _edgeDetail;
+    private GraphCommunityDetailView? _communityDetail;
+    private Guid? _selectedNodeCommunity;
+    private string? _selectedType;
+    private IReadOnlyList<GraphNodeView> _typeNodes = [];
+
+    private DotNetObjectReference<GraphExplorer>? _selfRef;
 
     protected override async Task OnInitializedAsync()
     {
@@ -124,24 +270,30 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_rendered || _snapshot is null || _snapshot.Nodes.Count == 0)
+        if (!_rendered && _snapshot is not null && _snapshot.Nodes.Count > 0)
         {
-            return;
+            _rendered = true;
+            await RenderGraphAsync();
         }
 
-        _rendered = true;
-        await RenderGraphAsync();
+        if (_miniPending && _selectedKind == SelectionKind.Edge && _edgeDetail is not null)
+        {
+            _miniPending = false;
+            await RenderEdgeMiniAsync();
+        }
     }
 
     private async Task RenderGraphAsync()
     {
+        _selfRef ??= DotNetObjectReference.Create(this);
+
         var nodes = _snapshot!.Nodes.Select(node => new
         {
             id = node.Id,
             label = node.Label,
-            commColor = node.CommunityId is Guid community
-                ? GraphPalette.ForKey(community.ToString())
-                : GraphPalette.Fallback,
+            community = node.CommunityId?.ToString() ?? string.Empty,
+            type = node.Type,
+            commColor = CommunityColor(node.CommunityId),
             typeColor = GraphPalette.ForKey(node.Type),
         });
         var edges = _snapshot.Edges.Select(edge => new
@@ -152,7 +304,156 @@ else
             label = edge.Type,
         });
 
-        await JS.InvokeVoidAsync("mafGraph.render", CanvasId, nodes, edges, _colorMode, _layout);
+        await JS.InvokeVoidAsync(
+            "mafGraph.render", CanvasId, nodes, edges, _colorMode, _layout, _selfRef);
+    }
+
+    private async Task RenderEdgeMiniAsync()
+    {
+        GraphEdgeDetailView edge = _edgeDetail!;
+        await JS.InvokeVoidAsync("mafGraph.renderMini", EdgeMiniId, new
+        {
+            sourceLabel = edge.SourceLabel ?? "?",
+            targetLabel = edge.TargetLabel ?? "?",
+            type = edge.Type,
+            sourceColor = ColorForNode(edge.Source),
+            targetColor = ColorForNode(edge.Target),
+        });
+    }
+
+    private string ColorForNode(Guid nodeId)
+    {
+        if (!_nodeById.TryGetValue(nodeId, out GraphNodeView? node))
+        {
+            return GraphPalette.Fallback;
+        }
+
+        return _colorMode == "type"
+            ? GraphPalette.ForKey(node.Type)
+            : CommunityColor(node.CommunityId);
+    }
+
+    private string CommunityColor(Guid? communityId) =>
+        communityId is Guid id && _communityColors.TryGetValue(id, out string? color)
+            ? color
+            : GraphPalette.Fallback;
+
+    [JSInvokable]
+    public async Task OnNodeTapped(string nodeId)
+    {
+        if (!Guid.TryParse(nodeId, out Guid id))
+        {
+            return;
+        }
+
+        await JS.InvokeVoidAsync("mafGraph.destroyMini");
+        _selectedKind = SelectionKind.Node;
+        _edgeDetail = null;
+        _communityDetail = null;
+        _nodeDetail = null;
+        _selectedType = null;
+        _selectedNodeCommunity = _nodeCommunity.TryGetValue(id, out Guid community) ? community : null;
+        _detailLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            _nodeDetail = await Graph.GetNodeAsync(id);
+        }
+        catch (HttpRequestException)
+        {
+            _nodeDetail = null;
+        }
+        finally
+        {
+            _detailLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnEdgeTapped(string edgeId)
+    {
+        if (!Guid.TryParse(edgeId, out Guid id))
+        {
+            return;
+        }
+
+        await JS.InvokeVoidAsync("mafGraph.destroyMini");
+        _selectedKind = SelectionKind.Edge;
+        _nodeDetail = null;
+        _communityDetail = null;
+        _edgeDetail = null;
+        _selectedType = null;
+        _detailLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            _edgeDetail = await Graph.GetEdgeAsync(id);
+            _miniPending = _edgeDetail is not null;
+        }
+        catch (HttpRequestException)
+        {
+            _edgeDetail = null;
+        }
+        finally
+        {
+            _detailLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task OpenCommunityAsync(Guid id)
+    {
+        await JS.InvokeVoidAsync("mafGraph.destroyMini");
+        _selectedKind = SelectionKind.Community;
+        _nodeDetail = null;
+        _edgeDetail = null;
+        _communityDetail = null;
+        _selectedType = null;
+        _detailLoading = true;
+
+        try
+        {
+            _communityDetail = await Graph.GetCommunityAsync(id);
+        }
+        catch (HttpRequestException)
+        {
+            _communityDetail = null;
+        }
+        finally
+        {
+            _detailLoading = false;
+        }
+    }
+
+    private void OpenType(string type)
+    {
+        _selectedKind = SelectionKind.Type;
+        _nodeDetail = null;
+        _edgeDetail = null;
+        _communityDetail = null;
+        _selectedNodeCommunity = null;
+        _detailLoading = false;
+        _selectedType = type;
+        _typeNodes =
+        [
+            .. _snapshot!.Nodes
+                .Where(node => string.Equals(node.Type, type, StringComparison.Ordinal))
+                .OrderBy(node => node.Label, StringComparer.CurrentCultureIgnoreCase),
+        ];
+    }
+
+    private async Task CloseDetail()
+    {
+        await JS.InvokeVoidAsync("mafGraph.destroyMini");
+        _selectedKind = SelectionKind.None;
+        _nodeDetail = null;
+        _edgeDetail = null;
+        _communityDetail = null;
+        _selectedNodeCommunity = null;
+        _selectedType = null;
     }
 
     private async Task SetColorModeAsync(string mode)
@@ -160,6 +461,39 @@ else
         _colorMode = mode;
         BuildLegend();
         await JS.InvokeVoidAsync("mafGraph.setColorMode", CanvasId, mode);
+    }
+
+    private IEnumerable<string> CurrentLegendKeys() =>
+        _colorMode == "community"
+            ? _namedCommunities.Select(community => community.Id.ToString())
+            : _types.Select(type => type.Type);
+
+    private bool AllActive => CurrentLegendKeys().All(_activeKeys.Contains);
+
+    private async Task ToggleGroupAsync(string key, bool isChecked)
+    {
+        if (isChecked)
+        {
+            _activeKeys.Add(key);
+        }
+        else
+        {
+            _activeKeys.Remove(key);
+        }
+
+        await PushInactiveGroupsAsync();
+    }
+
+    private async Task ToggleAllAsync(bool isChecked)
+    {
+        _activeKeys = isChecked ? [.. CurrentLegendKeys()] : [];
+        await PushInactiveGroupsAsync();
+    }
+
+    private async Task PushInactiveGroupsAsync()
+    {
+        string[] inactive = [.. CurrentLegendKeys().Where(k => !_activeKeys.Contains(k))];
+        await JS.InvokeVoidAsync("mafGraph.setInactiveGroups", CanvasId, inactive);
     }
 
     private async Task SetLayoutAsync(ChangeEventArgs args)
@@ -171,6 +505,39 @@ else
     private async Task FitAsync() =>
         await JS.InvokeVoidAsync("mafGraph.fit", CanvasId);
 
+    private RenderFragment RenderEvidence(IReadOnlyList<SourceEvidenceView> evidence) => builder =>
+    {
+        if (evidence.Count == 0)
+        {
+            builder.OpenElement(0, "div");
+            builder.AddAttribute(1, "class", "small text-muted");
+            builder.AddContent(2, "شاهدی ثبت نشده است.");
+            builder.CloseElement();
+            return;
+        }
+
+        int seq = 0;
+        foreach (SourceEvidenceView item in evidence)
+        {
+            builder.OpenElement(seq++, "div");
+            builder.AddAttribute(seq++, "class", "evidence");
+
+            builder.OpenElement(seq++, "div");
+            builder.AddAttribute(seq++, "class", "src");
+            builder.AddContent(seq++, $"{item.DocumentName ?? "سند نامشخص"}{(item.ChunkId is long chunk ? $" · chunk #{chunk}" : string.Empty)}");
+            builder.CloseElement();
+
+            if (!string.IsNullOrWhiteSpace(item.Snippet))
+            {
+                builder.OpenElement(seq++, "div");
+                builder.AddContent(seq++, item.Snippet);
+                builder.CloseElement();
+            }
+
+            builder.CloseElement();
+        }
+    };
+
     private void BuildLegend()
     {
         if (_snapshot is null)
@@ -178,33 +545,60 @@ else
             return;
         }
 
-        _namedCommunities =
+        // رنگِ مجزا برای هر جامعه (بیش از تعدادِ پالت هستند) تا تصادمِ رنگ رخ ندهد.
+        List<GraphCommunityView> orderedCommunities =
         [
             .. _snapshot.Communities
+                .OrderByDescending(community => community.MemberCount)
+                .ThenBy(community => community.Id),
+        ];
+        _communityColors = [];
+        for (int index = 0; index < orderedCommunities.Count; index++)
+        {
+            _communityColors[orderedCommunities[index].Id] = GraphPalette.DistinctColor(index);
+        }
+
+        _namedCommunities =
+        [
+            .. orderedCommunities
                 .Where(community => !string.IsNullOrWhiteSpace(community.Title))
                 .Select(community => (
+                    community.Id,
                     community.Title!,
-                    GraphPalette.ForKey(community.Id.ToString()))),
+                    _communityColors[community.Id],
+                    community.MemberCount)),
         ];
 
         _types =
         [
             .. _snapshot.Nodes
-                .Select(node => node.Type)
-                .Distinct()
-                .OrderBy(type => type, StringComparer.OrdinalIgnoreCase)
-                .Select(type => (type, GraphPalette.ForKey(type))),
+                .GroupBy(node => node.Type)
+                .OrderByDescending(group => group.Count())
+                .ThenBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
+                .Select(group => (group.Key, GraphPalette.ForKey(group.Key), group.Count())),
         ];
+
+        _nodeCommunity = _snapshot.Nodes
+            .Where(node => node.CommunityId is not null)
+            .ToDictionary(node => node.Id, node => node.CommunityId!.Value);
+
+        _nodeById = _snapshot.Nodes.ToDictionary(node => node.Id);
+
+        // پیش‌فرض: همهٔ گروه‌های راهنما تیک‌خورده (فعال) هستند.
+        _activeKeys = [.. CurrentLegendKeys()];
     }
 
     public async ValueTask DisposeAsync()
     {
         try
         {
+            await JS.InvokeVoidAsync("mafGraph.destroyMini");
             await JS.InvokeVoidAsync("mafGraph.destroy", CanvasId);
         }
         catch (JSDisconnectedException)
         {
         }
+
+        _selfRef?.Dispose();
     }
 }

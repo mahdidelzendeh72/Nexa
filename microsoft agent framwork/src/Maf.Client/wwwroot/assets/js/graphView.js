@@ -2,6 +2,15 @@
 // یک نمونهٔ cytoscape به‌ازای هر container نگه می‌دارد.
 window.mafGraph = (function () {
     const instances = {};
+    const states = {};
+    const GRAY = "#d2d7de";
+    let miniInstance = null;
+
+    // اندازهٔ گره بر اساسِ درجه (تعداد یال‌های متصل): گره‌های پرارتباط‌تر بزرگ‌تر.
+    function nodeSize(ele) {
+        const degree = ele.degree(false);
+        return Math.min(52, 14 + 6 * Math.sqrt(degree));
+    }
 
     const baseStyle = [
         {
@@ -10,8 +19,8 @@ window.mafGraph = (function () {
                 "background-color": "data(color)",
                 "label": "data(label)",
                 "font-size": 7,
-                "width": 18,
-                "height": 18,
+                "width": nodeSize,
+                "height": nodeSize,
                 "color": "#2f3b52",
                 "text-valign": "center",
                 "text-halign": "center",
@@ -58,17 +67,26 @@ window.mafGraph = (function () {
         }
     }
 
-    function applyColor(cy, mode) {
-        const key = mode === "type" ? "typeColor" : "commColor";
+    // رنگِ هر گره را بر اساسِ حالتِ رنگ‌بندی و مجموعهٔ گروه‌های غیرفعال (خاکستری) محاسبه می‌کند.
+    function recolor(containerId) {
+        const cy = instances[containerId];
+        const state = states[containerId];
+        if (!cy || !state) {
+            return;
+        }
+
+        const colorKey = state.mode === "type" ? "typeColor" : "commColor";
+        const groupKey = state.mode === "type" ? "type" : "community";
         cy.batch(function () {
             cy.nodes().forEach(function (n) {
-                n.data("color", n.data(key));
+                const inactive = state.inactive.has(n.data(groupKey));
+                n.data("color", inactive ? GRAY : n.data(colorKey));
             });
         });
     }
 
     return {
-        render: function (containerId, nodes, edges, colorMode, layout) {
+        render: function (containerId, nodes, edges, colorMode, layout, dotNetRef) {
             const container = document.getElementById(containerId);
             if (!container || typeof cytoscape === "undefined") {
                 return;
@@ -86,6 +104,8 @@ window.mafGraph = (function () {
                     data: {
                         id: n.id,
                         label: n.label,
+                        community: n.community,
+                        type: n.type,
                         commColor: n.commColor,
                         typeColor: n.typeColor,
                         color: n[colorKey]
@@ -105,13 +125,35 @@ window.mafGraph = (function () {
                 layout: layoutOptions(layout),
                 wheelSensitivity: 0.2
             });
+
+            if (dotNetRef) {
+                cy.on("tap", "node", function (event) {
+                    dotNetRef.invokeMethodAsync("OnNodeTapped", event.target.id());
+                });
+                cy.on("tap", "edge", function (event) {
+                    dotNetRef.invokeMethodAsync("OnEdgeTapped", event.target.id());
+                });
+            }
+
             instances[containerId] = cy;
+            states[containerId] = { mode: colorMode, inactive: new Set() };
         },
 
         setColorMode: function (containerId, mode) {
-            const cy = instances[containerId];
-            if (cy) {
-                applyColor(cy, mode);
+            const state = states[containerId];
+            if (state) {
+                state.mode = mode;
+                state.inactive = new Set();
+                recolor(containerId);
+            }
+        },
+
+        // کلیدهای گروهِ غیرفعال (تیک‌نخورده) را خاکستری می‌کند؛ بقیه رنگِ خودشان.
+        setInactiveGroups: function (containerId, keys) {
+            const state = states[containerId];
+            if (state) {
+                state.inactive = new Set(keys || []);
+                recolor(containerId);
             }
         },
 
@@ -134,6 +176,77 @@ window.mafGraph = (function () {
             if (cy) {
                 cy.destroy();
                 delete instances[containerId];
+                delete states[containerId];
+            }
+        },
+
+        // یک مینی‌گرافِ «مبدأ —[رابطه]→ مقصد» برای پنلِ جزئیاتِ یال.
+        renderMini: function (containerId, data) {
+            const container = document.getElementById(containerId);
+            if (!container || typeof cytoscape === "undefined") {
+                return;
+            }
+            if (miniInstance) {
+                miniInstance.destroy();
+                miniInstance = null;
+            }
+
+            miniInstance = cytoscape({
+                container: container,
+                elements: [
+                    { data: { id: "s", label: data.sourceLabel, color: data.sourceColor }, position: { x: 70, y: 100 } },
+                    { data: { id: "t", label: data.targetLabel, color: data.targetColor }, position: { x: 250, y: 100 } },
+                    { data: { id: "e", source: "s", target: "t", label: data.type } }
+                ],
+                style: [
+                    {
+                        selector: "node",
+                        style: {
+                            "background-color": "data(color)",
+                            "label": "data(label)",
+                            "font-size": 12,
+                            "font-weight": "bold",
+                            "width": 40,
+                            "height": 40,
+                            "color": "#2f3b52",
+                            "text-valign": "bottom",
+                            "text-halign": "center",
+                            "text-margin-y": 5,
+                            "text-max-width": 130,
+                            "text-wrap": "wrap"
+                        }
+                    },
+                    {
+                        selector: "edge",
+                        style: {
+                            "width": 3,
+                            "line-color": "#8a97b0",
+                            "curve-style": "bezier",
+                            "target-arrow-shape": "triangle",
+                            "target-arrow-color": "#8a97b0",
+                            "arrow-scale": 1.2,
+                            "label": "data(label)",
+                            "font-size": 11,
+                            "color": "#2f3b52",
+                            "text-background-color": "#ffffff",
+                            "text-background-opacity": 1,
+                            "text-background-padding": 3,
+                            "text-rotation": "autorotate"
+                        }
+                    }
+                ],
+                layout: { name: "preset", fit: true, padding: 36 },
+                userZoomingEnabled: false,
+                userPanningEnabled: false,
+                autoungrabify: true,
+                boxSelectionEnabled: false
+            });
+        },
+
+        destroyMini: function () {
+            if (miniInstance) {
+                miniInstance.destroy();
+                miniInstance = null;
             }
         }
     };

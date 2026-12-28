@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GraphRAG UI — اسکچ</title>
+<style>
+  * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", sans-serif; }
+  body { margin: 0; background: #eceef1; color: #222; }
+  .app { display: grid; grid-template-columns: 300px 1fr 320px; grid-template-rows: 44px 1fr 56px; height: 100vh; gap: 6px; padding: 6px; }
+
+  /* header */
+  .header { grid-column: 1 / 4; background: #2f3b52; color: #fff; border-radius: 6px; display: flex; align-items: center; padding: 0 14px; gap: 14px; }
+  .header .title { font-weight: bold; font-size: 15px; }
+  .header .sum { margin-right: auto; font-size: 12px; color: #c9d2e3; }
+  .header .sum b { color: #f0a020; }
+
+  .panel { background: #fff; border-radius: 6px; border: 1px solid #d8dce2; overflow: auto; }
+  .panel h3 { margin: 0; padding: 9px 12px; font-size: 12px; background: #f4f6f8; border-bottom: 1px solid #e2e6ea; color: #445; }
+  .panel .body { padding: 10px 12px; }
+  .muted { color: #8a93a2; font-size: 11px; }
+
+  /* right sidebar */
+  .controls .group { margin-bottom: 14px; }
+  .controls label { display: block; font-size: 12px; margin: 5px 0; cursor: pointer; }
+  .controls input { vertical-align: middle; margin-left: 6px; }
+  .controls select, .controls .search { width: 100%; padding: 6px; font-size: 12px; border: 1px solid #ccd2da; border-radius: 4px; }
+  .cnt { float: left; color: #8a93a2; font-size: 11px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+
+  /* center graph */
+  .graph { position: relative; background: radial-gradient(circle, #f6f8fa 1px, transparent 1px) 0 0 / 22px 22px, #fbfcfd; }
+  .legend { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.94); border: 1px solid #e0e4e9; border-radius: 6px; padding: 7px 9px; font-size: 11px; min-width: 120px; }
+  .legend .ttl { font-weight: bold; color: #556; margin-bottom: 4px; }
+  .legend .row { margin: 3px 0; }
+  .hint { position: absolute; bottom: 8px; left: 8px; right: 8px; background: rgba(47,59,82,.9); color: #fff; font-size: 11px; padding: 6px 10px; border-radius: 6px; text-align: center; }
+
+  /* detail card (node / edge) */
+  .detail { position: absolute; top: 8px; left: 8px; width: 270px; background: #fff; border: 1px solid #d8dce2; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); font-size: 12px; }
+  .detail .dh { display: flex; align-items: center; gap: 6px; padding: 9px 11px; border-bottom: 1px solid #eef0f3; }
+  .detail .dh .k { font-size: 10px; color: #fff; background: #4e79a7; padding: 1px 7px; border-radius: 8px; }
+  .detail .dh .lbl { font-weight: bold; }
+  .detail .db { padding: 9px 11px; }
+  .detail .fld { margin-bottom: 8px; }
+  .detail .fld .t { color: #8a93a2; font-size: 10px; margin-bottom: 2px; }
+  .ev { background: #f6f8fa; border: 1px solid #eceff3; border-radius: 5px; padding: 5px 7px; margin: 4px 0; font-size: 11px; }
+  .ev .src { color: #2f6df0; font-size: 10px; }
+  .badge { display:inline-block; font-size:10px; padding:1px 6px; border-radius:7px; }
+  .b-ex { background:#d8f0df; color:#1d6b3b; } .b-inf { background:#fff3d6; color:#8a5a00; }
+
+  /* docs panel */
+  .drop { border: 1.5px dashed #b9c2cf; border-radius: 8px; padding: 14px; text-align: center; color: #70798a; font-size: 12px; margin-bottom: 12px; cursor: pointer; background:#fafbfc; }
+  .drop b { color: #2f6df0; }
+  .doc { border: 1px solid #e3e7ec; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
+  .doc .name { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+  .doc .status { font-size: 11px; padding: 1px 7px; border-radius: 8px; }
+  .st-run { background: #fff3d6; color: #8a5a00; } .st-ok { background: #d8f0df; color: #1d6b3b; } .st-err { background: #fadad6; color: #a12a1a; }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; font-size: 11px; }
+  .steps li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+  .tick { width: 14px; height: 14px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; }
+  .t-ok { background: #2e7d50; } .t-run { background: #f0a020; } .t-todo { background: #c3c9d2; } .t-err { background: #c0392b; }
+  .tok { margin-right: auto; color: #8a93a2; }
+  .evts { margin-top: 6px; font-size: 10px; color: #6a7382; }
+  .chip { display:inline-block; background:#eef1f5; border:1px solid #dde2e8; border-radius:8px; padding:0 6px; margin:2px 2px 0 0; color:#556; }
+
+  /* chat */
+  .chat { grid-column: 1 / 4; background: #fff; border-radius: 6px; border: 1px solid #d8dce2; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
+  .chat input { flex: 1; padding: 9px 12px; border: 1px solid #ccd2da; border-radius: 20px; font-size: 13px; }
+  .chat button { padding: 8px 18px; border: 0; border-radius: 20px; background: #2f6df0; color: #fff; font-size: 13px; cursor: pointer; }
+  .chat .up { background: #e9edf3; color: #333; }
+  svg text { font-size: 10px; fill: #fff; font-weight: bold; }
+  circle.node { cursor: pointer; } line.edge { cursor: pointer; } ellipse.hull { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER (no pipeline bar; per-file progress lives in docs panel) -->
+  <div class="header">
+    <span class="title">نکسا · GraphRAG</span>
+    <span class="sum">۳ سند · <b>۱ در حالِ پردازش</b> · ۴۰ گره · ۳ جامعه</span>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="panel controls">
+    <h3>کنترل نمایش</h3>
+    <div class="body">
+      <div class="group">
+        <div class="muted" style="margin-bottom:4px">نوعِ نمایش (رنگ‌بندی)</div>
+        <label><input type="radio" name="view" value="comm" checked onclick="setView('comm')"> بر اساسِ جامعه</label>
+        <label><input type="radio" name="view" value="type" onclick="setView('type')"> بر اساسِ نوعِ گره</label>
+      </div>
+
+      <div class="group">
+        <div class="muted" style="margin-bottom:4px">چیدمان (layout)</div>
+        <select><option>fcose (نیرو-محور)</option><option>cose-bilkent</option><option>concentric</option><option>dagre (سلسله‌مراتبی)</option></select>
+      </div>
+
+      <div class="group">
+        <div class="muted" style="margin-bottom:4px">جست‌وجو روی گره/یال</div>
+        <input class="search" placeholder="جست‌وجوی برچسب…">
+      </div>
+
+      <div class="group" id="g-comm">
+        <h3 style="margin:0 -12px 6px; padding:6px 12px">نمایش جامعه‌ها</h3>
+        <label><input type="checkbox" checked><span class="dot" style="background:#4e79a7"></span>«قراردادها» <span class="cnt">۱۲</span></label>
+        <label><input type="checkbox" checked><span class="dot" style="background:#59a14f"></span>«پرداخت‌ها» <span class="cnt">۸</span></label>
+        <label><input type="checkbox" checked><span class="dot" style="background:#e15759"></span>«کاربران» <span class="cnt">۵</span></label>
+        <label><input type="checkbox"><span class="dot" style="background:#b07aa1"></span>«سیستم» <span class="cnt">۳</span></label>
+      </div>
+
+      <div class="group" id="g-type">
+        <h3 style="margin:0 -12px 6px; padding:6px 12px">نمایش نوعِ گره</h3>
+        <label><input type="checkbox" checked><span class="dot" style="background:#4e79a7"></span>Document <span class="cnt">۲۴</span></label>
+        <label><input type="checkbox" checked><span class="dot" style="background:#59a14f"></span>Concept <span class="cnt">۱۸</span></label>
+        <label><input type="checkbox" checked><span class="dot" style="background:#e15759"></span>Paper <span class="cnt">۶</span></label>
+        <label><input type="checkbox"><span class="dot" style="background:#f0a020"></span>Image <span class="cnt">۳</span></label>
+        <label><input type="checkbox"><span class="dot" style="background:#b07aa1"></span>Code <span class="cnt">۹</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER: graph -->
+  <div class="panel graph">
+    <div class="legend" id="legend"></div>
+
+    <!-- node/edge detail card -->
+    <div class="detail" id="detail" style="display:none"></div>
+
+    <svg width="100%" height="100%" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet">
+      <g id="hulls">
+        <ellipse class="hull" cx="210" cy="170" rx="130" ry="100" fill="#4e79a722" stroke="#4e79a7" stroke-dasharray="5 4" onclick="showCommunity('قراردادها','#4e79a7',12)"/>
+        <ellipse class="hull" cx="470" cy="210" rx="110" ry="90" fill="#59a14f22" stroke="#59a14f" stroke-dasharray="5 4" onclick="showCommunity('پرداخت‌ها','#59a14f',8)"/>
+        <ellipse class="hull" cx="320" cy="390" rx="110" ry="80" fill="#e1575922" stroke="#e15759" stroke-dasharray="5 4" onclick="showCommunity('کاربران','#e15759',5)"/>
+      </g>
+      <g stroke="#9aa3b2" stroke-width="2">
+        <line class="edge" x1="160" y1="150" x2="250" y2="120" onclick="showEdge(this)"/>
+        <line class="edge" x1="250" y1="120" x2="280" y2="210" onclick="showEdge(this)"/>
+        <line class="edge" x1="160" y1="150" x2="200" y2="230" onclick="showEdge(this)"/>
+        <line class="edge" x1="280" y1="210" x2="200" y2="230" onclick="showEdge(this)"/>
+        <line class="edge" x1="280" y1="210" x2="420" y2="180" onclick="showEdge(this)"/>
+        <line class="edge" x1="420" y1="180" x2="510" y2="150" onclick="showEdge(this)"/>
+        <line class="edge" x1="420" y1="180" x2="500" y2="260" onclick="showEdge(this)"/>
+        <line class="edge" x1="200" y1="230" x2="300" y2="360" onclick="showEdge(this)"/>
+        <line class="edge" x1="300" y1="360" x2="370" y2="410" onclick="showEdge(this)"/>
+        <line class="edge" x1="500" y1="260" x2="370" y2="410" onclick="showEdge(this)"/>
+      </g>
+      <g id="nodes">
+        <g class="n" data-comm="#4e79a7" data-type="#4e79a7"><circle class="node" cx="160" cy="150" r="16" onclick="showNode('قرارداد خرید','Document','#4e79a7')"/><text x="160" y="153" text-anchor="middle">A</text></g>
+        <g class="n" data-comm="#4e79a7" data-type="#59a14f"><circle class="node" cx="250" cy="120" r="13" onclick="showNode('بند فسخ','Concept','#59a14f')"/><text x="250" y="123" text-anchor="middle">B</text></g>
+        <g class="n" data-comm="#4e79a7" data-type="#4e79a7"><circle class="node" cx="280" cy="210" r="18" onclick="showNode('طرفِ قرارداد','Document','#4e79a7')"/><text x="280" y="213" text-anchor="middle">C</text></g>
+        <g class="n" data-comm="#4e79a7" data-type="#59a14f"><circle class="node" cx="200" cy="230" r="12" onclick="showNode('تاریخِ اعتبار','Concept','#59a14f')"/></g>
+        <g class="n" data-comm="#59a14f" data-type="#e15759"><circle class="node" cx="420" cy="180" r="15" onclick="showNode('فاکتور','Paper','#e15759')"/><text x="420" y="183" text-anchor="middle">D</text></g>
+        <g class="n" data-comm="#59a14f" data-type="#4e79a7"><circle class="node" cx="510" cy="150" r="12" onclick="showNode('مبلغ','Document','#4e79a7')"/></g>
+        <g class="n" data-comm="#59a14f" data-type="#59a14f"><circle class="node" cx="500" cy="260" r="13" onclick="showNode('روشِ پرداخت','Concept','#59a14f')"/></g>
+        <g class="n" data-comm="#e15759" data-type="#4e79a7"><circle class="node" cx="300" cy="360" r="16" onclick="showNode('کاربر','Document','#4e79a7')"/><text x="300" y="363" text-anchor="middle">E</text></g>
+        <g class="n" data-comm="#e15759" data-type="#59a14f"><circle class="node" cx="370" cy="410" r="12" onclick="showNode('نقش','Concept','#59a14f')"/></g>
+        <g class="n" data-comm="#e15759" data-type="#4e79a7"><circle class="node" cx="260" cy="430" r="11" onclick="showNode('سازمان','Document','#4e79a7')"/></g>
+      </g>
+    </svg>
+    <div class="hint">کلیکِ گره = جزئیات · کلیکِ یال = رابطه · کلیکِ جامعه = گزارش · لمسِ دو گره = ادغام (merge)</div>
+  </div>
+
+  <!-- LEFT PANEL: upload + docs + per-file stages -->
+  <div class="panel">
+    <h3>اسناد و تاریخچهٔ پردازش</h3>
+    <div class="body">
+      <div class="drop">＋ <b>آپلودِ فایلِ جدید</b><br><span class="muted">یا فایل را اینجا بکش تا مراحلش شروع شود</span></div>
+
+      <div class="doc">
+        <div class="name">قرارداد-۱۴۰۳.pdf <span class="status st-run" style="float:left">در حال پردازش</span></div>
+        <div class="muted">۴.۲MB · PDF</div>
+        <ul class="steps">
+          <li><span class="tick t-ok">✓</span> استخراج متن <span class="tok">۰ توکن</span></li>
+          <li><span class="tick t-ok">✓</span> Chunk · ۳۱ قطعه</li>
+          <li><span class="tick t-ok">✓</span> Embed <span class="tok">۱٬۲۴۰</span></li>
+          <li><span class="tick t-ok">✓</span> ذخیرهٔ سند</li>
+          <li><span class="tick t-run">●</span> استخراج گراف <span class="tok">۸٬۵۰۰…</span></li>
+          <li><span class="tick t-todo"></span> ادغام/Resolve</li>
+          <li><span class="tick t-todo"></span> جامعه‌سازی</li>
+        </ul>
+        <div class="evts">ایونت‌ها: <span class="chip">e۱ استخراج</span><span class="chip">e۲ chunk</span><span class="chip">e۱۰ embed</span></div>
+      </div>
+
+      <div class="doc">
+        <div class="name">آیین‌نامه.docx <span class="status st-ok" style="float:left">کامل</span></div>
+        <div class="muted">۸۱۲KB · DOCX · مصرف کل: ۲۱٬۳۴۰ توکن</div>
+        <ul class="steps"><li><span class="tick t-ok">✓</span> تمام ۷ مرحله کامل شد</li></ul>
+      </div>
+
+      <div class="doc">
+        <div class="name">site.example.com <span class="status st-err" style="float:left">خطا</span></div>
+        <div class="muted">Website · توقف در مرحلهٔ استخراج گراف</div>
+        <ul class="steps">
+          <li><span class="tick t-ok">✓</span> استخراج متن</li>
+          <li><span class="tick t-err">!</span> استخراج گراف — timeout در LLM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: chat + upload -->
+  <div class="chat">
+    <button class="up">＋ آپلود فایل</button>
+    <input placeholder="از گراف بپرس… (چت ساده)">
+    <button>ارسال</button>
+  </div>
+
+</div>
+
+<script>
+  function setView(mode) {
+    document.querySelectorAll('#nodes .n').forEach(g => {
+      g.querySelector('circle').setAttribute('fill', g.dataset[mode]);
+    });
+    document.getElementById('hulls').style.display = mode === 'comm' ? '' : 'none';
+    document.getElementById('g-comm').style.display = mode === 'comm' ? '' : 'none';
+    document.getElementById('g-type').style.display = mode === 'type' ? '' : 'none';
+    const lg = document.getElementById('legend');
+    if (mode === 'comm') {
+      lg.innerHTML = '<div class="ttl">رنگ‌بندی: جامعه</div>' +
+        '<div class="row"><span class="dot" style="background:#4e79a7"></span>قراردادها</div>' +
+        '<div class="row"><span class="dot" style="background:#59a14f"></span>پرداخت‌ها</div>' +
+        '<div class="row"><span class="dot" style="background:#e15759"></span>کاربران</div>';
+    } else {
+      lg.innerHTML = '<div class="ttl">رنگ‌بندی: نوعِ گره</div>' +
+        '<div class="row"><span class="dot" style="background:#4e79a7"></span>Document</div>' +
+        '<div class="row"><span class="dot" style="background:#59a14f"></span>Concept</div>' +
+        '<div class="row"><span class="dot" style="background:#e15759"></span>Paper</div>';
+    }
+  }
+  function showNode(label, type, color) {
+    const d = document.getElementById('detail');
+    d.style.display = '';
+    d.innerHTML =
+      '<div class="dh"><span class="k" style="background:'+color+'">گره</span><span class="lbl">'+label+'</span></div>' +
+      '<div class="db">' +
+        '<div class="fld"><div class="t">نوع</div>'+type+' · جامعه: قراردادها</div>' +
+        '<div class="fld"><div class="t">توضیحات</div>موجودیتِ استخراج‌شده از اسناد؛ خلاصهٔ کوتاهِ تولیدشده توسطِ مدل دربارهٔ این گره.</div>' +
+        '<div class="fld"><div class="t">شاهدها (از این متن‌ها استنتاج شد)</div>' +
+          '<div class="ev"><span class="src">قرارداد-۱۴۰۳.pdf · chunk #۱۲</span><br>«…طرفین این قرارداد متعهد می‌شوند…»</div>' +
+          '<div class="ev"><span class="src">آیین‌نامه.docx · chunk #۴</span><br>«…مطابق مادهٔ ۳ تعریف می‌گردد…»</div>' +
+        '</div>' +
+      '</div>';
+  }
+  function showEdge() {
+    const d = document.getElementById('detail');
+    d.style.display = '';
+    d.innerHTML =
+      '<div class="dh"><span class="k" style="background:#8a97b0">یال</span><span class="lbl">طرفِ قرارداد → فاکتور</span></div>' +
+      '<div class="db">' +
+        '<div class="fld"><div class="t">نوعِ رابطه</div>references · وزن: ۰٫۸۲ <span class="badge b-ex">extracted</span></div>' +
+        '<div class="fld"><div class="t">توضیحات</div>این گره به فاکتورِ مرتبط ارجاع می‌دهد.</div>' +
+        '<div class="fld"><div class="t">شاهد</div>' +
+          '<div class="ev"><span class="src">قرارداد-۱۴۰۳.pdf · chunk #۱۹</span><br>«…بر اساسِ فاکتورِ شمارهٔ ۴۵…»</div>' +
+        '</div>' +
+      '</div>';
+  }
+  function showCommunity(name, color, count) {
+    const d = document.getElementById('detail');
+    d.style.display = '';
+    d.innerHTML =
+      '<div class="dh"><span class="k" style="background:'+color+'">جامعه</span><span class="lbl">'+name+'</span></div>' +
+      '<div class="db">' +
+        '<div class="fld"><div class="t">عنوانِ گزارش (LLM)</div>جامعهٔ «'+name+'» و روابطِ کلیدیِ آن</div>' +
+        '<div class="fld"><div class="t">خلاصهٔ گزارش</div>این جامعه شاملِ '+count+' گره است که حولِ موضوعِ '+name+' خوشه شده‌اند؛ خلاصهٔ تولیدشده توسطِ مدل دربارهٔ نقش و ارتباطاتِ درونیِ آن‌ها.</div>' +
+        '<div class="fld"><div class="t">اعضا ('+count+' گره)</div>' +
+          '<span class="chip">طرفِ قرارداد</span><span class="chip">بند فسخ</span><span class="chip">تاریخِ اعتبار</span><span class="chip">+'+(count-3)+' مورد</span>' +
+        '</div>' +
+        '<div class="fld"><div class="t">مدل / توکن</div>qwen2.5 · ۱٬۸۴۰ توکن</div>' +
+      '</div>';
+  }
+  setView('comm');
+  showCommunity('قراردادها','#4e79a7',12);
+</script>
+</body>
+</html>
