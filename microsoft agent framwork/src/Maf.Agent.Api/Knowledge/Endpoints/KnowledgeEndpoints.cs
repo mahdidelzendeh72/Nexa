@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Maf.Agent.Api.Data;
 using Maf.Agent.Api.Ingestion.Application;
+using Maf.Agent.Api.Ingestion.Domain;
 using Maf.Agent.Api.Knowledge.Application;
 using Maf.Agent.Api.Knowledge.Domain;
 using Microsoft.AspNetCore.Http.Features;
@@ -54,6 +55,8 @@ public static class KnowledgeEndpoints
         group.MapGet("/documents", ListAsync)
             .RequireAuthorization(KnowledgePolicies.Read);
         group.MapGet("/documents/{documentId:guid}", GetAsync)
+            .RequireAuthorization(KnowledgePolicies.Read);
+        group.MapGet("/documents/{documentId:guid}/stages", GetStagesAsync)
             .RequireAuthorization(KnowledgePolicies.Read);
         group.MapGet("/documents/{documentId:guid}/download", DownloadAsync)
             .RequireAuthorization(KnowledgePolicies.Read);
@@ -183,6 +186,35 @@ public static class KnowledgeEndpoints
         return document is null
             ? Results.NotFound()
             : Results.Ok(ToDto(document));
+    }
+
+    /// <summary>
+    /// تایم‌لاینِ مراحلِ ingestionِ یک سند (از audit رکوردهای <c>IngestionStageRun</c>): نشان
+    /// می‌دهد سند چه مراحلی را طی کرده و اکنون کجای پایپلاین است. فرانت این را با polling
+    /// تازه می‌کند.
+    /// </summary>
+    private static async Task<IResult> GetStagesAsync(
+        Guid documentId,
+        ApplicationDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        bool exists = await dbContext.KnowledgeDocuments
+            .IgnoreQueryFilters()
+            .AnyAsync(document => document.Id == documentId, cancellationToken);
+        if (!exists)
+        {
+            return Results.NotFound();
+        }
+
+        List<IngestionStageRun> runs = await dbContext.IngestionStageRuns
+            .AsNoTracking()
+            .Where(run => run.DocumentId == documentId)
+            .ToListAsync(cancellationToken);
+
+        return Results.Ok(IngestionStageTimelineProjector.Project(
+            documentId,
+            runs,
+            IngestionOperation.Ingest));
     }
 
     private static async Task<IResult> DownloadAsync(
