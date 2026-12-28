@@ -17,6 +17,8 @@ public static class GraphRagEndpoints
             .MapGroup("/api/graph")
             .WithTags("GraphRag");
 
+        group.MapGet("/", GetGraphAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/sync/status", GetSyncStatusAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/health", GetHealthAsync)
@@ -27,6 +29,28 @@ public static class GraphRagEndpoints
             .RequireAuthorization(GraphRagPolicies.Read);
 
         return endpoints;
+    }
+
+    /// <summary>
+    /// نمای گرافِ فعال (گره‌های غیرِ merged + یال‌های بینشان + جامعه‌ها) برای نمایش در
+    /// فرانت. کلِ گراف یک‌جا برمی‌گردد (برای مقیاسِ فعلی کافی است؛ صفحه‌بندی بعداً).
+    /// </summary>
+    private static async Task<IResult> GetGraphAsync(
+        ApplicationDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        List<GraphNode> nodes = await dbContext.GraphNodes
+            .AsNoTracking()
+            .Where(node => node.MergedIntoId == null)
+            .ToListAsync(cancellationToken);
+        List<GraphEdge> edges = await dbContext.GraphEdges
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+        List<GraphCommunity> communities = await dbContext.GraphCommunities
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return Results.Ok(GraphSnapshotProjector.Project(nodes, edges, communities));
     }
 
     /// <summary>یک سند را به‌صورتِ دستی برای استخراجِ گراف در صف می‌گذارد.</summary>
