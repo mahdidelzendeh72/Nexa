@@ -1,0 +1,320 @@
+@using Maf.Client.Knowledge
+@implements IDisposable
+@inject KnowledgeApiClient Knowledge
+@inject GraphApiClient Graph
+
+<div class="card doc-panel" style="width: 300px; flex: 0 0 300px; overflow:auto;">
+    <div class="card-body">
+        <AuthorizeView Roles="KnowledgeManager">
+            <div class="mb-3">
+                <div class="text-muted small mb-1">افزودنِ سند</div>
+                <InputFile OnChange="SelectFile" accept=".pdf,.docx,.xlsx,.md,.markdown,.txt" class="form-control form-control-sm" />
+                <button class="btn btn-sm btn-primary mt-2 w-100" disabled="@(_selectedFile is null || _busy)" @onclick="UploadAsync">
+                    بارگذاری
+                </button>
+            </div>
+        </AuthorizeView>
+
+        @if (!string.IsNullOrWhiteSpace(_message))
+        {
+            <div class="alert @(_failed ? "alert-danger" : "alert-info") py-1 px-2 small mb-2">@_message</div>
+        }
+
+        <div class="text-muted small mb-1 d-flex justify-content-between">
+            <span>اسناد</span>
+            @if (_documents.Length > 0)
+            {
+                <span>@_documents.Length</span>
+            }
+        </div>
+
+        @if (_loading)
+        {
+            <p class="small text-muted">در حال دریافت...</p>
+        }
+        else if (_documents.Length == 0)
+        {
+            <p class="small text-muted">هنوز سندی ثبت نشده است.</p>
+        }
+        else
+        {
+            @foreach (KnowledgeDocument document in _documents)
+            {
+                <div class="doc-item">
+                    <div class="doc-head" @onclick="@(() => ToggleAsync(document.Id))">
+                        <span class="doc-name" title="@document.FileName">@document.FileName</span>
+                        <span class="badge @StatusClass(document.Status)">@StatusText(document.Status)</span>
+                    </div>
+                    @if (_expandedId == document.Id)
+                    {
+                        <div class="doc-stages">
+                            @if (_timelineLoading)
+                            {
+                                <div class="small text-muted">در حال دریافتِ مراحل...</div>
+                            }
+                            else if (_timeline is null || _timeline.Stages.Count == 0)
+                            {
+                                <div class="small text-muted">هنوز مرحله‌ای ثبت نشده است.</div>
+                            }
+                            else
+                            {
+                                @foreach (StageRunView stage in _timeline.Stages)
+                                {
+                                    <div class="stage-row">
+                                        <span class="stage-icon @StageIconClass(stage.Status)">@StageIcon(stage.Status)</span>
+                                        <span class="stage-name">@StageLabel(stage.Order, stage.StageName)</span>
+                                        @if (stage.DurationMs is long ms)
+                                        {
+                                            <span class="stage-dur">@FormatDuration(ms)</span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(stage.Error))
+                                    {
+                                        <div class="stage-error">@stage.Error</div>
+                                    }
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<style>
+    .doc-item { border:1px solid #eceff3; border-radius:6px; margin-bottom:6px; }
+    .doc-head { display:flex; align-items:center; gap:6px; padding:6px 8px; cursor:pointer; }
+    .doc-head:hover { background:#f6f8fa; }
+    .doc-name { flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
+    .doc-stages { border-top:1px solid #eceff3; padding:6px 8px; background:#fbfcfd; }
+    .stage-row { display:flex; align-items:center; gap:6px; font-size:12px; padding:2px 0; }
+    .stage-icon { flex:0 0 16px; text-align:center; font-weight:bold; }
+    .stage-icon.done { color:#2e9e5b; }
+    .stage-icon.run { color:#2f6df0; }
+    .stage-icon.skip { color:#8a97b0; }
+    .stage-icon.fail { color:#e15759; }
+    .stage-name { flex:1 1 auto; }
+    .stage-dur { flex:0 0 auto; color:#8a97b0; font-variant-numeric:tabular-nums; }
+    .stage-error { color:#e15759; font-size:11px; padding:2px 0 2px 22px; }
+</style>
+
+@code {
+    private const long MaxUploadBytes = 100L * 1024L * 1024L;
+
+    [Parameter]
+    public EventCallback OnGraphChanged { get; set; }
+
+    private readonly CancellationTokenSource _cts = new();
+    private KnowledgeDocument[] _documents = [];
+    private IBrowserFile? _selectedFile;
+    private bool _loading = true;
+    private bool _busy;
+    private bool _failed;
+    private string? _message;
+    private Guid? _expandedId;
+    private DocumentStageTimelineView? _timeline;
+    private bool _timelineLoading;
+    private HashSet<Guid> _processing = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshAsync();
+        _ = PollLoopAsync();
+    }
+
+    private void SelectFile(InputFileChangeEventArgs args)
+    {
+        _selectedFile = args.File;
+        _failed = _selectedFile.Size > MaxUploadBytes;
+        _message = _failed ? "اندازهٔ فایل بیشتر از ۱۰۰ مگابایت است." : null;
+    }
+
+    private async Task UploadAsync()
+    {
+        if (_selectedFile is null || _selectedFile.Size > MaxUploadBytes)
+        {
+            return;
+        }
+
+        _busy = true;
+        _failed = false;
+        _message = null;
+        try
+        {
+            await using Stream stream = _selectedFile.OpenReadStream(MaxUploadBytes);
+            KnowledgeUploadResult result = await Knowledge.UploadAsync(
+                stream,
+                _selectedFile.Name,
+                _selectedFile.ContentType,
+                _cts.Token);
+            _message = result.AlreadyExisted
+                ? "این فایل قبلاً ثبت شده بود."
+                : "فایل ثبت شد و در صفِ پردازش قرار گرفت.";
+            _selectedFile = null;
+            await RefreshAsync();
+            _expandedId = result.DocumentId;
+            await LoadTimelineAsync(result.DocumentId);
+        }
+        catch (Exception exception)
+        {
+            _failed = true;
+            _message = exception.Message;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task ToggleAsync(Guid documentId)
+    {
+        if (_expandedId == documentId)
+        {
+            _expandedId = null;
+            _timeline = null;
+            return;
+        }
+
+        _expandedId = documentId;
+        await LoadTimelineAsync(documentId);
+    }
+
+    private async Task LoadTimelineAsync(Guid documentId)
+    {
+        _timelineLoading = _timeline is null || _timeline.DocumentId != documentId;
+        try
+        {
+            _timeline = await Graph.GetStagesAsync(documentId, _cts.Token);
+        }
+        catch (OperationCanceledException) when (_cts.IsCancellationRequested)
+        {
+        }
+        catch (HttpRequestException)
+        {
+            _timeline = null;
+        }
+        finally
+        {
+            _timelineLoading = false;
+        }
+    }
+
+    private async Task RefreshAsync()
+    {
+        try
+        {
+            _documents = await Knowledge.ListDocumentsAsync(_cts.Token);
+            HashSet<Guid> now =
+            [
+                .. _documents
+                    .Where(document => document.Status is "Pending" or "Processing")
+                    .Select(document => document.Id),
+            ];
+            bool finishedAny = _processing.Any(id => !now.Contains(id));
+            _processing = now;
+            if (finishedAny && OnGraphChanged.HasDelegate)
+            {
+                await OnGraphChanged.InvokeAsync();
+            }
+        }
+        catch (OperationCanceledException) when (_cts.IsCancellationRequested)
+        {
+        }
+        catch (Exception exception)
+        {
+            _failed = true;
+            _message = exception.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task PollLoopAsync()
+    {
+        try
+        {
+            while (!_cts.IsCancellationRequested)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(3), _cts.Token);
+                if (!_documents.Any(document => document.Status is "Pending" or "Processing"))
+                {
+                    continue;
+                }
+
+                await RefreshAsync();
+                if (_expandedId is Guid id)
+                {
+                    await LoadTimelineAsync(id);
+                }
+
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) when (_cts.IsCancellationRequested)
+        {
+        }
+    }
+
+    private static string StatusText(string status) => status switch
+    {
+        "Pending" => "در صف",
+        "Processing" => "در حال پردازش",
+        "Ready" => "آماده",
+        "ReadyWithoutEmbedding" => "آماده (واژگانی)",
+        "Failed" => "ناموفق",
+        _ => status,
+    };
+
+    private static string StatusClass(string status) => status switch
+    {
+        "Pending" => "bg-secondary",
+        "Processing" => "bg-info text-dark",
+        "Ready" => "bg-success",
+        "ReadyWithoutEmbedding" => "bg-success",
+        "Failed" => "bg-danger",
+        _ => "bg-light text-dark",
+    };
+
+    private static string StageLabel(int order, string fallback) => order switch
+    {
+        100 => "استخراجِ متن",
+        200 => "قطعه‌بندی",
+        300 => "embedding",
+        400 => "نهایی‌سازیِ سند",
+        500 => "استخراجِ گراف",
+        600 => "ادغام و همسان‌سازی",
+        700 => "ثبت در گراف",
+        800 => "تشخیصِ جامعه",
+        _ => fallback,
+    };
+
+    private static string StageIcon(string status) => status switch
+    {
+        "Completed" => "✓",
+        "Running" => "⏳",
+        "Skipped" => "–",
+        "Failed" => "✗",
+        _ => "•",
+    };
+
+    private static string StageIconClass(string status) => status switch
+    {
+        "Completed" => "done",
+        "Running" => "run",
+        "Skipped" => "skip",
+        "Failed" => "fail",
+        _ => string.Empty,
+    };
+
+    private static string FormatDuration(long ms) =>
+        ms < 1000 ? $"{ms}ms" : $"{ms / 1000d:0.#}s";
+
+    public void Dispose()
+    {
+        _cts.Cancel();
+        _cts.Dispose();
+    }
+}
