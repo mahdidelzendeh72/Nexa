@@ -19,6 +19,12 @@ public static class GraphRagEndpoints
 
         group.MapGet("/", GetGraphAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
+        group.MapGet("/nodes/{nodeId:guid}", GetNodeAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
+        group.MapGet("/edges/{edgeId:guid}", GetEdgeAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
+        group.MapGet("/communities/{communityId:guid}", GetCommunityAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/sync/status", GetSyncStatusAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/health", GetHealthAsync)
@@ -51,6 +57,118 @@ public static class GraphRagEndpoints
             .ToListAsync(cancellationToken);
 
         return Results.Ok(GraphSnapshotProjector.Project(nodes, edges, communities));
+    }
+
+    /// <summary>جزئیاتِ یک گره: برچسب/نوع/confidence، نام‌های مستعار، و شاهدها (provenance).</summary>
+    private static async Task<IResult> GetNodeAsync(
+        Guid nodeId,
+        ApplicationDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        GraphNode? node = await dbContext.GraphNodes
+            .AsNoTracking()
+            .FirstOrDefaultAsync(item => item.Id == nodeId, cancellationToken);
+        if (node is null)
+        {
+            return Results.NotFound();
+        }
+
+        List<GraphSourceLink> links = await dbContext.GraphSourceLinks
+            .AsNoTracking()
+            .Where(link =>
+                link.EntityKind == GraphEntityKind.Node && link.EntityId == nodeId)
+            .OrderBy(link => link.Id)
+            .ToListAsync(cancellationToken);
+
+        IReadOnlyDictionary<Guid, string> documentNames =
+            await DocumentNamesAsync(dbContext, links, cancellationToken);
+
+        return Results.Ok(GraphDetailProjector.ProjectNode(node, links, documentNames));
+    }
+
+    /// <summary>جزئیاتِ یک یال: نوع/وزن/confidence، برچسبِ دو سر، و شاهدها.</summary>
+    private static async Task<IResult> GetEdgeAsync(
+        Guid edgeId,
+        ApplicationDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        GraphEdge? edge = await dbContext.GraphEdges
+            .AsNoTracking()
+            .FirstOrDefaultAsync(item => item.Id == edgeId, cancellationToken);
+        if (edge is null)
+        {
+            return Results.NotFound();
+        }
+
+        Guid[] endpointIds = [edge.SourceNodeId, edge.TargetNodeId];
+        Dictionary<Guid, string> labels = await dbContext.GraphNodes
+            .AsNoTracking()
+            .Where(node => endpointIds.Contains(node.Id))
+            .ToDictionaryAsync(node => node.Id, node => node.Label, cancellationToken);
+
+        List<GraphSourceLink> links = await dbContext.GraphSourceLinks
+            .AsNoTracking()
+            .Where(link =>
+                link.EntityKind == GraphEntityKind.Edge && link.EntityId == edgeId)
+            .OrderBy(link => link.Id)
+            .ToListAsync(cancellationToken);
+
+        IReadOnlyDictionary<Guid, string> documentNames =
+            await DocumentNamesAsync(dbContext, links, cancellationToken);
+
+        return Results.Ok(GraphDetailProjector.ProjectEdge(
+            edge,
+            labels.GetValueOrDefault(edge.SourceNodeId),
+            labels.GetValueOrDefault(edge.TargetNodeId),
+            links,
+            documentNames));
+    }
+
+    /// <summary>جزئیاتِ یک جامعه: گزارشِ تولیدشده و فهرستِ اعضا.</summary>
+    private static async Task<IResult> GetCommunityAsync(
+        Guid communityId,
+        ApplicationDbContext dbContext,
+        CancellationToken cancellationToken)
+    {
+        GraphCommunity? community = await dbContext.GraphCommunities
+            .AsNoTracking()
+            .FirstOrDefaultAsync(item => item.Id == communityId, cancellationToken);
+        if (community is null)
+        {
+            return Results.NotFound();
+        }
+
+        Guid[] memberIds = [.. community.MemberNodeIds];
+        List<GraphNode> members = memberIds.Length == 0
+            ? []
+            : await dbContext.GraphNodes
+                .AsNoTracking()
+                .Where(node => memberIds.Contains(node.Id))
+                .ToListAsync(cancellationToken);
+
+        return Results.Ok(GraphDetailProjector.ProjectCommunity(community, members));
+    }
+
+    /// <summary>نامِ اسنادِ ارجاع‌شده در لینک‌ها را برای نمایش در شاهدها برمی‌گرداند.</summary>
+    private static async Task<IReadOnlyDictionary<Guid, string>> DocumentNamesAsync(
+        ApplicationDbContext dbContext,
+        IReadOnlyList<GraphSourceLink> links,
+        CancellationToken cancellationToken)
+    {
+        Guid[] documentIds = [.. links.Select(link => link.DocumentId).Distinct()];
+        if (documentIds.Length == 0)
+        {
+            return new Dictionary<Guid, string>();
+        }
+
+        return await dbContext.KnowledgeDocuments
+            .AsNoTracking()
+            .IgnoreQueryFilters()
+            .Where(document => documentIds.Contains(document.Id))
+            .ToDictionaryAsync(
+                document => document.Id,
+                document => document.FileName,
+                cancellationToken);
     }
 
     /// <summary>یک سند را به‌صورتِ دستی برای استخراجِ گراف در صف می‌گذارد.</summary>
