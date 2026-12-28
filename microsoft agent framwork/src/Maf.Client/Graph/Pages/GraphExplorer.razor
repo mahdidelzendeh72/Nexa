@@ -1,10 +1,18 @@
 @page "/graph"
 @attribute [Authorize(Roles = "KnowledgeReader,KnowledgeManager")]
+@implements IAsyncDisposable
 @inject GraphApiClient Graph
+@inject IJSRuntime JS
 
 <PageTitle>گراف دانش</PageTitle>
 
-<h1>گراف دانش</h1>
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h1 class="h4 mb-0">گراف دانش</h1>
+    @if (_snapshot is not null)
+    {
+        <small class="text-muted">@_snapshot.Nodes.Count گره · @_snapshot.Edges.Count یال · @_snapshot.Communities.Count جامعه</small>
+    }
+</div>
 
 @if (_loading)
 {
@@ -14,30 +22,95 @@ else if (!string.IsNullOrWhiteSpace(_error))
 {
     <div class="alert alert-danger">@_error</div>
 }
-else if (_snapshot is not null)
+else if (_snapshot is not null && _snapshot.Nodes.Count == 0)
 {
-    <div class="d-flex gap-3">
-        <div class="card"><div class="card-body"><div class="h4 mb-0">@_snapshot.Nodes.Count</div><small class="text-muted">گره</small></div></div>
-        <div class="card"><div class="card-body"><div class="h4 mb-0">@_snapshot.Edges.Count</div><small class="text-muted">یال</small></div></div>
-        <div class="card"><div class="card-body"><div class="h4 mb-0">@_snapshot.Communities.Count</div><small class="text-muted">جامعه</small></div></div>
-    </div>
+    <p class="text-muted">هنوز گرهی در گراف نیست؛ یک سند آپلود کنید تا پردازش شود.</p>
+}
+else
+{
+    <div class="d-flex gap-2" style="height: calc(100vh - 150px); min-height: 440px;">
+        <div class="card" style="width: 280px; flex: 0 0 280px; overflow:auto;">
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="text-muted small mb-1">نوعِ نمایش (رنگ‌بندی)</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="mode-comm" checked="@(_colorMode == "community")" @onchange="@(() => SetColorModeAsync("community"))" />
+                        <label class="form-check-label" for="mode-comm">بر اساسِ جامعه</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="mode-type" checked="@(_colorMode == "type")" @onchange="@(() => SetColorModeAsync("type"))" />
+                        <label class="form-check-label" for="mode-type">بر اساسِ نوعِ گره</label>
+                    </div>
+                </div>
 
-    @if (_snapshot.Nodes.Count == 0)
-    {
-        <p class="mt-3 text-muted">هنوز گرهی در گراف نیست؛ یک سند آپلود کنید تا پردازش شود.</p>
-    }
+                <div class="mb-3">
+                    <div class="text-muted small mb-1">چیدمان (layout)</div>
+                    <select class="form-select form-select-sm" @onchange="SetLayoutAsync">
+                        <option value="cose">cose (نیرو-محور)</option>
+                        <option value="concentric">concentric</option>
+                        <option value="breadthfirst">breadthfirst</option>
+                        <option value="circle">circle</option>
+                        <option value="grid">grid</option>
+                    </select>
+                    <button class="btn btn-sm btn-outline-secondary mt-2 w-100" @onclick="FitAsync">متناسب‌سازی نما</button>
+                </div>
+
+                <div>
+                    <div class="text-muted small mb-1">راهنما</div>
+                    @if (_colorMode == "community")
+                    {
+                        @if (_namedCommunities.Count == 0)
+                        {
+                            <div class="small text-muted">هر جامعه رنگی متفاوت دارد.</div>
+                        }
+                        else
+                        {
+                            @foreach ((string title, string color) in _namedCommunities)
+                            {
+                                <div class="small my-1"><span class="legend-dot" style="background:@color"></span>@title</div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        @foreach ((string type, string color) in _types)
+                        {
+                            <div class="small my-1"><span class="legend-dot" style="background:@color"></span>@type</div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="card flex-grow-1">
+            <div id="graph-canvas" style="width:100%; height:100%;"></div>
+        </div>
+    </div>
 }
 
+<style>
+    .legend-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:6px; vertical-align:middle; }
+</style>
+
 @code {
+    private const string CanvasId = "graph-canvas";
+
     private GraphSnapshot? _snapshot;
     private bool _loading = true;
     private string? _error;
+    private string _colorMode = "community";
+    private string _layout = "cose";
+    private bool _rendered;
+
+    private List<(string Title, string Color)> _namedCommunities = [];
+    private List<(string Type, string Color)> _types = [];
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
             _snapshot = await Graph.GetSnapshotAsync();
+            BuildLegend();
         }
         catch (HttpRequestException exception)
         {
@@ -46,6 +119,92 @@ else if (_snapshot is not null)
         finally
         {
             _loading = false;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_rendered || _snapshot is null || _snapshot.Nodes.Count == 0)
+        {
+            return;
+        }
+
+        _rendered = true;
+        await RenderGraphAsync();
+    }
+
+    private async Task RenderGraphAsync()
+    {
+        var nodes = _snapshot!.Nodes.Select(node => new
+        {
+            id = node.Id,
+            label = node.Label,
+            commColor = node.CommunityId is Guid community
+                ? GraphPalette.ForKey(community.ToString())
+                : GraphPalette.Fallback,
+            typeColor = GraphPalette.ForKey(node.Type),
+        });
+        var edges = _snapshot.Edges.Select(edge => new
+        {
+            id = edge.Id,
+            source = edge.Source,
+            target = edge.Target,
+            label = edge.Type,
+        });
+
+        await JS.InvokeVoidAsync("mafGraph.render", CanvasId, nodes, edges, _colorMode, _layout);
+    }
+
+    private async Task SetColorModeAsync(string mode)
+    {
+        _colorMode = mode;
+        BuildLegend();
+        await JS.InvokeVoidAsync("mafGraph.setColorMode", CanvasId, mode);
+    }
+
+    private async Task SetLayoutAsync(ChangeEventArgs args)
+    {
+        _layout = args.Value?.ToString() ?? "cose";
+        await JS.InvokeVoidAsync("mafGraph.setLayout", CanvasId, _layout);
+    }
+
+    private async Task FitAsync() =>
+        await JS.InvokeVoidAsync("mafGraph.fit", CanvasId);
+
+    private void BuildLegend()
+    {
+        if (_snapshot is null)
+        {
+            return;
+        }
+
+        _namedCommunities =
+        [
+            .. _snapshot.Communities
+                .Where(community => !string.IsNullOrWhiteSpace(community.Title))
+                .Select(community => (
+                    community.Title!,
+                    GraphPalette.ForKey(community.Id.ToString()))),
+        ];
+
+        _types =
+        [
+            .. _snapshot.Nodes
+                .Select(node => node.Type)
+                .Distinct()
+                .OrderBy(type => type, StringComparer.OrdinalIgnoreCase)
+                .Select(type => (type, GraphPalette.ForKey(type))),
+        ];
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("mafGraph.destroy", CanvasId);
+        }
+        catch (JSDisconnectedException)
+        {
         }
     }
 }
