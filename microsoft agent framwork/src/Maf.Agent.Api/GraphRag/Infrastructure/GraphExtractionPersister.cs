@@ -23,6 +23,12 @@ public sealed class GraphExtractionPersister(
 
     public int EdgeCount => _edges.Count;
 
+    public void Reset()
+    {
+        _nodes.Clear();
+        _edges.Clear();
+    }
+
     public async Task PersistChunkAsync(
         Guid documentId,
         long chunkId,

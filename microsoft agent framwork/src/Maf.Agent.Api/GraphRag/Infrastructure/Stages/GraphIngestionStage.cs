@@ -86,44 +86,114 @@ internal sealed class GraphIngestionStage(
         ingestion.StartProcessing(timeProvider.GetUtcNow());
         await dbContext.SaveChangesAsync(cancellationToken);
 
+        bool extractedAny = false;
+        List<int> failedOrdinals = [];
+        long tokenUsage = 0;
+
         try
         {
-            // استخراجِ هر chunk با LLM و ثبتِ گره/یال/منشأ از طریقِ persister. گره‌ها و یال‌ها
-            // در همان DbContext ردیابی می‌شوند و در SaveChanges نهایی به‌صورت اتمی (کنارِ Outbox
-            // و وضعیتِ ingestion) ذخیره می‌شوند.
-            long tokenUsage = 0;
-
+            // هر chunk به‌صورتِ مستقل استخراج و بلافاصله ذخیره می‌شود؛ شکستِ یک chunk کلِ
+            // سند را بی‌اثر نمی‌کند و کارِ chunkهای موفق ماندگار می‌ماند. در اجرای مجدد،
+            // chunkهایی که قبلاً ثبت شده‌اند (از روی GraphSourceLink با همان hash) رد می‌شوند.
             if (extractor.IsEnabled)
             {
                 foreach (GraphIngestionChunk chunk in chunks)
                 {
-                    GraphExtractionResult extraction =
-                        await extractor.ExtractAsync(chunk.Content, cancellationToken);
-                    tokenUsage += extraction.Tokens;
+                    cancellationToken.ThrowIfCancellationRequested();
 
-                    await persister.PersistChunkAsync(
-                        documentId,
-                        chunk.Id,
-                        ComputeChunkHash(chunk.NormalizedContent),
-                        extraction,
+                    string chunkHash = ComputeChunkHash(chunk.NormalizedContent);
+                    bool alreadyPersisted = await dbContext.GraphSourceLinks.AnyAsync(
+                        link => link.DocumentId == documentId &&
+                            link.ChunkId == chunk.Id &&
+                            link.SourceHash == chunkHash,
                         cancellationToken);
+                    if (alreadyPersisted)
+                    {
+                        // این chunk در اجرای قبلی ثبت شده؛ دوباره LLM صدا نمی‌زنیم.
+                        extractedAny = true;
+                        continue;
+                    }
+
+                    try
+                    {
+                        GraphExtractionResult extraction =
+                            await extractor.ExtractAsync(chunk.Content, cancellationToken);
+                        tokenUsage += extraction.Tokens;
+
+                        await persister.PersistChunkAsync(
+                            documentId,
+                            chunk.Id,
+                            chunkHash,
+                            extraction,
+                            cancellationToken);
+                        await dbContext.SaveChangesAsync(cancellationToken);
+                        extractedAny = true;
+                    }
+                    catch (Exception chunkException) when (
+                        chunkException is not OperationCanceledException ||
+                        !cancellationToken.IsCancellationRequested)
+                    {
+                        failedOrdinals.Add(chunk.Ordinal);
+                        logger.LogWarning(
+                            chunkException,
+                            "Graph extraction failed for chunk {Ordinal} of document {DocumentId}; continuing with the remaining chunks.",
+                            chunk.Ordinal,
+                            documentId);
+
+                        // تغییراتِ نیمه‌کارهٔ همین chunk را دور بریز و cacheِ resolve را ریست کن
+                        // تا chunkهای بعدی از یک حالتِ پاک و از دیتابیس resolve کنند.
+                        if (dbContext.ChangeTracker.HasChanges())
+                        {
+                            dbContext.ChangeTracker.Clear();
+                            persister.Reset();
+                        }
+                    }
                 }
             }
 
-            ingestion.Complete(
-                contentHash,
-                tokenUsage,
-                persister.NodeCount,
-                persister.EdgeCount,
-                timeProvider.GetUtcNow());
-            await dbContext.SaveChangesAsync(cancellationToken);
+            // شمارشِ نهایی را از دیتابیس می‌خوانیم (resume-safe): تعدادِ گره/یالِ متمایزی که
+            // این سند برایشان شاهد (GraphSourceLink) دارد — شاملِ chunkهای اجرای قبلی.
+            int nodeCount = await CountDistinctEntitiesAsync(
+                documentId, GraphEntityKind.Node, cancellationToken);
+            int edgeCount = await CountDistinctEntitiesAsync(
+                documentId, GraphEntityKind.Edge, cancellationToken);
 
-            logger.LogInformation(
-                "Graph ingestion for document {DocumentId} completed: {Nodes} nodes, {Edges} edges, {Tokens} tokens.",
-                documentId,
-                persister.NodeCount,
-                persister.EdgeCount,
-                tokenUsage);
+            dbContext.ChangeTracker.Clear();
+            GraphDocumentIngestion current = await dbContext.GraphDocumentIngestions
+                .SingleAsync(item => item.DocumentId == documentId, cancellationToken);
+
+            if (current.Status == GraphIngestionStatus.Processing)
+            {
+                if (failedOrdinals.Count == 0)
+                {
+                    current.Complete(
+                        contentHash,
+                        tokenUsage,
+                        nodeCount,
+                        edgeCount,
+                        timeProvider.GetUtcNow());
+                    logger.LogInformation(
+                        "Graph ingestion for document {DocumentId} completed: {Nodes} nodes, {Edges} edges, {Tokens} tokens.",
+                        documentId,
+                        nodeCount,
+                        edgeCount,
+                        tokenUsage);
+                }
+                else
+                {
+                    current.Fail(
+                        $"استخراجِ {failedOrdinals.Count} چانک ناموفق ماند (ترتیب‌ها: {string.Join(", ", failedOrdinals)}). چانک‌های موفق ذخیره شدند؛ در پردازشِ مجدد ادامه می‌یابد.",
+                        timeProvider.GetUtcNow());
+                    logger.LogWarning(
+                        "Graph ingestion for document {DocumentId} finished with {Failed} failed chunk(s); {Nodes} nodes, {Edges} edges persisted so far.",
+                        documentId,
+                        failedOrdinals.Count,
+                        nodeCount,
+                        edgeCount);
+                }
+
+                await dbContext.SaveChangesAsync(cancellationToken);
+            }
         }
         catch (Exception exception) when (
             exception is not OperationCanceledException ||
@@ -131,7 +201,7 @@ internal sealed class GraphIngestionStage(
         {
             logger.LogWarning(
                 exception,
-                "Graph ingestion failed for document {DocumentId}; the document remains ready.",
+                "Graph ingestion failed unexpectedly for document {DocumentId}; the document remains ready.",
                 documentId);
 
             dbContext.ChangeTracker.Clear();
@@ -144,12 +214,26 @@ internal sealed class GraphIngestionStage(
             }
         }
 
-        // مرحله کارِ استخراج را انجام داد (حتی اگر داخلش مهار شده باشد)؛ شکستِ گرافِ خودِ
-        // سند در GraphDocumentIngestion ثبت می‌شود، نه به‌عنوانِ شکستِ مرحله در pipeline.
-        // نشانه بگذار تا مرحلهٔ dedup فقط وقتی اجرا شود که استخراجِ تازه‌ای رخ داده باشد.
-        context.Set(new GraphExtractionPerformed());
+        // مرحله کارِ استخراج را انجام داد (حتی اگر chunkهایی مهار شده باشند)؛ شکستِ گرافِ
+        // خودِ سند در GraphDocumentIngestion ثبت می‌شود، نه به‌عنوانِ شکستِ مرحله در pipeline.
+        // نشانه فقط وقتی گذاشته می‌شود که استخراجِ تازه‌ای رخ داده باشد تا dedup بیهوده LLM نزند.
+        if (extractedAny)
+        {
+            context.Set(new GraphExtractionPerformed());
+        }
+
         return IngestionStageOutcome.Worked;
     }
+
+    private Task<int> CountDistinctEntitiesAsync(
+        Guid documentId,
+        GraphEntityKind entityKind,
+        CancellationToken cancellationToken) =>
+        dbContext.GraphSourceLinks
+            .Where(link => link.DocumentId == documentId && link.EntityKind == entityKind)
+            .Select(link => link.EntityId)
+            .Distinct()
+            .CountAsync(cancellationToken);
 
     private static string ComputeHash(IReadOnlyList<GraphIngestionChunk> chunks)
     {

@@ -59,4 +59,11 @@ public interface IGraphExtractionPersister
         string sourceHash,
         GraphExtractionResult extraction,
         CancellationToken cancellationToken);
+
+    /// <summary>
+    /// حافظهٔ resolveِ درون‌سندی (گره/یالِ دیده‌شده) را پاک می‌کند. پس از هر
+    /// <c>ChangeTracker.Clear()</c> باید صدا زده شود تا ارجاع‌های detached‌شده کنار
+    /// بروند و چانک‌های بعدی دوباره از دیتابیس resolve کنند.
+    /// </summary>
+    void Reset();
 }
