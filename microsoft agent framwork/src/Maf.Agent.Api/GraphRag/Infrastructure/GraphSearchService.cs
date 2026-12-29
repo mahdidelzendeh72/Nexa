@@ -50,10 +50,10 @@ public sealed class GraphSearchService(
                 await SemanticAsync(query, limit, context, citations, cancellationToken);
                 break;
             case GraphSearchMode.Global:
-                await GlobalAsync(query, maxCommunities: null, context, cancellationToken);
+                await GlobalAsync(query, maxCommunities: null, context, citations, cancellationToken);
                 break;
             case GraphSearchMode.Hybrid:
-                await GlobalAsync(query, TopCommunitiesForHybrid, context, cancellationToken);
+                await GlobalAsync(query, TopCommunitiesForHybrid, context, citations, cancellationToken);
                 await LocalAsync(query, limit, context, citations, cancellationToken);
                 await SemanticAsync(query, limit, context, citations, cancellationToken);
                 break;
@@ -186,14 +186,16 @@ public sealed class GraphSearchService(
     }
 
     /// <summary>
-    /// جوامع‌محور: فقط عنوان و خلاصهٔ جوامع را به context می‌افزاید (بدونِ چانک و بدونِ
-    /// citation). در Hybrid فقط <paramref name="maxCommunities"/> جامعهٔ برتر لحاظ می‌شود؛
-    /// در Global خالص (<paramref name="maxCommunities"/> = null) همهٔ جوامع تا سقفِ context.
+    /// جوامع‌محور: عنوان و خلاصهٔ جوامع را به context می‌افزاید و همان جوامع را به
+    /// citation اضافه می‌کند (بدونِ چانک). در Hybrid فقط <paramref name="maxCommunities"/>
+    /// جامعهٔ برتر لحاظ می‌شود؛ در Global خالص (<paramref name="maxCommunities"/> = null)
+    /// همهٔ جوامع تا سقفِ context.
     /// </summary>
     private async Task GlobalAsync(
         string query,
         int? maxCommunities,
         StringBuilder context,
+        CitationCollector citations,
         CancellationToken cancellationToken)
     {
         _cap = context.Length + MaxContextLength;
@@ -225,8 +227,15 @@ public sealed class GraphSearchService(
         context.AppendLine("## جوامع");
         foreach (GraphCommunity community in ordered)
         {
+            if (context.Length >= _cap)
+            {
+                return;
+            }
+
             string title = community.Report?.Title ?? "جامعه";
-            if (!AppendSnippet(context, $"جامعه: {title}", community.Report?.Summary ?? string.Empty))
+            bool more = AppendSnippet(context, $"جامعه: {title}", community.Report?.Summary ?? string.Empty);
+            citations.AddCommunity(community.Id, title);
+            if (!more)
             {
                 return;
             }
@@ -355,6 +364,7 @@ public sealed class GraphSearchService(
         private readonly Dictionary<Guid, GraphNodeCitation> _nodes = [];
         private readonly Dictionary<long, GraphChunkCitation> _chunks = [];
         private readonly Dictionary<Guid, GraphDocumentCitation> _documents = [];
+        private readonly Dictionary<Guid, GraphCommunityCitation> _communities = [];
 
         public void AddNode(Guid id, string label) =>
             _nodes.TryAdd(id, new GraphNodeCitation(id, label));
@@ -365,7 +375,14 @@ public sealed class GraphSearchService(
         public void AddDocument(Guid id, string name) =>
             _documents.TryAdd(id, new GraphDocumentCitation(id, name));
 
+        public void AddCommunity(Guid id, string title) =>
+            _communities.TryAdd(id, new GraphCommunityCitation(id, title));
+
         public GraphSearchCitations Build() =>
-            new([.. _nodes.Values], [.. _chunks.Values], [.. _documents.Values]);
+            new(
+                [.. _nodes.Values],
+                [.. _chunks.Values],
+                [.. _documents.Values],
+                [.. _communities.Values]);
     }
 }

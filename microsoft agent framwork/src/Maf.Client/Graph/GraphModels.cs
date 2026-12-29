@@ -79,3 +79,24 @@ public sealed record StageRunView(
 public sealed record DocumentStageTimelineView(
     Guid DocumentId,
     IReadOnlyList<StageRunView> Stages);
+
+// --- جست‌وجوی گراف ---
+
+public sealed record GraphNodeCitation(Guid Id, string Label);
+
+public sealed record GraphChunkCitation(long ChunkId, Guid DocumentId);
+
+public sealed record GraphDocumentCitation(Guid Id, string Name);
+
+public sealed record GraphCommunityCitation(Guid Id, string Title);
+
+public sealed record GraphSearchCitations(
+    IReadOnlyList<GraphNodeCitation> Nodes,
+    IReadOnlyList<GraphChunkCitation> Chunks,
+    IReadOnlyList<GraphDocumentCitation> Documents,
+    IReadOnlyList<GraphCommunityCitation> Communities);
+
+public sealed record GraphSearchResultView(
+    string Query,
+    string Context,
+    GraphSearchCitations Citations);

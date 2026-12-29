@@ -2,6 +2,8 @@ using System.Net.Http.Json;
 
 namespace Maf.Client.Graph;
 
+public sealed record GraphSearchRequest(string Question, string Mode, int Limit);
+
 public sealed class GraphApiClient(IHttpClientFactory httpClientFactory)
 {
     private HttpClient Client => httpClientFactory.CreateClient("Backend");
@@ -32,6 +34,21 @@ public sealed class GraphApiClient(IHttpClientFactory httpClientFactory)
         Client.GetFromJsonAsync<GraphCommunityDetailView>(
             $"api/graph/communities/{communityId}",
             cancellationToken);
+
+    /// <summary>جست‌وجو روی گراف؛ رشتهٔ context + citation (برای glow) را برمی‌گرداند.</summary>
+    public async Task<GraphSearchResultView?> SearchAsync(
+        string question,
+        string mode,
+        int limit = 10,
+        CancellationToken cancellationToken = default)
+    {
+        using HttpResponseMessage response = await Client.PostAsJsonAsync(
+            "api/graph/search",
+            new GraphSearchRequest(question, mode, limit),
+            cancellationToken);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<GraphSearchResultView>(cancellationToken);
+    }
 
     /// <summary>تایم‌لاینِ مراحلِ ingestionِ یک سند (برای polling).</summary>
     public Task<DocumentStageTimelineView?> GetStagesAsync(

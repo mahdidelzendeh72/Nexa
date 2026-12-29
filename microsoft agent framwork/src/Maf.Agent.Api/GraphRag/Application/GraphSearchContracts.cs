@@ -9,7 +9,7 @@ public enum GraphSearchMode
     /// <summary>معنایی: embeddingِ سؤال و نزدیک‌ترین چانکِ اسناد.</summary>
     Semantic,
 
-    /// <summary>جامعه‌محور: عنوان/توضیحِ جوامعِ برتر + چانکِ اسنادِ پُردرجه‌ترین گرهِ هر جامعه.</summary>
+    /// <summary>جامعه‌محور: عنوان و توضیحِ جوامع.</summary>
     Global,
 
     /// <summary>ترکیبی: ۳ جامعهٔ بزرگ + چانکِ گره‌های برتر + چانکِ معنایی.</summary>
@@ -25,11 +25,15 @@ public sealed record GraphChunkCitation(long ChunkId, Guid DocumentId);
 /// <summary>سندِ ارجاع‌شده در پاسخ به‌همراه نامش.</summary>
 public sealed record GraphDocumentCitation(Guid Id, string Name);
 
-/// <summary>ارجاع‌های پاسخ به گراف: گره‌ها، چانک‌ها و اسناد.</summary>
+/// <summary>جامعهٔ ارجاع‌شده در جست‌وجوی جامعه‌محور.</summary>
+public sealed record GraphCommunityCitation(Guid Id, string Title);
+
+/// <summary>ارجاع‌های پاسخ به گراف: گره‌ها، چانک‌ها، اسناد و جوامع.</summary>
 public sealed record GraphSearchCitations(
     IReadOnlyList<GraphNodeCitation> Nodes,
     IReadOnlyList<GraphChunkCitation> Chunks,
-    IReadOnlyList<GraphDocumentCitation> Documents);
+    IReadOnlyList<GraphDocumentCitation> Documents,
+    IReadOnlyList<GraphCommunityCitation> Communities);
 
 /// <summary>
 /// نتیجهٔ جست‌وجوی گراف: یک رشتهٔ <see cref="Context"/> (برای دادن به مدل یا نمایش) و

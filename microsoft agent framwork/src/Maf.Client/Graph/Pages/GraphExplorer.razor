@@ -113,6 +113,74 @@ else if (_snapshot is not null)
                     @_snapshot.Nodes.Count گره · @_snapshot.Edges.Count یال · @_snapshot.Communities.Count جامعه
                 </div>
             </div>
+
+            <div class="graph-search">
+                <div class="graph-search-bar">
+                    <input class="form-control form-control-sm" placeholder="جست‌وجو روی گراف..."
+                           @bind="_searchQuery" @bind:event="oninput" @onkeydown="OnSearchKeyDown" />
+                    <select class="form-select form-select-sm" @bind="_searchMode" title="نوعِ جست‌وجو">
+                        <option value="Hybrid">ترکیبی</option>
+                        <option value="Local">محلی</option>
+                        <option value="Semantic">معنایی</option>
+                        <option value="Global">جامعه‌محور</option>
+                    </select>
+                    <button class="btn btn-sm btn-primary" @onclick="RunSearchAsync" disabled="@_searching">
+                        جست‌وجو
+                    </button>
+                    @if (_searchResult is not null || _searching)
+                    {
+                        <button class="btn btn-sm btn-light border" @onclick="ClearSearchAsync" title="پاک‌کردن">✕</button>
+                    }
+                </div>
+                @if (_searching)
+                {
+                    <div class="graph-search-info small text-muted" @key="_searchEpoch">در حال جست‌وجو...</div>
+                }
+                else if (_searchResult is not null)
+                {
+                    <div class="graph-search-info" @key="_searchEpoch">
+                        @if (_searchResult.Citations.Communities.Count > 0)
+                        {
+                            <div class="small text-muted mb-1">جوامع (@_searchResult.Citations.Communities.Count)</div>
+                            <div class="mb-1">
+                                @foreach (GraphCommunityCitation community in _searchResult.Citations.Communities)
+                                {
+                                    <span class="chip chip-link" @onclick="@(() => OpenCommunityAsync(community.Id))">@community.Title</span>
+                                }
+                            </div>
+                        }
+                        @if (_searchResult.Citations.Nodes.Count > 0)
+                        {
+                            <div class="small text-muted mb-1">گره‌های مرتبط (@_searchResult.Citations.Nodes.Count)</div>
+                            <div class="mb-1">
+                                @foreach (GraphNodeCitation node in _searchResult.Citations.Nodes)
+                                {
+                                    <span class="chip chip-link" @onclick="@(() => OnNodeTapped(node.Id.ToString()))">@node.Label</span>
+                                }
+                            </div>
+                        }
+                        else if (_searchResult.Citations.Communities.Count == 0)
+                        {
+                            <span class="small text-muted">موردی برای این جست‌وجو یافت نشد.</span>
+                        }
+                        @if (_searchResult.Citations.Documents.Count > 0)
+                        {
+                            <div class="small text-muted mb-1">اسناد (@_searchResult.Citations.Documents.Count)</div>
+                            <div>
+                                @foreach (GraphDocumentCitation document in _searchResult.Citations.Documents)
+                                {
+                                    <span class="chip">@document.Name</span>
+                                }
+                            </div>
+                        }
+                        @if (_searchResult.Citations.Chunks.Count > 0)
+                        {
+                            <div class="small text-muted mt-1">@_searchResult.Citations.Chunks.Count چانکِ ارجاع‌شده</div>
+                        }
+                    </div>
+                }
+            </div>
+
             <div id="graph-canvas" style="width:100%; height:100%;"></div>
 
             @if (_selectedKind != SelectionKind.None)
@@ -220,7 +288,11 @@ else if (_snapshot is not null)
     .evidence { background:#f6f8fa; border:1px solid #eceff3; border-radius:5px; padding:5px 7px; margin:4px 0; font-size:11px; }
     .evidence .src { color:#2f6df0; font-size:10px; }
     .graph-wrap { position:relative; }
-    .graph-overlay { position:absolute; top:8px; inset-inline-start:8px; z-index:10; display:flex; gap:6px; align-items:center; }
+    .graph-overlay { position:absolute; bottom:8px; inset-inline-start:8px; z-index:10; display:flex; gap:6px; align-items:center; }
+    .graph-search { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:15; width:min(560px, calc(100% - 24px)); }
+    .graph-search-bar { display:flex; gap:6px; align-items:center; background:rgba(255,255,255,.96); border:1px solid #e0e4e9; border-radius:8px; padding:6px 8px; box-shadow:0 2px 12px rgba(0,0,0,.1); }
+    .graph-search-bar .form-select { width:auto; flex:0 0 auto; }
+    .graph-search-info { margin-top:6px; background:rgba(255,255,255,.98); border:1px solid #e0e4e9; border-radius:8px; padding:7px 10px; direction:rtl; max-height:170px; overflow:auto; box-shadow:0 2px 12px rgba(0,0,0,.1); }
     .graph-settings { display:flex; gap:6px; align-items:center; background:rgba(255,255,255,.9); border:1px solid #e0e4e9; border-radius:6px; padding:5px 7px; }
     .graph-settings .form-select { width:auto; }
     .graph-summary { direction:rtl; background:rgba(255,255,255,.9); border:1px solid #e0e4e9; border-radius:6px; padding:5px 8px; font-size:11px; color:#6a7382; white-space:nowrap; }
@@ -250,6 +322,12 @@ else if (_snapshot is not null)
     private Dictionary<Guid, GraphNodeView> _nodeById = [];
     private Dictionary<Guid, string> _communityColors = [];
     private HashSet<string> _activeKeys = [];
+
+    private string _searchQuery = string.Empty;
+    private string _searchMode = "Hybrid";
+    private bool _searching;
+    private GraphSearchResultView? _searchResult;
+    private int _searchEpoch;
 
     private SelectionKind _selectedKind = SelectionKind.None;
     private bool _detailLoading;
@@ -466,6 +544,107 @@ else if (_snapshot is not null)
         _communityDetail = null;
         _selectedNodeCommunity = null;
         _selectedType = null;
+    }
+
+    private async Task OnSearchKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await RunSearchAsync();
+        }
+    }
+
+    private async Task RunSearchAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_searchQuery))
+        {
+            return;
+        }
+
+        int epoch = ++_searchEpoch;
+        _searching = true;
+        _searchResult = null;
+        await InvokeAsync(StateHasChanged);
+        await Task.Yield();
+
+        // glow و فیلترِ جست‌وجوی قبلی همین ابتدا پاک می‌شود.
+        await JS.InvokeVoidAsync("mafGraph.clearHighlight", CanvasId);
+        await RestoreLegendAsync();
+
+        GraphSearchResultView? result = null;
+        try
+        {
+            result = await Graph.SearchAsync(_searchQuery.Trim(), _searchMode);
+        }
+        catch (HttpRequestException)
+        {
+            result = null;
+        }
+
+        if (epoch != _searchEpoch)
+        {
+            return;
+        }
+
+        _searchResult = result;
+        _searching = false;
+
+        if (_searchResult is not null)
+        {
+            if (string.Equals(_searchMode, "Global", StringComparison.OrdinalIgnoreCase))
+            {
+                await FocusCommunitiesAsync(_searchResult.Citations.Communities ?? []);
+            }
+            else
+            {
+                Guid[] ids = [.. (_searchResult.Citations.Nodes ?? []).Select(node => node.Id)];
+                await JS.InvokeVoidAsync("mafGraph.highlight", CanvasId, ids);
+            }
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task ClearSearchAsync()
+    {
+        _searchEpoch++;
+        _searching = false;
+        _searchResult = null;
+        _searchQuery = string.Empty;
+        await JS.InvokeVoidAsync("mafGraph.clearHighlight", CanvasId);
+        await RestoreLegendAsync();
+        StateHasChanged();
+    }
+
+    private async Task RestoreLegendAsync()
+    {
+        _activeKeys = [.. CurrentLegendKeys()];
+        await PushInactiveGroupsAsync();
+    }
+
+    /// <summary>
+    /// در جست‌وجوی جامعه‌محور، رنگ‌بندی را روی جامعه می‌گذارد و در راهنما فقط جوامعِ
+    /// برگشتی را تیک‌خورده نگه می‌دارد تا بقیه در گراف خاکستری شوند.
+    /// </summary>
+    private async Task FocusCommunitiesAsync(IReadOnlyList<GraphCommunityCitation> communities)
+    {
+        if (_colorMode != "community")
+        {
+            _colorMode = "community";
+            BuildLegend();
+            await JS.InvokeVoidAsync("mafGraph.setColorMode", CanvasId, "community");
+        }
+
+        HashSet<string> selected = [.. communities.Select(community => community.Id.ToString())];
+        _activeKeys = [.. CurrentLegendKeys().Where(selected.Contains)];
+
+        string[] inactive =
+        [
+            .. _snapshot!.Communities
+                .Select(community => community.Id.ToString())
+                .Where(id => !selected.Contains(id)),
+        ];
+        await JS.InvokeVoidAsync("mafGraph.setInactiveGroups", CanvasId, inactive);
     }
 
     private async Task SetColorModeAsync(string mode)

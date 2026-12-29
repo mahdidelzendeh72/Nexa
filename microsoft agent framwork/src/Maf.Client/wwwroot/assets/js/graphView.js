@@ -5,6 +5,32 @@ window.mafGraph = (function () {
     const states = {};
     const GRAY = "#d2d7de";
     let miniInstance = null;
+    let pulseTimer = null;
+
+    function stopPulse(cy) {
+        if (pulseTimer) {
+            clearInterval(pulseTimer);
+            pulseTimer = null;
+        }
+        if (cy) {
+            cy.nodes().stop(true, false);
+        }
+    }
+
+    // یک هالهٔ تپنده (glow) روی گره‌های هدف با overlay ایجاد می‌کند.
+    function startPulse(cy, targets) {
+        stopPulse(cy);
+        if (!targets || targets.length === 0) {
+            return;
+        }
+        let grow = true;
+        pulseTimer = setInterval(function () {
+            targets.animate(
+                { style: { "overlay-padding": grow ? 12 : 4, "overlay-opacity": grow ? 0.45 : 0.22 } },
+                { duration: 600 });
+            grow = !grow;
+        }, 650);
+    }
 
     // اندازهٔ گره بر اساسِ درجه (تعداد یال‌های متصل): گره‌های پرارتباط‌تر بزرگ‌تر.
     function nodeSize(ele) {
@@ -92,6 +118,7 @@ window.mafGraph = (function () {
                 return;
             }
 
+            stopPulse(instances[containerId]);
             if (instances[containerId]) {
                 instances[containerId].destroy();
                 delete instances[containerId];
@@ -139,6 +166,51 @@ window.mafGraph = (function () {
             states[containerId] = { mode: colorMode, inactive: new Set() };
         },
 
+        // گره‌های داده‌شده را با glowِ تپنده پررنگ و بقیه را کم‌رنگ می‌کند (نتیجهٔ جست‌وجو).
+        highlight: function (containerId, ids) {
+            const cy = instances[containerId];
+            if (!cy) {
+                return;
+            }
+            // glow قبلی را کامل پاک می‌کند تا جست‌وجوی جدید روی بقایای قبلی ننشیند.
+            this.clearHighlight(containerId);
+            const set = new Set((ids || []).map(function (id) { return String(id).toLowerCase(); }));
+            cy.batch(function () {
+                cy.nodes().forEach(function (n) {
+                    const on = set.has(String(n.id()).toLowerCase());
+                    n.style("opacity", on ? 1 : 0.12);
+                    n.style("text-opacity", on ? 1 : 0.08);
+                    if (on) {
+                        n.style({ "overlay-color": "#ffb300", "overlay-opacity": 0.3, "overlay-padding": 6 });
+                    } else {
+                        n.removeStyle("overlay-color overlay-opacity overlay-padding");
+                    }
+                });
+                cy.edges().forEach(function (e) {
+                    const on = set.has(String(e.source().id()).toLowerCase())
+                        && set.has(String(e.target().id()).toLowerCase());
+                    e.style("opacity", on ? 0.9 : 0.05);
+                });
+            });
+            startPulse(cy, cy.nodes().filter(function (n) {
+                return set.has(String(n.id()).toLowerCase());
+            }));
+        },
+
+        // همهٔ گره‌ها/یال‌ها را به حالتِ عادی برمی‌گرداند و glow را متوقف می‌کند.
+        clearHighlight: function (containerId) {
+            const cy = instances[containerId];
+            if (!cy) {
+                return;
+            }
+            stopPulse(cy);
+            cy.batch(function () {
+                cy.nodes().removeStyle("opacity text-opacity overlay-color overlay-opacity overlay-padding");
+                cy.edges().removeStyle("opacity");
+            });
+            recolor(containerId);
+        },
+
         setColorMode: function (containerId, mode) {
             const state = states[containerId];
             if (state) {
@@ -172,6 +244,7 @@ window.mafGraph = (function () {
         },
 
         destroy: function (containerId) {
+            stopPulse(instances[containerId]);
             const cy = instances[containerId];
             if (cy) {
                 cy.destroy();
