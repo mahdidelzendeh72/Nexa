@@ -125,6 +125,7 @@ public static class GraphRagFeature
             provider.GetRequiredService<IOptions<GraphRagExtractionOptions>>(),
             provider.GetRequiredService<ILogger<StructuredGraphEntityExtractor>>()));
         services.AddScoped<IGraphExtractionPersister, GraphExtractionPersister>();
+        services.AddScoped<IGraphSearchService, GraphSearchService>();
         services.AddScoped<IGraphDuplicateAdjudicator>(provider => new LlmGraphDuplicateAdjudicator(
             provider.GetRequiredService<GraphRagChatClientProvider>().Client,
             provider.GetRequiredService<ILogger<LlmGraphDuplicateAdjudicator>>()));

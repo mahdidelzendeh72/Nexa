@@ -25,6 +25,8 @@ public static class GraphRagEndpoints
             .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/communities/{communityId:guid}", GetCommunityAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
+        group.MapPost("/search", SearchAsync)
+            .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/sync/status", GetSyncStatusAsync)
             .RequireAuthorization(GraphRagPolicies.Read);
         group.MapGet("/health", GetHealthAsync)
@@ -148,6 +150,35 @@ public static class GraphRagEndpoints
 
         return Results.Ok(GraphDetailProjector.ProjectCommunity(community, members));
     }
+
+    /// <summary>
+    /// جست‌وجوی گراف (Local/Semantic/Global/Hybrid). contextِ مرتبط + citation به گراف
+    /// را برمی‌گرداند؛ تولیدِ پاسخِ زبانی بعداً در لایهٔ چت انجام می‌شود.
+    /// </summary>
+    private static async Task<IResult> SearchAsync(
+        GraphSearchRequest request,
+        IGraphSearchService search,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(request.Question))
+        {
+            return Results.BadRequest(new { error = "پرسش نمی‌تواند خالی باشد." });
+        }
+
+        GraphSearchMode mode = Enum.TryParse(request.Mode, ignoreCase: true, out GraphSearchMode parsed)
+            ? parsed
+            : GraphSearchMode.Hybrid;
+
+        GraphSearchResult result = await search.SearchAsync(
+            request.Question,
+            mode,
+            request.Limit ?? 10,
+            cancellationToken);
+
+        return Results.Ok(result);
+    }
+
+    private sealed record GraphSearchRequest(string Question, string? Mode, int? Limit);
 
     /// <summary>نامِ اسنادِ ارجاع‌شده در لینک‌ها را برای نمایش در شاهدها برمی‌گرداند.</summary>
     private static async Task<IReadOnlyDictionary<Guid, string>> DocumentNamesAsync(
