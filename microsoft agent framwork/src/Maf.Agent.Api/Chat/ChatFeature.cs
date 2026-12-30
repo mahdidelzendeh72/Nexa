@@ -6,6 +6,7 @@ using Maf.Agent.Api.Chat.Infrastructure.ContextProviders;
 using Maf.Agent.Api.Chat.Infrastructure.History;
 using Maf.Agent.Api.Chat.Infrastructure.Ledgers;
 using Maf.Agent.Api.Chat.Infrastructure.Middleware;
+using Maf.Agent.Api.GraphRag.Application;
 using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
 using Microsoft.Extensions.AI;
@@ -63,12 +64,19 @@ public static class ChatFeature
         ChatToolContextProvider tools = app.Services.GetRequiredService<ChatToolContextProvider>();
         ChatTurnRecorder recorder = app.Services.GetRequiredService<ChatTurnRecorder>();
         ToolCallMiddleware toolCalls = app.Services.GetRequiredService<ToolCallMiddleware>();
+        GraphSearchChatTools graphTools = app.Services.GetRequiredService<GraphSearchChatTools>();
         foreach (ChatSurface surface in ChatSurface.All)
         {
+            ChatOptions chatOptions = new() { Instructions = surface.Instructions };
+            if (surface == ChatSurface.Graph)
+            {
+                chatOptions.Tools = [.. graphTools.Create()];
+            }
+
             AIAgent agent = selected.AsAIAgent(new ChatClientAgentOptions
             {
                 Name = surface.Name,
-                ChatOptions = new ChatOptions { Instructions = ChatSurface.Instructions },
+                ChatOptions = chatOptions,
                 ChatHistoryProvider = history,
                 AIContextProviders = [tools, recorder],
                 ThrowOnChatHistoryProviderConflict = false,
@@ -78,7 +86,15 @@ public static class ChatFeature
             FunctionInvokingChatClient invocation = agent.GetService<FunctionInvokingChatClient>()
                 ?? throw new InvalidOperationException("حلقهٔ ابزار عامل پیدا نشد.");
             invocation.MaximumIterationsPerRequest = 100;
-            app.MapAGUIServer(surface.Path, agent).RequireAuthorization();
+            IEndpointConventionBuilder endpoint = app.MapAGUIServer(surface.Path, agent);
+            if (surface == ChatSurface.Graph)
+            {
+                endpoint.RequireAuthorization(GraphRagPolicies.Read);
+            }
+            else
+            {
+                endpoint.RequireAuthorization();
+            }
         }
 
         return app;

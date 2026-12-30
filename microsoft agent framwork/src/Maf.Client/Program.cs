@@ -48,15 +48,18 @@ builder.Services
         .AddHttpMessageHandler<ChatModelHandler>();
 
 builder.Services.AddScoped(sp => sp.GetRequiredService<IHttpClientFactory>().CreateClient("Backend"));
-builder.Services.AddScoped<IChatClient>(sp =>
+builder.Services.AddScoped<IChatClient>(sp => CreateAgUiClient(sp, "ag-ui/general"));
+builder.Services.AddKeyedScoped<IChatClient>("graph", (sp, _) => CreateAgUiClient(sp, "ag-ui/graph"));
+
+await builder.Build().RunAsync();
+
+static IChatClient CreateAgUiClient(IServiceProvider services, string endpoint)
 {
     AGUIChatClient client = new(new AGUIChatClientOptions(
-        sp.GetRequiredService<HttpClient>(),
-        "ag-ui/general"));
+        services.GetRequiredService<HttpClient>(),
+        endpoint));
     FunctionInvokingChatClient invocation = client.GetService<FunctionInvokingChatClient>()
         ?? throw new InvalidOperationException("حلقهٔ ابزار صفحه پیدا نشد.");
     invocation.MaximumIterationsPerRequest = 100;
     return client;
-});
-
-await builder.Build().RunAsync();
+}

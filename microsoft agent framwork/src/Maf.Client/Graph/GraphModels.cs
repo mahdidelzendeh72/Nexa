@@ -100,3 +100,7 @@ public sealed record GraphSearchResultView(
     string Query,
     string Context,
     GraphSearchCitations Citations);
+
+public sealed record GraphChatCitations(
+    IReadOnlyList<Guid> NodeIds,
+    IReadOnlyList<GraphCommunityCitation> Communities);

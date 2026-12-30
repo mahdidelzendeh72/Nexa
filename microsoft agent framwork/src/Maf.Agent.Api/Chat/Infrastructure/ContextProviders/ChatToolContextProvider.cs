@@ -19,6 +19,12 @@ public sealed class ChatToolContextProvider(
             return new AIContext();
         }
 
+        // چت گراف فقط ابزارهای ثابت خودش را دارد و ابزار MCP از هدر نمی‌گیرد.
+        if (httpContext.Request.Path.StartsWithSegments("/ag-ui/graph"))
+        {
+            return new AIContext();
+        }
+
         IReadOnlyList<ChatToolKey> keys = ChatToolSelection.Parse(httpContext.Request.Headers[ChatToolSelection.Header]);
         if (keys.Count == 0)
         {

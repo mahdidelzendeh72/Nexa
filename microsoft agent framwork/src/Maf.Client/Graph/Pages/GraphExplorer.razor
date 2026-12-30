@@ -20,7 +20,8 @@ else if (!string.IsNullOrWhiteSpace(_error))
 }
 else if (_snapshot is not null)
 {
-    <div class="d-flex gap-2" style="height: calc(100vh - 150px); min-height: 440px;">
+    <div class="graph-page">
+    <div class="d-flex gap-2 graph-main">
         @if (_snapshot.Nodes.Count > 0)
         {
         <div class="card" style="width: 260px; flex: 0 0 260px; overflow:auto;">
@@ -276,6 +277,8 @@ else if (_snapshot is not null)
 
         <GraphDocumentsPanel OnGraphChanged="ReloadGraphAsync" />
     </div>
+    <GraphChatPanel OnTurnStarted="ResetChatCitationsAsync" OnCitations="ApplyChatCitationsAsync" />
+    </div>
 }
 
 <style>
@@ -287,6 +290,15 @@ else if (_snapshot is not null)
     .chip { display:inline-block; background:#eef1f5; border:1px solid #dde2e8; border-radius:8px; padding:0 6px; margin:2px 2px 0 0; font-size:11px; }
     .evidence { background:#f6f8fa; border:1px solid #eceff3; border-radius:5px; padding:5px 7px; margin:4px 0; font-size:11px; }
     .evidence .src { color:#2f6df0; font-size:10px; }
+    .graph-page { display:flex; flex-direction:column; gap:8px; height: calc(100vh - 150px); min-height: 520px; }
+    .graph-main { flex:1 1 auto; min-height: 280px; }
+    .graph-chat { flex:0 0 240px; display:flex; flex-direction:column; border:1px solid #e0e4e9; border-radius:8px; background:#fff; overflow:hidden; }
+    .graph-chat-toolbar { display:flex; gap:8px; align-items:center; padding:6px 8px; border-bottom:1px solid #eceff3; }
+    .graph-chat-toolbar .form-select { width:auto; min-width:180px; }
+    .graph-chat-log { flex:1 1 auto; overflow:auto; padding:8px 10px; }
+    .graph-chat-line { margin-bottom:8px; }
+    .graph-chat-line.user { background:#f4f7fb; border-radius:6px; padding:6px 8px; }
+    .graph-chat-composer { display:flex; gap:6px; padding:6px 8px; border-top:1px solid #eceff3; }
     .graph-wrap { position:relative; }
     .graph-overlay { position:absolute; bottom:8px; inset-inline-start:8px; z-index:10; display:flex; gap:6px; align-items:center; }
     .graph-search { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:15; width:min(560px, calc(100% - 24px)); }
@@ -603,6 +615,28 @@ else if (_snapshot is not null)
         }
 
         StateHasChanged();
+    }
+
+    private async Task ResetChatCitationsAsync()
+    {
+        await JS.InvokeVoidAsync("mafGraph.clearHighlight", CanvasId);
+        await RestoreLegendAsync();
+    }
+
+    private async Task ApplyChatCitationsAsync(GraphChatCitations citations)
+    {
+        await JS.InvokeVoidAsync("mafGraph.clearHighlight", CanvasId);
+        if (citations.NodeIds.Count > 0)
+        {
+            await RestoreLegendAsync();
+            await JS.InvokeVoidAsync("mafGraph.highlight", CanvasId, citations.NodeIds);
+            return;
+        }
+
+        if (citations.Communities.Count > 0)
+        {
+            await FocusCommunitiesAsync(citations.Communities);
+        }
     }
 
     private async Task ClearSearchAsync()

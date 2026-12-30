@@ -1,0 +1,354 @@
+@using System.Text.Json
+@using AGUI.Abstractions
+@using Microsoft.Extensions.AI
+@using Microsoft.Extensions.DependencyInjection
+@inject IServiceProvider Services
+@inject HttpClient Backend
+@inject ChatSelection Selection
+@implements IDisposable
+
+<div class="graph-chat" dir="rtl">
+    <div class="graph-chat-toolbar">
+        <strong class="small">گفتگوی گراف</strong>
+        <select class="form-select form-select-sm" @bind="_selected" disabled="@_busy">
+            <option value="">یک مدل انتخاب کنید</option>
+            @foreach (IGrouping<string, ChatModelChoice> group in _choices.GroupBy(choice => choice.ProviderName))
+            {
+                <optgroup label="@group.Key">
+                    @foreach (ChatModelChoice choice in group)
+                    {
+                        <option value="@Key(choice)">@choice.ModelName</option>
+                    }
+                </optgroup>
+            }
+        </select>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="NewChat" disabled="@_busy">گفتگوی جدید</button>
+    </div>
+
+    <div class="graph-chat-log">
+        @if (_loading)
+        {
+            <p class="small text-muted mb-0">در حال دریافت مدل‌ها...</p>
+        }
+        else if (_choices.Length == 0)
+        {
+            <p class="small text-muted mb-0">هنوز مدلی برای گفتگو ثبت نشده است.</p>
+        }
+        else if (_lines.Count == 0)
+        {
+            <p class="small text-muted mb-0">سؤالی دربارهٔ گراف بپرسید. پاسخ از جست‌وجوی گراف ساخته می‌شود.</p>
+        }
+        else
+        {
+            @foreach (GraphChatLine line in _lines)
+            {
+                <div class="graph-chat-line @(line.Role == ChatRole.User ? "user" : null)">
+                    @if (line.Turn is AssistantTurn turn)
+                    {
+                        <AssistantTurnView Turn="turn" />
+                    }
+                    else if (!string.IsNullOrWhiteSpace(line.Text))
+                    {
+                        <div>@line.Text</div>
+                    }
+                </div>
+            }
+        }
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <div class="small text-danger mt-1">@_error</div>
+        }
+    </div>
+
+    <div class="graph-chat-composer">
+        <input class="form-control form-control-sm" placeholder="سؤال از گراف..."
+               @bind="_draft" @bind:event="oninput" @onkeydown="OnKeyDown"
+               disabled="@(_busy || !HasSelection)" />
+        <button class="btn btn-sm btn-primary" disabled="@(_busy || !HasSelection || string.IsNullOrWhiteSpace(_draft))" @onclick="SendAsync">ارسال</button>
+        @if (_busy)
+        {
+            <button class="btn btn-sm btn-outline-danger" @onclick="Cancel">لغو</button>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public EventCallback OnTurnStarted { get; set; }
+
+    [Parameter]
+    public EventCallback<GraphChatCitations> OnCitations { get; set; }
+
+    private readonly List<GraphChatLine> _lines = [];
+    private readonly HashSet<Guid> _nodeIds = [];
+    private readonly Dictionary<Guid, GraphCommunityCitation> _communities = [];
+    private ChatModelChoice[] _choices = [];
+    private string _selected = "";
+    private string _draft = "";
+    private string? _threadId;
+    private string? _error;
+    private bool _loading = true;
+    private bool _busy;
+    private CancellationTokenSource? _send;
+
+    private IChatClient ChatClient => Services.GetRequiredKeyedService<IChatClient>("graph");
+
+    private bool HasSelection => !string.IsNullOrWhiteSpace(_selected);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _choices = await Backend.GetFromJsonAsync<ChatModelChoice[]>("api/chat/models") ?? [];
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await SendAsync();
+        }
+    }
+
+    private async Task NewChat()
+    {
+        _lines.Clear();
+        _threadId = null;
+        _draft = "";
+        _error = null;
+        _nodeIds.Clear();
+        _communities.Clear();
+        await OnTurnStarted.InvokeAsync();
+    }
+
+    private async Task SendAsync()
+    {
+        string text = _draft.Trim();
+        if (text.Length == 0 || !TryParse(_selected, out Guid providerId, out string? modelName))
+        {
+            return;
+        }
+
+        Selection.ProviderId = providerId;
+        Selection.ModelName = modelName;
+        _send = new CancellationTokenSource();
+        _busy = true;
+        _error = null;
+        _draft = "";
+        _nodeIds.Clear();
+        _communities.Clear();
+        await OnTurnStarted.InvokeAsync();
+
+        _lines.Add(new GraphChatLine(ChatRole.User, text));
+        AssistantTurn turn = new();
+        _lines.Add(new GraphChatLine(ChatRole.Assistant, "", turn));
+
+        try
+        {
+            ChatOptions options = new()
+            {
+                RawRepresentationFactory = _ => new RunAgentInput { ThreadId = _threadId ?? "" },
+            };
+            await foreach (ChatResponseUpdate update in ChatClient.GetStreamingResponseAsync(
+                [new ChatMessage(ChatRole.User, text)],
+                options,
+                _send.Token))
+            {
+                if (update.RawRepresentation is RunStartedEvent started &&
+                    !string.IsNullOrWhiteSpace(started.ThreadId))
+                {
+                    _threadId = started.ThreadId;
+                }
+
+                turn.Apply(update);
+                if (await CollectCitationsAsync(update))
+                {
+                    await OnCitations.InvokeAsync(new GraphChatCitations([.. _nodeIds], [.. _communities.Values]));
+                }
+
+                StateHasChanged();
+            }
+
+            turn.Finish();
+        }
+        catch (OperationCanceledException)
+        {
+            turn.ShowOutcome("عملیات توسط کاربر لغو شد");
+        }
+        catch (Exception)
+        {
+            turn.ShowOutcome("خطا نامشخص رخ داد");
+        }
+        finally
+        {
+            _busy = false;
+            _send.Dispose();
+            _send = null;
+        }
+    }
+
+    private async Task<bool> CollectCitationsAsync(ChatResponseUpdate update)
+    {
+        bool found = false;
+        foreach (FunctionResultContent result in update.Contents.OfType<FunctionResultContent>())
+        {
+            if (TryReadCitations(result.Result, out Guid[] nodes, out GraphCommunityCitation[] communities))
+            {
+                foreach (Guid id in nodes)
+                {
+                    _nodeIds.Add(id);
+                }
+
+                foreach (GraphCommunityCitation community in communities)
+                {
+                    _communities[community.Id] = community;
+                }
+
+                found = true;
+            }
+        }
+
+        await Task.CompletedTask;
+        return found;
+    }
+
+    private static bool TryReadCitations(
+        object? result,
+        out Guid[] nodes,
+        out GraphCommunityCitation[] communities)
+    {
+        nodes = [];
+        communities = [];
+        string? json = result switch
+        {
+            null => null,
+            string text => text,
+            JsonElement element => element.GetRawText(),
+            _ => result.ToString(),
+        };
+        if (string.IsNullOrWhiteSpace(json) || json[0] is not ('{' or '['))
+        {
+            return false;
+        }
+
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(json);
+            if (!TryGetProperty(document.RootElement, "citations", out JsonElement citations))
+            {
+                return false;
+            }
+
+            nodes = ReadNodes(citations);
+            communities = ReadCommunities(citations);
+            return nodes.Length > 0 || communities.Length > 0;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
+    private static Guid[] ReadNodes(JsonElement citations)
+    {
+        if (!TryGetProperty(citations, "nodes", out JsonElement nodes) || nodes.ValueKind != JsonValueKind.Array)
+        {
+            return [];
+        }
+
+        List<Guid> ids = [];
+        foreach (JsonElement node in nodes.EnumerateArray())
+        {
+            if (TryGetProperty(node, "id", out JsonElement id) && Guid.TryParse(id.GetString(), out Guid parsed))
+            {
+                ids.Add(parsed);
+            }
+        }
+
+        return [.. ids];
+    }
+
+    private static GraphCommunityCitation[] ReadCommunities(JsonElement citations)
+    {
+        if (!TryGetProperty(citations, "communities", out JsonElement communities) ||
+            communities.ValueKind != JsonValueKind.Array)
+        {
+            return [];
+        }
+
+        List<GraphCommunityCitation> items = [];
+        foreach (JsonElement community in communities.EnumerateArray())
+        {
+            if (!TryGetProperty(community, "id", out JsonElement id) ||
+                !Guid.TryParse(id.GetString(), out Guid parsed))
+            {
+                continue;
+            }
+
+            string title = TryGetProperty(community, "title", out JsonElement titleElement)
+                ? titleElement.GetString() ?? "جامعه"
+                : "جامعه";
+            items.Add(new GraphCommunityCitation(parsed, title));
+        }
+
+        return [.. items];
+    }
+
+    private static bool TryGetProperty(JsonElement element, string name, out JsonElement value)
+    {
+        if (element.ValueKind == JsonValueKind.Object)
+        {
+            foreach (JsonProperty property in element.EnumerateObject())
+            {
+                if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    value = property.Value;
+                    return true;
+                }
+            }
+        }
+
+        value = default;
+        return false;
+    }
+
+    private void Cancel() => _send?.Cancel();
+
+    public void Dispose() => _send?.Cancel();
+
+    private static string Key(ChatModelChoice choice) => $"{choice.ProviderId:D}|{choice.ModelName}";
+
+    private static bool TryParse(string selected, out Guid providerId, out string modelName)
+    {
+        providerId = Guid.Empty;
+        modelName = "";
+        int split = selected.IndexOf('|');
+        if (split <= 0)
+        {
+            return false;
+        }
+
+        modelName = selected[(split + 1)..];
+        return Guid.TryParse(selected[..split], out providerId) && !string.IsNullOrWhiteSpace(modelName);
+    }
+
+    private sealed record ChatModelChoice(Guid ProviderId, string ProviderName, string ModelName);
+
+    private sealed class GraphChatLine(ChatRole role, string text, AssistantTurn? turn = null)
+    {
+        public ChatRole Role { get; } = role;
+
+        public string Text { get; } = text;
+
+        public AssistantTurn? Turn { get; } = turn;
+    }
+}
